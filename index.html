@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darsak | درسك</title>
+<meta name="description" content="Online one-to-one tutoring for any subject, in Arabic and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#find" style="text-decoration:none"><i>د</i><span id="brand">درسك</span></a>
+  <nav id="nav"></nav>
+  <div class="who-me"><span id="meName"></span><button class="btn alt sm" id="langBtn">English</button><button class="btn alt sm" id="authBtn" hidden></button></div>
+</header>
+<main id="app"><div class="spin">…</div></main>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
