@@ -9,7 +9,7 @@ langs:"Languages",times:"Pick a time",date:"Preferred date (optional)",msg:"What
 pickSlot:"Pick a time first",reqSent:"Request sent. We'll confirm with you on WhatsApp.",needLogin:"Please log in or create an account to book.",
 myH:"My lessons",noBk:"No lessons yet. Find a tutor and request a lesson.",incoming:"Lessons with my students",
 st_waiting:"Waiting for confirmation",st_confirmed:"Confirmed — please pay",st_paid:"Paid — ready",st_cancelled:"Cancelled",
-pay:"Pay now",join:"Join lesson",meetL:"Open meeting link",with:"with",student:"Student",paying:"Opening payment…",
+pay:"Pay now",testPay:"Test mode: no real money is charged.",paidOk:"Paid (test). You can join the lesson now.",join:"Join lesson",meetL:"Open meeting link",with:"with",student:"Student",paying:"Opening payment…",
 tH:"Teach on Darsak",tSub:"Create your tutor profile. We review it within 48 hours, then students can book you.",
 fullName:"Full name",country:"Country",headline:"Headline",headPh:"e.g. IGCSE Maths teacher, 6 years",subs:"Subjects you teach",
 price:"Price per hour (USD)",lg:"Languages you teach in",bio:"About you",slotsL:"When are you free each week?",submit:"Save profile",
@@ -31,7 +31,7 @@ langs:"اللغات",times:"اختر موعدًا",date:"التاريخ المف
 pickSlot:"اختر موعدًا أولًا",reqSent:"تم إرسال الطلب. سنؤكد معك على واتساب.",needLogin:"من فضلك سجّل الدخول أو أنشئ حسابًا للحجز.",
 myH:"دروسي",noBk:"لا توجد دروس بعد. ابحث عن مدرّس واطلب درسًا.",incoming:"دروسي مع طلابي",
 st_waiting:"في انتظار التأكيد",st_confirmed:"تم التأكيد — يرجى الدفع",st_paid:"تم الدفع — جاهز",st_cancelled:"ملغي",
-pay:"ادفع الآن",join:"ادخل الدرس",meetL:"افتح رابط الاجتماع",with:"مع",student:"الطالب",paying:"جارٍ فتح صفحة الدفع…",
+pay:"ادفع الآن",testPay:"وضع التجربة: لن يتم خصم أي أموال حقيقية.",paidOk:"تم الدفع (تجربة). يمكنك دخول الدرس الآن.",join:"ادخل الدرس",meetL:"افتح رابط الاجتماع",with:"مع",student:"الطالب",paying:"جارٍ فتح صفحة الدفع…",
 tH:"درّس على درسك",tSub:"أنشئ ملفك كمدرّس. نراجعه خلال 48 ساعة، ثم يمكن للطلاب حجزك.",
 fullName:"الاسم الكامل",country:"الدولة",headline:"عنوان مختصر",headPh:"مثال: مدرّس رياضيات IGCSE، خبرة 6 سنوات",subs:"المواد التي تدرّسها",
 price:"السعر للساعة (دولار)",lg:"لغات التدريس",bio:"نبذة عنك",slotsL:"متى تكون متاحًا كل أسبوع؟",submit:"احفظ الملف",
@@ -177,10 +177,11 @@ function bookingItem(b,asTutor){
   const other=asTutor?(t("student")+": "+(b.student_name||"")):(t("with")+" "+(b.tutors?.name||""));
   const acts=[];
   if(!asTutor&&b.status==="confirmed")acts.push(`<button class="btn acc sm" data-pay="${esc(b.id)}">${esc(t("pay"))}</button>`);
+  const payNote=!asTutor&&b.status==="confirmed"&&!cfg.PAYMENTS_ENABLED?`<div class="tag">${esc(t("testPay"))}</div>`:"";
   if(b.status==="paid")acts.push(`<a class="btn sm" style="text-decoration:none;display:inline-flex;align-items:center" href="#class/${esc(b.id)}">${esc(t("join"))}</a>`);
   if((b.status==="paid"||b.status==="confirmed")&&https(b.meet_link))acts.push(`<a class="btn alt sm" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(b.meet_link)}" target="_blank" rel="noopener">${esc(t("meetL"))}</a>`);
   return `<div class="item"><div class="row" style="margin:0"><b>${esc(slotName(b.slot))}${b.lesson_date?" · "+esc(b.lesson_date):""} · ${esc(other)}</b>${pill(b.status)}</div>
-  ${b.note?`<div class="tag">${esc(b.note)}</div>`:""}${b.amount_egp?`<div class="tag">${esc(b.amount_egp)} EGP</div>`:""}
+  ${b.note?`<div class="tag">${esc(b.note)}</div>`:""}${payNote}${b.amount_egp?`<div class="tag">${esc(b.amount_egp)} EGP</div>`:""}
   ${acts.length?`<div class="row" style="justify-content:flex-start">${acts.join("")}</div>`:""}</div>`;
 }
 function renderBookings(){
@@ -190,7 +191,10 @@ function renderBookings(){
   ${S.me?`<h2 style="margin-top:32px">${esc(t("incoming"))}</h2><div class="list">${teach.length?teach.map(b=>bookingItem(b,true)).join(""):`<div class="empty">—</div>`}</div>`:""}</div></section>`;
   $("#app").querySelectorAll("[data-pay]").forEach(btn=>btn.onclick=async()=>{
     btn.disabled=true;toast(t("paying"));
-    try{const {data,error}=await sb.functions.invoke("create-payment",{body:{booking_id:btn.dataset.pay}});
+    try{if(!cfg.PAYMENTS_ENABLED){const {error}=await sb.functions.invoke("test-pay",{body:{booking_id:btn.dataset.pay}});
+        if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(_){}throw new Error(m)}
+        toast(t("paidOk"));await loadAll();renderBookings();return}
+      const {data,error}=await sb.functions.invoke("create-payment",{body:{booking_id:btn.dataset.pay}});
       if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(_){}throw new Error(m)}
       if(!https(data?.url))throw new Error("No payment link");location.href=data.url}
     catch(e){fail(e);btn.disabled=false}});

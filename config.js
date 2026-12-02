@@ -4,4 +4,6 @@
 window.DARSAK_CONFIG = {
   SUPABASE_URL: "https://vyxqihzabmdrieoxmbrv.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_41hVpZcbGmb0-qmIGhZKTQ_tHIgwe22",
+  // Turn to true after the Paymob functions and secrets are set up.
+  PAYMENTS_ENABLED: false,
 };
