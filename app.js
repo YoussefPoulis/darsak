@@ -22,7 +22,7 @@ liH:"Log in",suH:"Create account",email:"Email",password:"Password (min 6)",wa:"
 haveAcc:"I have an account",newAcc:"New here? Create account",checkEmail:"Account created. Check your email to confirm, then log in.",
 welcome:"Welcome!",loginFirst:"Please log in first.",classH:"Your lesson",leave:"Leave lesson",loadingClass:"Connecting to your classroom…",
 errGeneric:"Something went wrong",setupH:"Almost there",setupP:"Open config.js and paste your Supabase URL and anon key (see README step 3).",
-notAdmin:"This page is for the admin only.",slow:"The server is slow to answer. Check your internet and refresh."},
+notAdmin:"This page is for the admin only.",role_student:"Student",role_tutor:"Teacher",role_admin:"Admin",iAm:"I am a",studentsOnly:"Only student accounts can book lessons.",teachersOnly:"This page is for teacher accounts.",profile:"My profile",tLessons:"My lessons",slow:"The server is slow to answer. Check your internet and refresh."},
 ar:{brand:"درسك",find:"ابحث عن مدرّس",bookings:"دروسي",teach:"درّس معنا",admin:"الإدارة",lang:"English",login:"تسجيل الدخول",logout:"خروج",
 h1:"تعلّم أي مادة مع مدرّس من الشرق الأوسط",sub:"دروس أونلاين فردية بالعربية أو الإنجليزية. احجز موعدًا، ادفع بأمان، وقابل مدرّسك في فصلك الخاص بالفيديو.",
 search:"بحث",searchPh:"الاسم أو الموضوع…",subject:"المادة",any:"كل المواد",maxp:"أقصى سعر للساعة",speaks:"يتحدث",anyl:"أي لغة",
@@ -44,7 +44,7 @@ liH:"تسجيل الدخول",suH:"إنشاء حساب",email:"البريد ال
 haveAcc:"لديّ حساب",newAcc:"جديد هنا؟ أنشئ حسابًا",checkEmail:"تم إنشاء الحساب. افتح بريدك لتأكيده ثم سجّل الدخول.",
 welcome:"أهلًا بك!",loginFirst:"من فضلك سجّل الدخول أولًا.",classH:"درسك",leave:"غادر الدرس",loadingClass:"جارٍ الاتصال بفصلك…",
 errGeneric:"حدث خطأ",setupH:"خطوة أخيرة",setupP:"افتح ملف config.js والصق رابط Supabase والمفتاح العام (الخطوة 3 في دليل الإعداد).",
-notAdmin:"هذه الصفحة للإدارة فقط.",slow:"الخادم بطيء في الرد. تأكد من الإنترنت ثم حدّث الصفحة."}};
+notAdmin:"هذه الصفحة للإدارة فقط.",role_student:"طالب",role_tutor:"مدرّس",role_admin:"مدير",iAm:"أنا",studentsOnly:"الحجز متاح لحسابات الطلاب فقط.",teachersOnly:"هذه الصفحة لحسابات المدرّسين.",profile:"ملفي",tLessons:"دروسي",slow:"الخادم بطيء في الرد. تأكد من الإنترنت ثم حدّث الصفحة."}};
 const SUBJ=[["math","Mathematics","رياضيات"],["physics","Physics","فيزياء"],["chem","Chemistry","كيمياء"],["bio","Biology","أحياء"],["english","English","الإنجليزية"],["arabic","Arabic","العربية"],["french","French","الفرنسية"],["german","German","الألمانية"],["prog","Programming","برمجة"],["igcse","IGCSE","IGCSE"],["thanaweya","Thanaweya Amma","الثانوية العامة"],["uni","University engineering","هندسة جامعية"]];
 const LANGS=[["ar","Arabic","العربية"],["en","English","الإنجليزية"],["fr","French","الفرنسية"],["de","German","الألمانية"]];
 const DAYS={en:["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],ar:["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"]};
@@ -69,11 +69,15 @@ const fail=(e)=>{console.error(e);toast(t("errGeneric")+": "+(e?.message||e))};
 // ---------- Supabase ----------
 const cfg=window.DARSAK_CONFIG||{};
 let sb=null;
-try{if(cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("YOUR-PROJECT"))sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY)}catch(e){console.error(e)}
+try{if(cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("YOUR-PROJECT"))sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,cfg.PER_TAB_LOGIN?{auth:{storage:window.sessionStorage,storageKey:"darsak-auth-tab"}}:{})}catch(e){console.error(e)}
 
 const S={session:null,profile:null,me:null,tutors:[],bookings:[],pending:[],rate:null,loaded:false};
 const uid=()=>S.session?.user?.id||null;
-const isAdmin=()=>S.profile?.role==="admin";
+const role=()=>uid()?(S.profile?.role||"student"):null;
+const isAdmin=()=>role()==="admin";
+const isTutor=()=>role()==="tutor";
+const isStudent=()=>role()==="student";
+const home=()=>isAdmin()?"admin":isTutor()?"bookings":"find";
 
 async function q(p){const {data,error}=await p;if(error)throw error;return data}
 async function loadAll(){
@@ -97,14 +101,15 @@ async function loadAll(){
 
 // ---------- Routing ----------
 const VIEWS=["find","bookings","teach","admin","login"];
-function view(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("class/"))return"class";return VIEWS.includes(h)?h:"find"}
+function view(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("class/"))return"class";return VIEWS.includes(h)?h:home()}
 function chrome(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   $("#brand").textContent=t("brand");$("#langBtn").textContent=t("lang");
-  const v=view();const items=["find","bookings","teach"].concat(isAdmin()?["admin"]:[]);
-  $("#nav").innerHTML=items.map(k=>`<a href="#${k}" class="${k===v?"on":""}">${esc(t(k))}</a>`).join("");
+  const v=view();const items=isAdmin()?[["admin","admin"],["find","find"]]:isTutor()?[["bookings","tLessons"],["teach","profile"]]:isStudent()?[["find","find"],["bookings","bookings"]]:[["find","find"],["teach","teach"]];
+  $("#nav").innerHTML=items.map(([k,l])=>`<a href="#${k}" class="${k===v?"on":""}">${esc(t(l))}</a>`).join("");
+  document.title=(role()?t("role_"+role())+" · ":"")+t("brand");
   const ab=$("#authBtn");ab.hidden=!sb;ab.textContent=uid()?t("logout"):t("login");
-  $("#meName").textContent=S.profile?.full_name||"";
+  $("#meName").textContent=role()?(t("role_"+role())+" · "+(S.profile?.full_name||"")):"";
 }
 function render(){
   chrome();
@@ -157,12 +162,12 @@ function openTutor(id){
   <form class="f" id="bf"><div><label>${esc(t("times"))}</label><div class="slots">${x.slots.map(s=>`<button type="button" class="chip" data-slot="${esc(s)}">${esc(slotName(s))}</button>`).join("")}</div></div>
   <div><label for="bd">${esc(t("date"))}</label><input id="bd" type="date"></div>
   <div><label for="bm">${esc(t("msg"))}</label><textarea id="bm" maxlength="600"></textarea></div>
-  ${uid()?"":`<p class="err">${esc(t("needLogin"))}</p>`}
-  <div class="row"><button type="button" class="btn alt" id="mclose">${esc(t("close"))}</button>${uid()?`<button class="btn acc" id="bsend">${esc(t("send"))}</button>`:`<a class="btn acc" href="#login" id="golog" style="text-decoration:none;display:inline-flex;align-items:center">${esc(t("login"))}</a>`}</div></form>`;
+  ${!uid()?`<p class="err">${esc(t("needLogin"))}</p>`:!isStudent()?`<p class="err">${esc(t("studentsOnly"))}</p>`:""}
+  <div class="row"><button type="button" class="btn alt" id="mclose">${esc(t("close"))}</button>${isStudent()?`<button class="btn acc" id="bsend">${esc(t("send"))}</button>`:uid()?"":`<a class="btn acc" href="#login" id="golog" style="text-decoration:none;display:inline-flex;align-items:center">${esc(t("login"))}</a>`}</div></form>`;
   $("#modal").classList.add("on");
   $("#sheet").querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{pick=b.dataset.slot;$("#sheet").querySelectorAll("[data-slot]").forEach(o=>o.classList.toggle("on",o===b))});
   $("#mclose").onclick=closeM;if($("#golog"))$("#golog").onclick=closeM;
-  $("#bf").onsubmit=async e=>{e.preventDefault();if(!uid())return;
+  $("#bf").onsubmit=async e=>{e.preventDefault();if(!isStudent())return;
     if(!pick)return toast(t("pickSlot"));
     const btn=$("#bsend");btn.disabled=true;
     try{await q(sb.from("bookings").insert({tutor_id:x.id,slot:pick,lesson_date:$("#bd").value||null,note:$("#bm").value.trim()}));
@@ -186,9 +191,11 @@ function bookingItem(b,asTutor){
 }
 function renderBookings(){
   if(!uid()){location.hash="login";return}
-  const mine=S.bookings.filter(b=>b.student_id===uid()),teach=S.bookings.filter(b=>b.tutor_id===uid());
-  $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("myH"))}</h2><div class="list">${mine.length?mine.map(b=>bookingItem(b,false)).join(""):`<div class="empty">${esc(t("noBk"))}</div>`}</div>
-  ${S.me?`<h2 style="margin-top:32px">${esc(t("incoming"))}</h2><div class="list">${teach.length?teach.map(b=>bookingItem(b,true)).join(""):`<div class="empty">—</div>`}</div>`:""}</div></section>`;
+  if(isAdmin()){location.hash="admin";return}
+  if(isTutor()){const teach=S.bookings.filter(b=>b.tutor_id===uid());
+    $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("incoming"))}</h2><div class="list">${teach.length?teach.map(b=>bookingItem(b,true)).join(""):`<div class="empty">—</div>`}</div></div></section>`;return}
+  const mine=S.bookings.filter(b=>b.student_id===uid());
+  $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("myH"))}</h2><div class="list">${mine.length?mine.map(b=>bookingItem(b,false)).join(""):`<div class="empty">${esc(t("noBk"))}</div>`}</div></div></section>`;
   $("#app").querySelectorAll("[data-pay]").forEach(btn=>btn.onclick=async()=>{
     btn.disabled=true;toast(t("paying"));
     try{if(!cfg.PAYMENTS_ENABLED){const {error}=await sb.functions.invoke("test-pay",{body:{booking_id:btn.dataset.pay}});
@@ -217,7 +224,8 @@ async function renderClass(){
 // ---------- Become / edit tutor ----------
 let tf=null;
 function renderTeach(){
-  if(!uid()){location.hash="login";return}
+  if(!uid()){mode="signup";signRole="tutor";location.hash="login";return}
+  if(!isTutor()){$("#app").innerHTML=`<section class="band"><div class="wrap"><div class="empty">${esc(t("teachersOnly"))}</div></div></section>`;return}
   const m=S.me;if(!tf)tf={subs:[...(m?.subjects||[])],slots:[...(m?.slots||[])],langs:m?.languages?.length?[...m.languages]:["ar"]};
   $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("tH"))}</h2><p class="tag" style="font-size:15px;margin:-6px 0 18px">${esc(t("tSub"))}</p>
   ${m?`<p>${esc(t("yourStatus"))}: <span class="pill ${m.status==="live"?"p-ok":m.status==="pending"?"p-wait":"p-no"}">${esc(t("ts_"+m.status))}</span></p>`:""}
@@ -268,20 +276,21 @@ function renderAdmin(){
 }
 
 // ---------- Login / sign up ----------
-let mode="login";
+let mode="login",signRole="student";
 function renderLogin(){
-  if(uid()){location.hash="find";return}
+  if(uid()){location.hash=home();return}
   const su=mode==="signup";
   $("#app").innerHTML=`<section class="band"><div class="wrap auth"><h2>${esc(su?t("suH"):t("liH"))}</h2>
-  <form class="f" id="af">${su?`<div><label for="an">${esc(t("fullName"))}</label><input id="an" required maxlength="80" autocomplete="name"></div><div><label for="aw">${esc(t("wa"))}</label><input id="aw" type="tel" dir="ltr" required placeholder="+20 1xx xxx xxxx"></div>`:""}
+  <form class="f" id="af">${su?`<div><label>${esc(t("iAm"))}</label><div class="chips">${["student","tutor"].map(r=>`<button type="button" class="chip${signRole===r?" on":""}" data-role="${r}">${esc(t("role_"+r))}</button>`).join("")}</div></div><div><label for="an">${esc(t("fullName"))}</label><input id="an" required maxlength="80" autocomplete="name"></div><div><label for="aw">${esc(t("wa"))}</label><input id="aw" type="tel" dir="ltr" required placeholder="+20 1xx xxx xxxx"></div>`:""}
   <div><label for="ae">${esc(t("email"))}</label><input id="ae" type="email" required dir="ltr" autocomplete="email"></div>
   <div><label for="ap">${esc(t("password"))}</label><input id="ap" type="password" required minlength="6" dir="ltr" autocomplete="${su?"new-password":"current-password"}"></div>
   <div class="row" style="justify-content:flex-start"><button class="btn acc" id="ago">${esc(su?t("doSignup"):t("doLogin"))}</button><button type="button" class="btn alt" id="aswap">${esc(su?t("haveAcc"):t("newAcc"))}</button></div></form></div></section>`;
   $("#aswap").onclick=()=>{mode=su?"login":"signup";renderLogin()};
+  $("#af").querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{signRole=b.dataset.role;$("#af").querySelectorAll("[data-role]").forEach(o=>o.classList.toggle("on",o===b))});
   $("#af").onsubmit=async e=>{e.preventDefault();const btn=$("#ago");btn.disabled=true;
     const email=$("#ae").value.trim(),password=$("#ap").value;
     try{
-      if(su){const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$("#an").value.trim(),whatsapp:$("#aw").value.trim()},emailRedirectTo:location.origin+location.pathname}});
+      if(su){const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$("#an").value.trim(),whatsapp:$("#aw").value.trim(),role:signRole},emailRedirectTo:location.origin+location.pathname}});
         if(error)throw error;if(!data.session){toast(t("checkEmail"));mode="login";renderLogin();return}}
       else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error}
       toast(t("welcome"));
@@ -302,6 +311,6 @@ window.addEventListener("hashchange",()=>{window.scrollTo(0,0);closeM();render()
   await loadAll();render();
   let last=uid();
   sb.auth.onAuthStateChange(async(_ev,session)=>{S.session=session;if(uid()===last)return;last=uid();
-    await loadAll();if(view()==="login"&&uid())location.hash="find";else{$("#app").innerHTML="";render()}});
+    await loadAll();if(uid()&&(view()==="login"||location.hash.length<2))location.hash=home();else if(!uid())location.hash="find";else{$("#app").innerHTML="";render()}});
 })();
 }
