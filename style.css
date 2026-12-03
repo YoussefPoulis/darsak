@@ -92,6 +92,13 @@ form.f{display:grid;gap:14px;max-width:720px}
 .sw.on{box-shadow:0 0 0 3px var(--teal)}
 .sep{width:1px;height:28px;background:var(--line);margin:0 2px}
 .bcanvas{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
-.bcanvas canvas{display:block;touch-action:none}
+.bcanvas canvas{position:absolute;inset:0;display:block;touch-action:none}
 .bnote{position:absolute;inset-inline-start:10px;bottom:8px;font-size:13px;color:#5a6b69;pointer-events:none}
 @media(max-width:1000px){.cgrid{grid-template-columns:1fr}.cgrid #room iframe{height:min(55vh,480px)}}
+
+.tool.up{cursor:pointer}
+.pnav{display:inline-flex;align-items:center;gap:4px}
+.pnav #pNum{min-width:52px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.tool:disabled{opacity:.4;cursor:default}
+.bbusy{position:absolute;inset:auto 0 0 0;margin:auto;bottom:40%;width:max-content;max-width:90%;background:rgba(16,33,31,.85);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px}
+[dir=rtl] #pPrev,[dir=rtl] #pNext{transform:scaleX(-1)}

@@ -33,7 +33,7 @@ haveAcc:"I have an account",newAcc:"New here? Create account",checkEmail:"Accoun
 welcome:"Welcome!",classH:"Your lesson",leave:"Leave lesson",loadingClass:"Connecting to your classroom…",
 errGeneric:"Something went wrong",setupH:"Almost there",setupP:"Open config.js and paste your Supabase URL and anon key (see README step 3).",
 notAdmin:"This page is for the admin only.",slow:"The server is slow to answer. Check your internet and refresh.",
-moneyNav:"Money",moneyH:"Money",mComm:"Your commission earned",mHeld:"Held for upcoming lessons",mStu:"Student balances",mTea:"Owed to teachers",mTop:"Total top-ups received",mWd:"Total paid to teachers",checkFirst:"Check your InstaPay / bank app that this money arrived before approving.",sendFirst:"Send the money first, then tap Mark as sent.",layBoth:"Video + board",layVideo:"Video",layBoard:"Board",tPen:"Pen",tHl:"Highlighter",tLine:"Line",tRect:"Rectangle",tErase:"Eraser",tUndo:"Undo my last stroke",tSave:"Save board as image",tLock:"Lock / unlock board for students",tClear:"Clear board",bLocked:"The teacher has locked the board.",bLockedT:"Board locked: only you can draw.",role_student:"Student",role_tutor:"Teacher",role_admin:"Admin",iAm:"I am a",teachersOnly:"This page is for teacher accounts."},
+moneyNav:"Money",moneyH:"Money",mComm:"Your commission earned",mHeld:"Held for upcoming lessons",mStu:"Student balances",mTea:"Owed to teachers",mTop:"Total top-ups received",mWd:"Total paid to teachers",checkFirst:"Check your InstaPay / bank app that this money arrived before approving.",sendFirst:"Send the money first, then tap Mark as sent.",layBoth:"Video + board",layVideo:"Video",layBoard:"Board",tPen:"Pen",tHl:"Highlighter",tLine:"Line",tRect:"Rectangle",tErase:"Eraser",tUndo:"Undo my last stroke",tSave:"Save board as image",tLock:"Lock / unlock board for students",tClear:"Clear this page",bLocked:"The teacher has locked the board.",bLockedT:"Board locked: only you can draw.",tUpload:"Upload a worksheet, image or PDF",pPrev:"Previous page",pNext:"Next page",pAdd:"Add a blank page",pptHint:"PowerPoint can't be opened here. In PowerPoint choose File → Save As → PDF, then upload the PDF.",readingPdf:"Opening PDF…",preparing:"Preparing page",uploading:"Uploading page",pdfMax:"Only the first 30 pages were added.",pdfFail:"Could not load the PDF reader. Check your internet.",imgFail:"Could not open this file.",fileType:"Please upload an image or a PDF.",loadingPage:"Loading page…",role_student:"Student",role_tutor:"Teacher",role_admin:"Admin",iAm:"I am a",teachersOnly:"This page is for teacher accounts."},
 ar:{brand:"درسك",find:"ابحث عن مدرّس",bookings:"دروسي",teach:"درّس معنا",admin:"الإدارة",wallet:"محفظتي",earnings:"أرباحي",profile:"ملفي",tLessons:"دروسي",lang:"English",login:"تسجيل الدخول",logout:"خروج",
 h1:"تعلّم أي مادة مع مدرّس من الشرق الأوسط",sub:"دروس أونلاين فردية بالعربية أو الإنجليزية. اشحن رصيدك، احجز موعدًا، وقابل مدرّسك في فصلك الخاص بالفيديو.",
 search:"بحث",searchPh:"الاسم أو الموضوع…",subject:"المادة",any:"كل المواد",maxp:"أقصى سعر للساعة",speaks:"يتحدث",anyl:"أي لغة",
@@ -66,7 +66,7 @@ haveAcc:"لديّ حساب",newAcc:"جديد هنا؟ أنشئ حسابًا",che
 welcome:"أهلًا بك!",classH:"درسك",leave:"غادر الدرس",loadingClass:"جارٍ الاتصال بفصلك…",
 errGeneric:"حدث خطأ",setupH:"خطوة أخيرة",setupP:"افتح ملف config.js والصق رابط Supabase والمفتاح العام (الخطوة 3 في دليل الإعداد).",
 notAdmin:"هذه الصفحة للإدارة فقط.",slow:"الخادم بطيء في الرد. تأكد من الإنترنت ثم حدّث الصفحة.",
-moneyNav:"المالية",moneyH:"المالية",mComm:"عمولتك المكتسبة",mHeld:"محجوز لدروس قادمة",mStu:"أرصدة الطلاب",mTea:"مستحق للمدرّسين",mTop:"إجمالي الشحن المستلم",mWd:"إجمالي المدفوع للمدرّسين",checkFirst:"تأكد من وصول المبلغ في تطبيق إنستاباي أو البنك قبل الموافقة.",sendFirst:"أرسل المبلغ أولًا، ثم اضغط تم الإرسال.",layBoth:"فيديو + سبورة",layVideo:"فيديو",layBoard:"سبورة",tPen:"قلم",tHl:"قلم تمييز",tLine:"خط",tRect:"مستطيل",tErase:"ممحاة",tUndo:"تراجع عن آخر رسم لي",tSave:"حفظ السبورة كصورة",tLock:"قفل / فتح السبورة للطلاب",tClear:"مسح السبورة",bLocked:"المدرّس قام بقفل السبورة.",bLockedT:"السبورة مقفلة: أنت فقط يمكنك الرسم.",role_student:"طالب",role_tutor:"مدرّس",role_admin:"مدير",iAm:"أنا",teachersOnly:"هذه الصفحة لحسابات المدرّسين."}};
+moneyNav:"المالية",moneyH:"المالية",mComm:"عمولتك المكتسبة",mHeld:"محجوز لدروس قادمة",mStu:"أرصدة الطلاب",mTea:"مستحق للمدرّسين",mTop:"إجمالي الشحن المستلم",mWd:"إجمالي المدفوع للمدرّسين",checkFirst:"تأكد من وصول المبلغ في تطبيق إنستاباي أو البنك قبل الموافقة.",sendFirst:"أرسل المبلغ أولًا، ثم اضغط تم الإرسال.",layBoth:"فيديو + سبورة",layVideo:"فيديو",layBoard:"سبورة",tPen:"قلم",tHl:"قلم تمييز",tLine:"خط",tRect:"مستطيل",tErase:"ممحاة",tUndo:"تراجع عن آخر رسم لي",tSave:"حفظ السبورة كصورة",tLock:"قفل / فتح السبورة للطلاب",tClear:"مسح هذه الصفحة",bLocked:"المدرّس قام بقفل السبورة.",bLockedT:"السبورة مقفلة: أنت فقط يمكنك الرسم.",tUpload:"ارفع ورقة عمل أو صورة أو PDF",pPrev:"الصفحة السابقة",pNext:"الصفحة التالية",pAdd:"أضف صفحة فارغة",pptHint:"لا يمكن فتح PowerPoint هنا. من PowerPoint اختر ملف ← حفظ باسم ← PDF، ثم ارفع ملف PDF.",readingPdf:"جارٍ فتح ملف PDF…",preparing:"جارٍ تجهيز الصفحة",uploading:"جارٍ رفع الصفحة",pdfMax:"تمت إضافة أول 30 صفحة فقط.",pdfFail:"تعذّر تحميل قارئ PDF. تأكد من الإنترنت.",imgFail:"تعذّر فتح هذا الملف.",fileType:"ارفع صورة أو ملف PDF.",loadingPage:"جارٍ تحميل الصفحة…",role_student:"طالب",role_tutor:"مدرّس",role_admin:"مدير",iAm:"أنا",teachersOnly:"هذه الصفحة لحسابات المدرّسين."}};
 const SUBJ=[["math","Mathematics","رياضيات"],["physics","Physics","فيزياء"],["chem","Chemistry","كيمياء"],["bio","Biology","أحياء"],["english","English","الإنجليزية"],["arabic","Arabic","العربية"],["french","French","الفرنسية"],["german","German","الألمانية"],["prog","Programming","برمجة"],["igcse","IGCSE","IGCSE"],["thanaweya","Thanaweya Amma","الثانوية العامة"],["uni","University engineering","هندسة جامعية"]];
 const LANGS=[["ar","Arabic","العربية"],["en","English","الإنجليزية"],["fr","French","الفرنسية"],["de","German","الألمانية"]];
 const DAYS={en:["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],ar:["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"]};
@@ -319,8 +319,10 @@ async function renderClass(){
         <span class="sep"></span>${[2,5,10].map(z=>`<button class="tool" data-size="${z}" aria-label="size ${z}"><i style="width:${z+2}px;height:${z+2}px"></i></button>`).join("")}
         <span class="sep"></span><button class="tool" id="bUndo" title="${esc(t("tUndo"))}">↶</button><button class="tool" id="bSave" title="${esc(t("tSave"))}">⤓</button>
         ${teacher?`<button class="tool" id="bLock" title="${esc(t("tLock"))}">🔓</button><button class="tool" id="bClear" title="${esc(t("tClear"))}">🗑</button>`:""}
+        <span class="sep"></span><label class="tool up" title="${esc(t("tUpload"))}" aria-label="${esc(t("tUpload"))}">📄<input type="file" id="bFile" accept="image/*,.pdf,application/pdf,.ppt,.pptx" multiple hidden></label>
+        <span class="pnav"><button class="tool" id="pPrev" aria-label="${esc(t("pPrev"))}">‹</button><span id="pNum">1 / 1</span><button class="tool" id="pNext" aria-label="${esc(t("pNext"))}">›</button><button class="tool" id="pAdd" title="${esc(t("pAdd"))}">＋</button></span>
       </div>
-      <div class="bcanvas" id="bcv"><canvas id="cv"></canvas><div class="bnote" id="bnote"></div></div>
+      <div class="bcanvas" id="bcv"><canvas id="bgc"></canvas><canvas id="cv"></canvas><div class="bnote" id="bnote"></div><div class="bbusy" id="bbusy" hidden></div></div>
     </div>
   </div></div></section>`;
   // layout toggle
@@ -337,16 +339,35 @@ async function renderClass(){
     const room=$("#room");if(room){room.innerHTML="";room.appendChild(f)}}
   catch(e){const room=$("#room");if(room){room.innerHTML=`<p class="err"></p>`;room.firstChild.textContent=t("errGeneric")+": "+(e?.message||e)}}
 }
+let pdfjsP=null;
+function loadPdfJs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(pdfjsP)return pdfjsP;
+  pdfjsP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    sc.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";res(window.pdfjsLib)}catch(e){rej(e)}};
+    sc.onerror=()=>{pdfjsP=null;rej(new Error(t("pdfFail")))};document.head.appendChild(sc)});return pdfjsP}
+const canvasToJpeg=c=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("image")),"image/jpeg",0.85));
+async function imageFileToJpeg(file){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(t("imgFail")));i.src=url});
+  const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return await canvasToJpeg(c)}finally{URL.revokeObjectURL(url)}}
 function startBoard(id,teacher){
   leaveBoard();
-  const cv=$("#cv"),box=$("#bcv"),ctx=cv.getContext("2d");
-  const B=board={id,teacher,strokes:[],cur:null,tool:"pen",color:"#111827",size:5,locked:false,ch:null,ro:null,pending:[],timer:null};window.__board=B;
+  const cv=$("#cv"),bgc=$("#bgc"),box=$("#bcv"),ctx=cv.getContext("2d"),bx=bgc.getContext("2d");
+  const newPid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const first=newPid();
+  const B=board={id,teacher,pages:[{pid:first,bg:null}],pid:first,strokes:[],cur:null,tool:"pen",color:"#111827",size:5,locked:false,ch:null,ro:null,pending:[],timer:null,imgs:{}};window.__board=B;
   const me=uid();
   const dpr=()=>Math.max(1,window.devicePixelRatio||1);
-  function size(){const w=box.clientWidth,h=Math.round(w*10/16);box.style.height=h+"px";cv.width=Math.round(w*dpr());cv.height=Math.round(h*dpr());cv.style.width=w+"px";cv.style.height=h+"px"}
+  const pageIdx=()=>Math.max(0,B.pages.findIndex(p=>p.pid===B.pid));
+  const curPage=()=>B.pages[pageIdx()]||B.pages[0];
+  function size(){const w=box.clientWidth,h=Math.round(w*10/16);box.style.height=h+"px";
+    [cv,bgc].forEach(c=>{c.width=Math.round(w*dpr());c.height=Math.round(h*dpr());c.style.width=w+"px";c.style.height=h+"px"})}
+  function getImg(path){if(B.imgs[path])return B.imgs[path];const rec={img:null,failed:false};B.imgs[path]=rec;
+    sb.storage.from("board").download(path).then(({data,error})=>{if(error)throw error;const i=new Image();i.onload=()=>{rec.img=i;B.redraw()};i.src=URL.createObjectURL(data)}).catch(e=>{rec.failed=true;console.error(e);B.redraw()});return rec}
+  function drawBg(){const W=bgc.width,H=bgc.height;bx.fillStyle="#fff";bx.fillRect(0,0,W,H);const p=curPage();if(!p||!p.bg)return;
+    const rec=getImg(p.bg);if(!rec.img){bx.fillStyle="#6b7280";bx.font=`${14*dpr()}px sans-serif`;bx.fillText(rec.failed?t("imgFail"):t("loadingPage"),16*dpr(),28*dpr());return}
+    const k=Math.min(W/rec.img.width,H/rec.img.height),w=rec.img.width*k,h=rec.img.height*k;bx.drawImage(rec.img,(W-w)/2,(H-h)/2,w,h)}
   function drawStroke(s){const W=cv.width,H=cv.height,p=s.pts;if(!p||!p.length)return;
     ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
-    const lw=s.size*dpr()*(W/(900*dpr()))*1.6;ctx.lineWidth=Math.max(1,s.tool==="hl"?lw*3:lw);
+    const lw=s.size*dpr()*(W/(900*dpr()))*1.6;ctx.lineWidth=Math.max(1,s.tool==="hl"?lw*3:s.tool==="erase"?lw*2.5:lw);
     ctx.globalCompositeOperation=s.tool==="erase"?"destination-out":"source-over";
     ctx.strokeStyle=s.color;ctx.globalAlpha=s.tool==="hl"?0.35:1;
     ctx.beginPath();
@@ -354,9 +375,13 @@ function startBoard(id,teacher){
       if(s.tool==="line"){ctx.moveTo(a[0]*W,a[1]*H);ctx.lineTo(b[0]*W,b[1]*H)}else{ctx.rect(a[0]*W,a[1]*H,(b[0]-a[0])*W,(b[1]-a[1])*H)}}
     else{ctx.moveTo(p[0][0]*W,p[0][1]*H);if(p.length===1)ctx.lineTo(p[0][0]*W+0.1,p[0][1]*H);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0]*W,p[i][1]*H)}
     ctx.stroke();ctx.restore()}
-  B.redraw=()=>{if(board!==B)return;size();ctx.clearRect(0,0,cv.width,cv.height);B.strokes.forEach(drawStroke);if(B.cur)drawStroke(B.cur)};
-  const note=()=>{$("#bnote").textContent=B.locked?(teacher?t("bLockedT"):t("bLocked")):"";const l=$("#bLock");if(l)l.textContent=B.locked?"🔒":"🔓";cv.style.cursor=(!teacher&&B.locked)?"not-allowed":"crosshair"};
+  B.redraw=()=>{if(board!==B)return;size();drawBg();ctx.clearRect(0,0,cv.width,cv.height);B.strokes.forEach(s=>{if((s.pid||first)===B.pid)drawStroke(s)});if(B.cur)drawStroke(B.cur);
+    $("#pNum").textContent=(pageIdx()+1)+" / "+B.pages.length;$("#pPrev").disabled=pageIdx()===0;$("#pNext").disabled=pageIdx()>=B.pages.length-1};
+  const canEdit=()=>teacher||!B.locked;
+  const note=()=>{$("#bnote").textContent=B.locked?(teacher?t("bLockedT"):t("bLocked")):"";const l=$("#bLock");if(l)l.textContent=B.locked?"🔒":"🔓";cv.style.cursor=canEdit()?"crosshair":"not-allowed"};
   const send=(event,payload)=>{try{B.ch&&B.ch.send({type:"broadcast",event,payload})}catch(e){}};
+  const busy=m=>{const e=$("#bbusy");if(!e)return;e.hidden=!m;e.textContent=m||""};
+  const goPage=(pid,broadcast=true)=>{if(!B.pages.some(p=>p.pid===pid))return;B.pid=pid;B.redraw();if(broadcast)send("page",{pid})};
   // tools
   const sel=()=>{$("#btools").querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("on",b.dataset.tool===B.tool));
     $("#btools").querySelectorAll("[data-col]").forEach(b=>b.classList.toggle("on",b.dataset.col===B.color));
@@ -365,39 +390,71 @@ function startBoard(id,teacher){
   $("#btools").querySelectorAll("[data-col]").forEach(b=>b.onclick=()=>{B.color=b.dataset.col;if(B.tool==="erase")B.tool="pen";sel()});
   $("#btools").querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{B.size=+b.dataset.size;sel()});
   sel();
-  $("#bUndo").onclick=()=>{for(let i=B.strokes.length-1;i>=0;i--){if(B.strokes[i].by===me){const sid=B.strokes[i].id;B.strokes.splice(i,1);send("del",{id:sid});B.redraw();break}}};
-  $("#bSave").onclick=()=>{try{const c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);
-    const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="darsak-board.png";document.body.appendChild(a);a.click();a.remove()}catch(e){fail(e)}};
-  if(teacher){$("#bClear").onclick=()=>{if(!confirmTap($("#bClear")))return;B.strokes=[];B.redraw();send("clear",{})};
+  $("#bUndo").onclick=()=>{for(let i=B.strokes.length-1;i>=0;i--){const s=B.strokes[i];if(s.by===me&&(s.pid||first)===B.pid){B.strokes.splice(i,1);send("del",{id:s.id});B.redraw();break}}};
+  $("#bSave").onclick=()=>{try{const c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;const x=c.getContext("2d");x.drawImage(bgc,0,0);x.drawImage(cv,0,0);
+    const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=`darsak-board-page-${pageIdx()+1}.png`;document.body.appendChild(a);a.click();a.remove()}catch(e){fail(e)}};
+  if(teacher){$("#bClear").onclick=()=>{if(!confirmTap($("#bClear")))return;B.strokes=B.strokes.filter(s=>(s.pid||first)!==B.pid);B.redraw();send("clear",{pid:B.pid})};
     $("#bLock").onclick=()=>{B.locked=!B.locked;note();send("lock",{locked:B.locked})}}
+  $("#pPrev").onclick=()=>{if(!canEdit())return;const i=pageIdx();if(i>0)goPage(B.pages[i-1].pid)};
+  $("#pNext").onclick=()=>{if(!canEdit())return;const i=pageIdx();if(i<B.pages.length-1)goPage(B.pages[i+1].pid)};
+  $("#pAdd").onclick=()=>{if(!canEdit())return;const p={pid:newPid(),bg:null};B.pages.splice(pageIdx()+1,0,p);send("doc",{pages:B.pages});goPage(p.pid)};
+  // upload: images and PDFs become pages (PowerPoint: save as PDF first)
+  $("#bFile").onchange=async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;
+    if(!canEdit())return toast(t("bLocked"));
+    const added=[];
+    try{for(const f of files){const name=(f.name||"").toLowerCase();
+        if(/\.(pptx?|key|odp)$/.test(name)){toast(t("pptHint"));continue}
+        const blobs=[];
+        if(f.type==="application/pdf"||name.endsWith(".pdf")){busy(t("readingPdf"));const lib=await loadPdfJs();
+          const pdf=await lib.getDocument({data:await f.arrayBuffer()}).promise;const n=Math.min(pdf.numPages,30);
+          for(let i=1;i<=n;i++){busy(t("preparing")+" "+i+" / "+n);const pg=await pdf.getPage(i);const v0=pg.getViewport({scale:1});const vp=pg.getViewport({scale:Math.min(2.5,1600/Math.max(v0.width,v0.height))});
+            const c=document.createElement("canvas");c.width=Math.round(vp.width);c.height=Math.round(vp.height);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+            await pg.render({canvasContext:x,viewport:vp}).promise;blobs.push(await canvasToJpeg(c))}
+          if(pdf.numPages>30)toast(t("pdfMax"))}
+        else if((f.type||"").startsWith("image/")){busy(t("preparing"));blobs.push(await imageFileToJpeg(f))}
+        else{toast(t("fileType"));continue}
+        for(let i=0;i<blobs.length;i++){busy(t("uploading")+" "+(i+1)+" / "+blobs.length);
+          const path=`${B.id}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}-${i}.jpg`;
+          const {error}=await sb.storage.from("board").upload(path,blobs[i],{contentType:"image/jpeg",upsert:false});if(error)throw error;
+          added.push({pid:newPid(),bg:path})}}
+      if(added.length){const cp=curPage();const emptyFirst=B.pages.length===1&&!cp.bg&&!B.strokes.some(s=>(s.pid||first)===cp.pid);
+        if(emptyFirst)B.pages=added;else B.pages.splice(pageIdx()+1,0,...added);
+        send("doc",{pages:B.pages});goPage(added[0].pid)}}
+    catch(err){fail(err)}finally{busy("")}};
   // drawing
   const pos=e=>{const r=cv.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))].map(v=>Math.round(v*10000)/10000)};
   const flush=()=>{B.timer=null;if(!B.cur||!B.pending.length)return;const pts=B.pending;B.pending=[];
-    send("seg",{id:B.cur.id,by:me,tool:B.cur.tool,color:B.cur.color,size:B.cur.size,pts,shape:B.cur.tool==="line"||B.cur.tool==="rect"})};
-  cv.onpointerdown=e=>{if(!teacher&&B.locked)return;cv.setPointerCapture(e.pointerId);e.preventDefault();
-    B.cur={id:me.slice(0,8)+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),by:me,tool:B.tool,color:B.color,size:B.size,pts:[pos(e)]};B.pending=[B.cur.pts[0]];B.redraw()};
+    send("seg",{id:B.cur.id,by:me,pid:B.cur.pid,tool:B.cur.tool,color:B.cur.color,size:B.cur.size,pts,shape:B.cur.tool==="line"||B.cur.tool==="rect"})};
+  cv.onpointerdown=e=>{if(!canEdit())return;cv.setPointerCapture(e.pointerId);e.preventDefault();
+    B.cur={id:me.slice(0,8)+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),by:me,pid:B.pid,tool:B.tool,color:B.color,size:B.size,pts:[pos(e)]};B.pending=[B.cur.pts[0]];B.redraw()};
   cv.onpointermove=e=>{if(!B.cur)return;const p=pos(e);
     if(B.cur.tool==="line"||B.cur.tool==="rect"){B.cur.pts=[B.cur.pts[0],p];B.pending=[B.cur.pts[0],p]}else{B.cur.pts.push(p);B.pending.push(p)}
     B.redraw();if(!B.timer)B.timer=setTimeout(flush,50)};
   const up=()=>{if(!B.cur)return;clearTimeout(B.timer);flush();B.strokes.push(B.cur);send("end",{id:B.cur.id});B.cur=null;B.redraw()};
   cv.onpointerup=up;cv.onpointercancel=up;
-  // remote strokes
+  // remote
   const live={};
   const onSeg=s=>{let st=live[s.id]||B.strokes.find(x=>x.id===s.id);
-    if(!st){st={id:s.id,by:s.by,tool:s.tool,color:s.color,size:s.size,pts:[]};live[s.id]=st;B.strokes.push(st)}
-    if(s.shape)st.pts=s.pts;else st.pts.push(...s.pts);B.redraw()};
+    if(!st){st={id:s.id,by:s.by,pid:s.pid||first,tool:s.tool,color:s.color,size:s.size,pts:[]};live[s.id]=st;B.strokes.push(st)}
+    if(s.shape)st.pts=s.pts;else st.pts.push(...s.pts);if((st.pid||first)===B.pid)B.redraw()};
+  const okPages=a=>Array.isArray(a)&&a.length&&a.length<=200&&a.every(p=>p&&typeof p.pid==="string"&&(p.bg===null||(typeof p.bg==="string"&&p.bg.startsWith(B.id+"/"))));
   B.ro=new ResizeObserver(()=>B.redraw());B.ro.observe(box);B.redraw();note();
-  // realtime channel (Supabase Realtime broadcast; free plan)
   try{
     B.ch=sb.channel("board-"+id,{config:{broadcast:{self:false}}})
       .on("broadcast",{event:"seg"},({payload})=>onSeg(payload))
       .on("broadcast",{event:"end"},({payload})=>{delete live[payload.id]})
       .on("broadcast",{event:"del"},({payload})=>{B.strokes=B.strokes.filter(x=>x.id!==payload.id);B.redraw()})
-      .on("broadcast",{event:"clear"},()=>{B.strokes=[];B.redraw()})
+      .on("broadcast",{event:"clear"},({payload})=>{const pid=payload&&payload.pid;B.strokes=pid?B.strokes.filter(s=>(s.pid||first)!==pid):[];B.redraw()})
       .on("broadcast",{event:"lock"},({payload})=>{B.locked=!!payload.locked;note()})
-      .on("broadcast",{event:"hello"},()=>{if(!teacher&&!B.strokes.length)return; // the teacher (or anyone with content) shares the board with newcomers
-        send("lock",{locked:B.locked});for(let i=0;i<B.strokes.length;i+=40)send("state",{strokes:B.strokes.slice(i,i+40)})})
-      .on("broadcast",{event:"state"},({payload})=>{(payload.strokes||[]).forEach(s=>{if(!B.strokes.some(x=>x.id===s.id))B.strokes.push(s)});B.redraw()})
+      .on("broadcast",{event:"doc"},({payload})=>{if(!okPages(payload.pages))return;B.pages=payload.pages;if(!B.pages.some(p=>p.pid===B.pid))B.pid=B.pages[0].pid;B.redraw()})
+      .on("broadcast",{event:"page"},({payload})=>goPage(payload.pid,false))
+      .on("broadcast",{event:"hello"},()=>{const hasContent=B.strokes.length||B.pages.some(p=>p.bg)||B.pages.length>1;if(!teacher&&!hasContent)return;
+        send("state",{pages:B.pages,pid:B.pid,locked:B.locked,strokes:[]});for(let i=0;i<B.strokes.length;i+=40)send("state",{strokes:B.strokes.slice(i,i+40)})})
+      .on("broadcast",{event:"state"},({payload})=>{if(okPages(payload.pages)){B.pages=payload.pages;B.pid=B.pages.some(p=>p.pid===payload.pid)?payload.pid:B.pages[0].pid;
+          // strokes drawn on our default blank page move to the shared first page
+          B.strokes.forEach(s=>{if(s.pid===first&&!B.pages.some(p=>p.pid===first))s.pid=B.pages[0].pid})}
+        if("locked" in payload){B.locked=!!payload.locked;note()}
+        (payload.strokes||[]).forEach(s=>{if(!B.strokes.some(x=>x.id===s.id))B.strokes.push(s)});B.redraw()})
       .subscribe(st=>{if(st==="SUBSCRIBED")send("hello",{})});
   }catch(e){console.error(e)}
 }
