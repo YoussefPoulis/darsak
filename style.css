@@ -107,3 +107,10 @@ form.f{display:grid;gap:14px;max-width:720px}
 .ltimer.soon{background:light-dark(#fff3d6,#3a2b06);color:var(--warn)}
 .ltimer.warn{background:light-dark(#fde3e1,#3b1512);color:var(--bad)}
 .ltimer.after{background:light-dark(#eef1f1,#1f2a29);color:var(--mut)}
+
+img.av.pic{object-fit:cover;background:var(--teal2)}
+.av.lg{width:84px;height:84px;font-size:28px}
+.meav{width:32px;height:32px;border-radius:50%;object-fit:cover}
+video.intro{width:100%;max-height:340px;border-radius:12px;background:#000;display:block;margin:10px 0}
+video.intro.sm{max-height:220px}
+.media{display:grid;gap:16px;padding:14px;border:1.5px dashed var(--line);border-radius:14px}

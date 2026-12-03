@@ -33,7 +33,7 @@ haveAcc:"I have an account",newAcc:"New here? Create account",checkEmail:"Accoun
 welcome:"Welcome!",classH:"Your lesson",leave:"Leave lesson",loadingClass:"Connecting to your classroom…",
 errGeneric:"Something went wrong",setupH:"Almost there",setupP:"Open config.js and paste your Supabase URL and anon key (see README step 3).",
 notAdmin:"This page is for the admin only.",slow:"The server is slow to answer. Check your internet and refresh.",
-moneyNav:"Money",moneyH:"Money",mComm:"Your commission earned",mHeld:"Held for upcoming lessons",mStu:"Student balances",mTea:"Owed to teachers",mTop:"Total top-ups received",mWd:"Total paid to teachers",checkFirst:"Check your InstaPay / bank app that this money arrived before approving.",sendFirst:"Send the money first, then tap Mark as sent.",layBoth:"Video + board",layVideo:"Video",layBoard:"Board",tPen:"Pen",tHl:"Highlighter",tLine:"Line",tRect:"Rectangle",tErase:"Eraser",tUndo:"Undo my last stroke",tSave:"Save board as image",tLock:"Lock / unlock board for students",tClear:"Clear this page",bLocked:"The teacher has locked the board.",bLockedT:"Board locked: only you can draw.",tUpload:"Upload a worksheet, image or PDF",pPrev:"Previous page",pNext:"Next page",pAdd:"Add a blank page",pptHint:"PowerPoint can't be opened here. In PowerPoint choose File → Save As → PDF, then upload the PDF.",readingPdf:"Opening PDF…",preparing:"Preparing page",uploading:"Uploading page",pdfMax:"Only the first 30 pages were added.",pdfFail:"Could not load the PDF reader. Check your internet.",imgFail:"Could not open this file.",fileType:"Please upload an image or a PDF.",loadingPage:"Loading page…",opensAt:"Classroom opens at",winClosed:"The classroom for this lesson is closed.",noLesson:"Lesson not found.",noTime:"This lesson has no scheduled time.",back:"Back to my lessons",startsIn:"Starts in",timeLeft:"Time left",ended:"Lesson time is over",closesIn:"room closes in",fiveLeft:"5 minutes left in this lesson.",role_student:"Student",role_tutor:"Teacher",role_admin:"Admin",iAm:"I am a",teachersOnly:"This page is for teacher accounts."},
+moneyNav:"Money",moneyH:"Money",mComm:"Your commission earned",mHeld:"Held for upcoming lessons",mStu:"Student balances",mTea:"Owed to teachers",mTop:"Total top-ups received",mWd:"Total paid to teachers",checkFirst:"Check your InstaPay / bank app that this money arrived before approving.",sendFirst:"Send the money first, then tap Mark as sent.",layBoth:"Video + board",layVideo:"Video",layBoard:"Board",tPen:"Pen",tHl:"Highlighter",tLine:"Line",tRect:"Rectangle",tErase:"Eraser",tUndo:"Undo my last stroke",tSave:"Save board as image",tLock:"Lock / unlock board for students",tClear:"Clear this page",bLocked:"The teacher has locked the board.",bLockedT:"Board locked: only you can draw.",tUpload:"Upload a worksheet, image or PDF",pPrev:"Previous page",pNext:"Next page",pAdd:"Add a blank page",pptHint:"PowerPoint can't be opened here. In PowerPoint choose File → Save As → PDF, then upload the PDF.",readingPdf:"Opening PDF…",preparing:"Preparing page",uploading:"Uploading page",pdfMax:"Only the first 30 pages were added.",pdfFail:"Could not load the PDF reader. Check your internet.",imgFail:"Could not open this file.",fileType:"Please upload an image or a PDF.",loadingPage:"Loading page…",opensAt:"Classroom opens at",winClosed:"The classroom for this lesson is closed.",noLesson:"Lesson not found.",noTime:"This lesson has no scheduled time.",back:"Back to my lessons",startsIn:"Starts in",timeLeft:"Time left",ended:"Lesson time is over",closesIn:"room closes in",fiveLeft:"5 minutes left in this lesson.",account:"My account",accH:"My account",photo:"Profile photo",photoReq:"Profile photo (required)",changePhoto:"Choose photo",photoOk:"Photo updated.",videoReq:"Intro video, 1–2 minutes (required)",videoTip:"Say hello, what you teach, who you teach and how your lessons work.",uploadVideo:"Upload video",recordVideo:"Record with camera",stopRec:"Stop",recMin:"Record at least 1 minute. Recording stops by itself at 2:00.",videoLen:"The intro video must be between 1 and 2 minutes long.",videoBig:"This video is bigger than 50 MB. Record in 720p, or use “Record with camera”.",videoType:"Please upload an MP4, MOV or WebM video.",uploadingVideo:"Uploading video… please keep this page open.",videoOk:"Intro video uploaded.",camFail:"Camera or microphone is not available. Allow access in the browser and try again.",needMedia:"Please add your profile photo and intro video first.",noPhoto:"No photo yet.",noVideo:"No intro video yet.",hasVideo:"Intro video",role_student:"Student",role_tutor:"Teacher",role_admin:"Admin",iAm:"I am a",teachersOnly:"This page is for teacher accounts."},
 ar:{brand:"درسك",find:"ابحث عن مدرّس",bookings:"دروسي",teach:"درّس معنا",admin:"الإدارة",wallet:"محفظتي",earnings:"أرباحي",profile:"ملفي",tLessons:"دروسي",lang:"English",login:"تسجيل الدخول",logout:"خروج",
 h1:"تعلّم أي مادة مع مدرّس من الشرق الأوسط",sub:"دروس أونلاين فردية بالعربية أو الإنجليزية. اشحن رصيدك، احجز موعدًا، وقابل مدرّسك في فصلك الخاص بالفيديو.",
 search:"بحث",searchPh:"الاسم أو الموضوع…",subject:"المادة",any:"كل المواد",maxp:"أقصى سعر للساعة",speaks:"يتحدث",anyl:"أي لغة",
@@ -66,7 +66,7 @@ haveAcc:"لديّ حساب",newAcc:"جديد هنا؟ أنشئ حسابًا",che
 welcome:"أهلًا بك!",classH:"درسك",leave:"غادر الدرس",loadingClass:"جارٍ الاتصال بفصلك…",
 errGeneric:"حدث خطأ",setupH:"خطوة أخيرة",setupP:"افتح ملف config.js والصق رابط Supabase والمفتاح العام (الخطوة 3 في دليل الإعداد).",
 notAdmin:"هذه الصفحة للإدارة فقط.",slow:"الخادم بطيء في الرد. تأكد من الإنترنت ثم حدّث الصفحة.",
-moneyNav:"المالية",moneyH:"المالية",mComm:"عمولتك المكتسبة",mHeld:"محجوز لدروس قادمة",mStu:"أرصدة الطلاب",mTea:"مستحق للمدرّسين",mTop:"إجمالي الشحن المستلم",mWd:"إجمالي المدفوع للمدرّسين",checkFirst:"تأكد من وصول المبلغ في تطبيق إنستاباي أو البنك قبل الموافقة.",sendFirst:"أرسل المبلغ أولًا، ثم اضغط تم الإرسال.",layBoth:"فيديو + سبورة",layVideo:"فيديو",layBoard:"سبورة",tPen:"قلم",tHl:"قلم تمييز",tLine:"خط",tRect:"مستطيل",tErase:"ممحاة",tUndo:"تراجع عن آخر رسم لي",tSave:"حفظ السبورة كصورة",tLock:"قفل / فتح السبورة للطلاب",tClear:"مسح هذه الصفحة",bLocked:"المدرّس قام بقفل السبورة.",bLockedT:"السبورة مقفلة: أنت فقط يمكنك الرسم.",tUpload:"ارفع ورقة عمل أو صورة أو PDF",pPrev:"الصفحة السابقة",pNext:"الصفحة التالية",pAdd:"أضف صفحة فارغة",pptHint:"لا يمكن فتح PowerPoint هنا. من PowerPoint اختر ملف ← حفظ باسم ← PDF، ثم ارفع ملف PDF.",readingPdf:"جارٍ فتح ملف PDF…",preparing:"جارٍ تجهيز الصفحة",uploading:"جارٍ رفع الصفحة",pdfMax:"تمت إضافة أول 30 صفحة فقط.",pdfFail:"تعذّر تحميل قارئ PDF. تأكد من الإنترنت.",imgFail:"تعذّر فتح هذا الملف.",fileType:"ارفع صورة أو ملف PDF.",loadingPage:"جارٍ تحميل الصفحة…",opensAt:"يفتح الفصل الساعة",winClosed:"تم إغلاق فصل هذا الدرس.",noLesson:"الدرس غير موجود.",noTime:"لا يوجد موعد محدد لهذا الدرس.",back:"العودة لدروسي",startsIn:"يبدأ بعد",timeLeft:"الوقت المتبقي",ended:"انتهى وقت الدرس",closesIn:"يُغلق الفصل بعد",fiveLeft:"متبقٍ 5 دقائق على نهاية الدرس.",role_student:"طالب",role_tutor:"مدرّس",role_admin:"مدير",iAm:"أنا",teachersOnly:"هذه الصفحة لحسابات المدرّسين."}};
+moneyNav:"المالية",moneyH:"المالية",mComm:"عمولتك المكتسبة",mHeld:"محجوز لدروس قادمة",mStu:"أرصدة الطلاب",mTea:"مستحق للمدرّسين",mTop:"إجمالي الشحن المستلم",mWd:"إجمالي المدفوع للمدرّسين",checkFirst:"تأكد من وصول المبلغ في تطبيق إنستاباي أو البنك قبل الموافقة.",sendFirst:"أرسل المبلغ أولًا، ثم اضغط تم الإرسال.",layBoth:"فيديو + سبورة",layVideo:"فيديو",layBoard:"سبورة",tPen:"قلم",tHl:"قلم تمييز",tLine:"خط",tRect:"مستطيل",tErase:"ممحاة",tUndo:"تراجع عن آخر رسم لي",tSave:"حفظ السبورة كصورة",tLock:"قفل / فتح السبورة للطلاب",tClear:"مسح هذه الصفحة",bLocked:"المدرّس قام بقفل السبورة.",bLockedT:"السبورة مقفلة: أنت فقط يمكنك الرسم.",tUpload:"ارفع ورقة عمل أو صورة أو PDF",pPrev:"الصفحة السابقة",pNext:"الصفحة التالية",pAdd:"أضف صفحة فارغة",pptHint:"لا يمكن فتح PowerPoint هنا. من PowerPoint اختر ملف ← حفظ باسم ← PDF، ثم ارفع ملف PDF.",readingPdf:"جارٍ فتح ملف PDF…",preparing:"جارٍ تجهيز الصفحة",uploading:"جارٍ رفع الصفحة",pdfMax:"تمت إضافة أول 30 صفحة فقط.",pdfFail:"تعذّر تحميل قارئ PDF. تأكد من الإنترنت.",imgFail:"تعذّر فتح هذا الملف.",fileType:"ارفع صورة أو ملف PDF.",loadingPage:"جارٍ تحميل الصفحة…",opensAt:"يفتح الفصل الساعة",winClosed:"تم إغلاق فصل هذا الدرس.",noLesson:"الدرس غير موجود.",noTime:"لا يوجد موعد محدد لهذا الدرس.",back:"العودة لدروسي",startsIn:"يبدأ بعد",timeLeft:"الوقت المتبقي",ended:"انتهى وقت الدرس",closesIn:"يُغلق الفصل بعد",fiveLeft:"متبقٍ 5 دقائق على نهاية الدرس.",account:"حسابي",accH:"حسابي",photo:"الصورة الشخصية",photoReq:"الصورة الشخصية (مطلوبة)",changePhoto:"اختر صورة",photoOk:"تم تحديث الصورة.",videoReq:"فيديو تعريفي من 1 إلى 2 دقيقة (مطلوب)",videoTip:"عرّف بنفسك، ما الذي تدرّسه، ولمن، وكيف تكون دروسك.",uploadVideo:"ارفع فيديو",recordVideo:"سجّل بالكاميرا",stopRec:"إيقاف",recMin:"سجّل دقيقة واحدة على الأقل. يتوقف التسجيل تلقائيًا عند 2:00.",videoLen:"يجب أن تكون مدة الفيديو التعريفي بين دقيقة ودقيقتين.",videoBig:"حجم الفيديو أكبر من 50 ميجابايت. سجّل بدقة 720p أو استخدم «سجّل بالكاميرا».",videoType:"ارفع فيديو بصيغة MP4 أو MOV أو WebM.",uploadingVideo:"جارٍ رفع الفيديو… لا تغلق الصفحة.",videoOk:"تم رفع الفيديو التعريفي.",camFail:"الكاميرا أو الميكروفون غير متاحين. اسمح بالوصول من المتصفح وحاول مرة أخرى.",needMedia:"من فضلك أضف صورتك الشخصية والفيديو التعريفي أولًا.",noPhoto:"لا توجد صورة بعد.",noVideo:"لا يوجد فيديو تعريفي بعد.",hasVideo:"فيديو تعريفي",role_student:"طالب",role_tutor:"مدرّس",role_admin:"مدير",iAm:"أنا",teachersOnly:"هذه الصفحة لحسابات المدرّسين."}};
 const SUBJ=[["math","Mathematics","رياضيات"],["physics","Physics","فيزياء"],["chem","Chemistry","كيمياء"],["bio","Biology","أحياء"],["english","English","الإنجليزية"],["arabic","Arabic","العربية"],["french","French","الفرنسية"],["german","German","الألمانية"],["prog","Programming","برمجة"],["igcse","IGCSE","IGCSE"],["thanaweya","Thanaweya Amma","الثانوية العامة"],["uni","University engineering","هندسة جامعية"]];
 const LANGS=[["ar","Arabic","العربية"],["en","English","الإنجليزية"],["fr","French","الفرنسية"],["de","German","الألمانية"]];
 const DAYS={en:["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],ar:["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"]};
@@ -105,6 +105,20 @@ const cfg=window.DARSAK_CONFIG||{};
 let sb=null;
 try{if(cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("YOUR-PROJECT"))sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,cfg.PER_TAB_LOGIN?{auth:{storage:window.sessionStorage,storageKey:"darsak-auth-tab"}}:{})}catch(e){console.error(e)}
 
+const PUB=(cfg.SUPABASE_URL||"")+"/storage/v1/object/public/";
+const okPub=u=>typeof u==="string"&&u.startsWith(PUB)&&/^[\w\-./:%]+$/.test(u);
+const avatarHtml=(url,name,id,cls="av")=>okPub(url)?`<img class="${cls} pic" src="${esc(url)}" alt="" loading="lazy">`:`<div class="${cls}" style="background:${colorOf(id)}">${esc(ini(name))}</div>`;
+async function uploadPublic(bucket,blob,ext,ctype){const path=`${uid()}/${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}.${ext}`;
+  const {error}=await sb.storage.from(bucket).upload(path,blob,{contentType:ctype,upsert:false});if(error)throw error;return PUB+bucket+"/"+path}
+async function squarePhoto(file){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(t("imgFail")));i.src=url});
+  const side=Math.min(img.width,img.height),c=document.createElement("canvas");c.width=c.height=480;const x=c.getContext("2d");
+  x.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,480,480);return await canvasToJpeg(c)}finally{URL.revokeObjectURL(url)}}
+const videoType=f=>{const n=(f.name||"").toLowerCase();if(/^video\/(mp4|webm|quicktime)/.test(f.type||""))return f.type.split(";")[0];return n.endsWith(".mov")?"video/quicktime":n.endsWith(".webm")?"video/webm":n.endsWith(".mp4")||n.endsWith(".m4v")?"video/mp4":""};
+const videoDuration=blob=>new Promise(res=>{const v=document.createElement("video");v.preload="metadata";const u=URL.createObjectURL(blob);
+  v.onloadedmetadata=()=>{const d=v.duration;URL.revokeObjectURL(u);res(isFinite(d)?d:NaN)};v.onerror=()=>{URL.revokeObjectURL(u);res(NaN)};v.src=u});
+async function setMyPhoto(file){const blob=await squarePhoto(file);const url=await uploadPublic("avatars",blob,"jpg","image/jpeg");
+  await q(sb.from("profiles").update({avatar_url:url}).eq("id",uid()));if(S.me)await q(sb.from("tutors").update({photo_url:url}).eq("id",uid()));
+  if(S.profile)S.profile.avatar_url=url;return url}
 const S={session:null,profile:null,me:null,tutors:[],bookings:[],pending:[],settings:{},balance:0,tx:[],topups:[],wds:[],aTop:[],aWd:[],names:{},loaded:false};
 const uid=()=>S.session?.user?.id||null;
 const role=()=>uid()?(S.profile?.role||"student"):null;
@@ -142,16 +156,18 @@ async function loadAll(){
 }
 
 // ---------- Routing ----------
-const VIEWS=["find","bookings","teach","admin","login","wallet","money"];
+const VIEWS=["find","bookings","teach","admin","login","wallet","money","account"];
 function view(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("class/"))return"class";return VIEWS.includes(h)?h:home()}
 function chrome(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   $("#brand").textContent=t("brand");$("#langBtn").textContent=t("lang");
   const v=view();
-  const items=isAdmin()?[["admin","admin"],["money","moneyNav"],["find","find"]]:isTutor()?[["bookings","tLessons"],["wallet","earnings"],["teach","profile"]]:isStudent()?[["find","find"],["bookings","bookings"],["wallet","wallet"]]:[["find","find"],["teach","teach"]];
+  const items=isAdmin()?[["admin","admin"],["money","moneyNav"],["find","find"],["account","account"]]:isTutor()?[["bookings","tLessons"],["wallet","earnings"],["teach","profile"]]:isStudent()?[["find","find"],["bookings","bookings"],["wallet","wallet"],["account","account"]]:[["find","find"],["teach","teach"]];
   $("#nav").innerHTML=items.map(([k,l])=>`<a href="#${k}" class="${k===v?"on":""}">${esc(t(l))}</a>`).join("");
   document.title=(role()?t("role_"+role())+" · ":"")+t("brand");
   const ab=$("#authBtn");ab.hidden=!sb;ab.textContent=uid()?t("logout"):t("login");
+  let av=$("#meAv");if(!av){av=document.createElement("img");av.id="meAv";av.alt="";av.className="meav";$("#meName").before(av)}
+  const au=S.profile?.avatar_url;if(role()&&okPub(au)){av.src=au;av.hidden=false}else{av.hidden=true;av.removeAttribute("src")}
   $("#meName").textContent=role()?(t("role_"+role())+" · "+(S.profile?.full_name||"")+((isStudent()||isTutor())?" · "+money(S.balance):"")):"";
 }
 function render(){
@@ -159,18 +175,19 @@ function render(){
   if(!sb){$("#app").innerHTML=`<div class="setup"><h2>${esc(t("setupH"))}</h2><p>${esc(t("setupP"))}</p></div>`;return}
   const v=view();
   if(v!=="find")$("#app").innerHTML="";
-  ({find:renderFind,bookings:renderBookings,teach:renderTeach,admin:renderAdmin,login:renderLogin,class:renderClass,wallet:renderWallet,money:renderMoney})[v]();
+  ({find:renderFind,bookings:renderBookings,teach:renderTeach,admin:renderAdmin,login:renderLogin,class:renderClass,wallet:renderWallet,money:renderMoney,account:renderAccount})[v]();
 }
 async function refresh(){await loadAll();render()}
 
 // ---------- Find ----------
 let F={q:"",sub:"",max:1000,lg:""};
 function card(x){
-  return `<article class="card"><div class="who"><div class="av" style="background:${colorOf(x.id)}">${esc(ini(x.name))}</div><div><b>${esc(x.name)}</b><span>${esc(x.country)}</span></div></div>
+  return `<article class="card"><div class="who">${avatarHtml(x.photo_url,x.name,x.id)}<div><b>${esc(x.name)}</b><span>${esc(x.country)}</span></div></div>
   <div style="font-weight:600">${esc(x.headline)}</div>
   <div class="chips">${(x.subjects||[]).map(s=>`<span class="chip">${esc(subName(s))}</span>`).join("")}</div>
   <p class="bio">${esc(x.bio)}</p>
   <div class="tag">${esc(t("langs"))}: ${(x.languages||[]).map(lgName).map(esc).join(" · ")}</div>
+  ${okPub(x.video_url)?`<div class="tag">▶ ${esc(t("hasVideo"))}</div>`:""}
   <div class="row"><div class="price">${esc(money(x.price))} <small>${esc(t("hr"))}</small></div>
   <div style="display:flex;gap:6px"><button class="btn alt sm" data-prof="${esc(x.id)}">${esc(t("view"))}</button><button class="btn sm" data-prof="${esc(x.id)}">${esc(t("book"))}</button></div></div></article>`;
 }
@@ -208,7 +225,8 @@ let pick=null,pickDate=null;
 function openTutor(id){
   const x=S.tutors.find(z=>z.id===id);if(!x)return;pick=null;pickDate=null;
   const enough=S.balance>=+x.price;
-  $("#sheet").innerHTML=`<div class="who"><div class="av" style="background:${colorOf(x.id)}">${esc(ini(x.name))}</div><div><b>${esc(x.name)}</b><span>${esc(x.country)} · ${esc(money(x.price))} ${esc(t("hr"))}</span></div></div>
+  $("#sheet").innerHTML=`<div class="who">${avatarHtml(x.photo_url,x.name,x.id,"av lg")}<div><b>${esc(x.name)}</b><span>${esc(x.country)} · ${esc(money(x.price))} ${esc(t("hr"))}</span></div></div>
+  ${okPub(x.video_url)?`<video class="intro" controls preload="metadata" playsinline src="${esc(x.video_url)}"></video>`:""}
   <h3 style="margin:14px 0 6px">${esc(x.headline)}</h3><p style="margin:0 0 10px;white-space:pre-line">${esc(x.bio)}</p>
   <div class="chips" style="margin-bottom:8px">${x.subjects.map(s=>`<span class="chip">${esc(subName(s))}</span>`).join("")}</div>
   <div class="tag" style="margin-bottom:16px">${esc(t("langs"))}: ${x.languages.map(lgName).map(esc).join(" · ")}</div>
@@ -494,10 +512,15 @@ let tf=null;
 function renderTeach(){
   if(!uid()){mode="signup";signRole="tutor";location.hash="login";return}
   if(!isTutor()){$("#app").innerHTML=`<section class="band"><div class="wrap"><div class="empty">${esc(t("teachersOnly"))}</div></div></section>`;return}
-  const m=S.me;if(!tf)tf={subs:[...(m?.subjects||[])],slots:[...(m?.slots||[])],langs:m?.languages?.length?[...m.languages]:["ar"]};
+  const m=S.me;if(!tf)tf={subs:[...(m?.subjects||[])],slots:[...(m?.slots||[])],langs:m?.languages?.length?[...m.languages]:["ar"],photo:m?.photo_url||S.profile?.avatar_url||null,video:m?.video_url||null};
   $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("tH"))}</h2><p class="tag" style="font-size:15px;margin:-6px 0 18px">${esc(t("tSub"))}</p>
   ${m?`<p>${esc(t("yourStatus"))}: <span class="pill ${m.status==="live"?"p-ok":m.status==="pending"?"p-wait":"p-no"}">${esc(t("ps_"+m.status))}</span></p>`:""}
-  <form class="f" id="tf"><div class="two"><div><label for="tn">${esc(t("fullName"))}</label><input id="tn" required maxlength="80"></div><div><label for="tc">${esc(t("country"))}</label><select id="tc">${COUNTRIES.map(c=>`<option>${c}</option>`).join("")}</select></div></div>
+  <form class="f" id="tf">
+  <div class="media"><div><label>${esc(t("photoReq"))}</label><div class="who"><span id="tPhotoBox"></span><label class="btn alt sm" style="cursor:pointer">${esc(t("changePhoto"))}<input type="file" id="tPhoto" accept="image/*" hidden></label></div></div>
+  <div><label>${esc(t("videoReq"))}</label><p class="tag" style="margin:0 0 6px">${esc(t("videoTip"))}</p><div id="tVideoBox"></div>
+    <div class="row" style="justify-content:flex-start;margin-top:6px"><label class="btn alt sm" style="cursor:pointer">${esc(t("uploadVideo"))}<input type="file" id="tVideo" accept="video/mp4,video/webm,video/quicktime,.mov,.mp4,.webm" hidden></label><button type="button" class="btn alt sm" id="tRec">● ${esc(t("recordVideo"))}</button></div>
+    <div id="recBox" hidden><video id="recPrev" muted playsinline class="intro"></video><div class="row" style="margin:0"><b id="recTime">0:00 / 2:00</b><button type="button" class="btn acc sm" id="recStop" disabled>■ ${esc(t("stopRec"))}</button></div><p class="tag">${esc(t("recMin"))}</p></div></div></div>
+  <div class="two"><div><label for="tn">${esc(t("fullName"))}</label><input id="tn" required maxlength="80"></div><div><label for="tc">${esc(t("country"))}</label><select id="tc">${COUNTRIES.map(c=>`<option>${c}</option>`).join("")}</select></div></div>
   <div><label for="th">${esc(t("headline"))}</label><input id="th" required maxlength="120" placeholder="${esc(t("headPh"))}"></div>
   <div><label>${esc(t("subs"))}</label><div class="chips">${SUBJ.map(s=>`<button type="button" class="chip${tf.subs.includes(s[0])?" on":""}" data-k="subs" data-v="${s[0]}">${esc(s[L()])}</button>`).join("")}</div></div>
   <div><label>${esc(t("lg"))}</label><div class="chips">${LANGS.map(s=>`<button type="button" class="chip${tf.langs.includes(s[0])?" on":""}" data-k="langs" data-v="${s[0]}">${esc(s[L()])}</button>`).join("")}</div></div>
@@ -508,12 +531,40 @@ function renderTeach(){
   $("#tn").value=m?.name||S.profile?.full_name||"";$("#tc").value=m?.country||"Egypt";$("#th").value=m?.headline||"";
   $("#tp").value=m?.price??200;$("#tw").value=S.profile?.whatsapp||"";$("#tb").value=m?.bio||"";
   $("#tf").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const a=tf[b.dataset.k],v=b.dataset.v,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.classList.toggle("on",i<0)});
+  const showPhoto=()=>{$("#tPhotoBox").innerHTML=avatarHtml(tf.photo,$("#tn")?.value||S.profile?.full_name,uid(),"av lg")};
+  const showVideo=()=>{$("#tVideoBox").innerHTML=okPub(tf.video)?`<video class="intro" controls preload="metadata" playsinline src="${esc(tf.video)}"></video>`:`<div class="empty" style="padding:18px">${esc(t("noVideo"))}</div>`};
+  showPhoto();showVideo();
+  $("#tPhoto").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;toast(t("uploading"));
+    try{tf.photo=await uploadPublic("avatars",await squarePhoto(f),"jpg","image/jpeg");showPhoto();toast(t("photoOk"))}catch(err){fail(err)}};
+  const putVideo=async(blob,type,secs)=>{if(blob.size>50*1024*1024)return toast(t("videoBig"));
+    if(!(secs>=55&&secs<=125))return toast(t("videoLen"));
+    const btns=$("#tf").querySelectorAll("button,input");btns.forEach(b=>b.disabled=true);toast(t("uploadingVideo"));
+    try{tf.video=await uploadPublic("intros",blob,type==="video/quicktime"?"mov":type==="video/webm"?"webm":"mp4",type);showVideo();toast(t("videoOk"))}catch(err){fail(err)}finally{btns.forEach(b=>b.disabled=false);$("#recStop").disabled=true}};
+  $("#tVideo").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const type=videoType(f);if(!type)return toast(t("videoType"));
+    if(f.size>50*1024*1024)return toast(t("videoBig"));const d=await videoDuration(f);putVideo(f,type,isNaN(d)?60:d)};
+  let rec=null,stream=null,recT0=0,recTick=null;
+  const stopStream=()=>{clearInterval(recTick);recTick=null;try{stream&&stream.getTracks().forEach(x=>x.stop())}catch(e){}stream=null};
+  $("#tRec").onclick=async()=>{if(rec)return;
+    try{stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:true})}catch(e){return toast(t("camFail"))}
+    const types=["video/mp4;codecs=avc1,mp4a","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+    const mt=types.find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x))||"";
+    const chunks=[];rec=new MediaRecorder(stream,mt?{mimeType:mt,videoBitsPerSecond:1500000}:{videoBitsPerSecond:1500000});
+    rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    rec.onstop=()=>{const secs=(Date.now()-recT0)/1000;const type=(rec.mimeType||mt||"video/webm").split(";")[0];rec=null;stopStream();$("#recBox").hidden=true;
+      putVideo(new Blob(chunks,{type}),type,secs)};
+    $("#recBox").hidden=false;const pv=$("#recPrev");pv.srcObject=stream;pv.play().catch(()=>{});
+    recT0=Date.now();rec.start(1000);
+    recTick=setInterval(()=>{const s2=Math.floor((Date.now()-recT0)/1000);$("#recTime").textContent=Math.floor(s2/60)+":"+String(s2%60).padStart(2,"0")+" / 2:00";
+      $("#recStop").disabled=s2<60;if(s2>=120&&rec&&rec.state==="recording")rec.stop()},250)};
+  $("#recStop").onclick=()=>{if(rec&&rec.state==="recording")rec.stop()};
+  $("#tn").oninput=()=>{if(!okPub(tf.photo))showPhoto()};
   $("#tf").onsubmit=async e=>{e.preventDefault();
+    if(!okPub(tf.photo)||!okPub(tf.video))return toast(t("needMedia"));
     if(!tf.subs.length||!tf.slots.length||!tf.langs.length)return toast(t("pickSub"));
     const btn=$("#tsave");btn.disabled=true;
     try{
-      await q(sb.from("profiles").update({whatsapp:$("#tw").value.trim()}).eq("id",uid()));
-      await q(sb.from("tutors").upsert({id:uid(),name:$("#tn").value.trim(),country:$("#tc").value,headline:$("#th").value.trim(),bio:$("#tb").value.trim(),subjects:[...tf.subs],languages:[...tf.langs],price:Math.max(1,+$("#tp").value||100),slots:[...tf.slots]}));
+      await q(sb.from("profiles").update({whatsapp:$("#tw").value.trim(),avatar_url:tf.photo}).eq("id",uid()));
+      await q(sb.from("tutors").upsert({id:uid(),photo_url:tf.photo,video_url:tf.video,name:$("#tn").value.trim(),country:$("#tc").value,headline:$("#th").value.trim(),bio:$("#tb").value.trim(),subjects:[...tf.subs],languages:[...tf.langs],price:Math.max(1,+$("#tp").value||100),slots:[...tf.slots]}));
       toast(t("tDone"));tf=null;await refresh();
     }catch(err){fail(err);btn.disabled=false}};
 }
@@ -527,7 +578,7 @@ function renderAdmin(){
   $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("aH"))}</h2>
   <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="stat"><b>${S.tutors.length}</b>${esc(t("live"))}</div><div class="stat"><b>${S.pending.length}</b>${esc(t("pend"))}</div><a class="stat" href="#money" style="text-decoration:none;color:inherit"><b>${S.aTop.length}</b>${esc(t("pTop"))}</a><a class="stat" href="#money" style="text-decoration:none;color:inherit"><b>${S.aWd.length}</b>${esc(t("pWd"))}</a></div>
 
-  <h3>${esc(t("pendH"))}</h3><div class="list" style="margin-bottom:24px">${S.pending.length?S.pending.map(x=>`<div class="item"><div class="row" style="margin:0"><b>${esc(x.name)} · ${esc(x.country)} · ${esc(money(x.price))}</b><div style="display:flex;gap:6px"><button class="btn sm" data-ts="live" data-id="${esc(x.id)}">${esc(t("approve"))}</button><button class="btn alt sm" data-ts="rejected" data-id="${esc(x.id)}">${esc(t("reject"))}</button></div></div><div>${esc(x.headline)}</div><div class="tag">${x.subjects.map(subName).map(esc).join(" · ")} — ${x.slots.map(slotName).map(esc).join(", ")}</div><div class="tag" style="white-space:pre-line">${esc(x.bio)}</div></div>`).join(""):`<div class="empty">${esc(t("noPend"))}</div>`}</div>
+  <h3>${esc(t("pendH"))}</h3><div class="list" style="margin-bottom:24px">${S.pending.length?S.pending.map(x=>`<div class="item"><div class="who">${avatarHtml(x.photo_url,x.name,x.id)}<span class="tag">${okPub(x.photo_url)?"":esc(t("noPhoto"))} ${okPub(x.video_url)?"":esc(t("noVideo"))}</span></div>${okPub(x.video_url)?`<video class="intro sm" controls preload="metadata" playsinline src="${esc(x.video_url)}"></video>`:""}<div class="row" style="margin:0"><b>${esc(x.name)} · ${esc(x.country)} · ${esc(money(x.price))}</b><div style="display:flex;gap:6px"><button class="btn sm" data-ts="live" data-id="${esc(x.id)}">${esc(t("approve"))}</button><button class="btn alt sm" data-ts="rejected" data-id="${esc(x.id)}">${esc(t("reject"))}</button></div></div><div>${esc(x.headline)}</div><div class="tag">${x.subjects.map(subName).map(esc).join(" · ")} — ${x.slots.map(slotName).map(esc).join(", ")}</div><div class="tag" style="white-space:pre-line">${esc(x.bio)}</div></div>`).join(""):`<div class="empty">${esc(t("noPend"))}</div>`}</div>
 
   <h3>${esc(t("allBk"))}</h3><div class="list" style="margin-bottom:24px">${S.bookings.length?S.bookings.map(b=>`<div class="item"><div class="row" style="margin:0"><b>${b.lesson_at?esc(when(b.lesson_at)):esc(slotName(b.slot))} · ${esc(b.tutors?.name||"")} · ${esc(nm(b.student_id)||b.student_name)}</b>${pill(b.status)}</div>
   <div class="tag">${b.amount_egp?esc(money(b.amount_egp))+" · ":""}WhatsApp: <span dir="ltr">${esc(wa(b.student_id))}</span>${b.note?" — "+esc(b.note):""}</div>
@@ -561,6 +612,24 @@ function renderMoney(){
     adminRun($("#ssave"),()=>q(sb.from("settings").update({instapay_address:$("#sipa").value.trim(),bank_details:$("#sbank").value.trim(),commission_pct:c}).eq("id",1)))};
   $("#app").querySelectorAll("[data-top]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_review_topup",{p_id:btn.dataset.top,p_approve:btn.dataset.ok==="1"})))});
   $("#app").querySelectorAll("[data-wd]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_review_withdrawal",{p_id:btn.dataset.wd,p_paid:btn.dataset.ok==="1"})))});
+}
+
+// ---------- My account (photo, name, WhatsApp) ----------
+function renderAccount(){
+  if(!uid()){location.hash="login";return}
+  if(isTutor()){location.hash="teach";return}
+  const p=S.profile||{};
+  $("#app").innerHTML=`<section class="band"><div class="wrap auth"><h2>${esc(t("accH"))}</h2>
+  <form class="f" id="acf"><div><label>${esc(t("photo"))}</label><div class="who"><span id="aPhotoBox"></span><label class="btn alt sm" style="cursor:pointer">${esc(t("changePhoto"))}<input type="file" id="aPhoto" accept="image/*" hidden></label></div></div>
+  <div><label for="acn">${esc(t("fullName"))}</label><input id="acn" required maxlength="80"></div>
+  <div><label for="acw">${esc(t("wa"))}</label><input id="acw" type="tel" dir="ltr" maxlength="30"></div>
+  <div><button class="btn acc" id="acs">${esc(t("save"))}</button></div></form></div></section>`;
+  $("#acn").value=p.full_name||"";$("#acw").value=p.whatsapp||"";
+  const show=()=>{$("#aPhotoBox").innerHTML=avatarHtml(S.profile?.avatar_url,S.profile?.full_name,uid(),"av lg")};show();
+  $("#aPhoto").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;toast(t("uploading"));
+    try{await setMyPhoto(f);show();chrome();toast(t("photoOk"))}catch(err){fail(err)}};
+  $("#acf").onsubmit=async e=>{e.preventDefault();const b=$("#acs");b.disabled=true;
+    try{await q(sb.from("profiles").update({full_name:$("#acn").value.trim(),whatsapp:$("#acw").value.trim()}).eq("id",uid()));toast(t("saved"));await refresh()}catch(err){fail(err);b.disabled=false}};
 }
 
 // ---------- Login / sign up ----------
