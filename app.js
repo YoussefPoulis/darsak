@@ -33,7 +33,7 @@ haveAcc:"I have an account",newAcc:"New here? Create account",checkEmail:"Accoun
 welcome:"Welcome!",classH:"Your lesson",leave:"Leave lesson",loadingClass:"Connecting to your classroom…",
 errGeneric:"Something went wrong",setupH:"Almost there",setupP:"Open config.js and paste your Supabase URL and anon key (see README step 3).",
 notAdmin:"This page is for the admin only.",slow:"The server is slow to answer. Check your internet and refresh.",
-moneyNav:"Money",moneyH:"Money",mComm:"Your commission earned",mHeld:"Held for upcoming lessons",mStu:"Student balances",mTea:"Owed to teachers",mTop:"Total top-ups received",mWd:"Total paid to teachers",checkFirst:"Check your InstaPay / bank app that this money arrived before approving.",sendFirst:"Send the money first, then tap Mark as sent.",role_student:"Student",role_tutor:"Teacher",role_admin:"Admin",iAm:"I am a",teachersOnly:"This page is for teacher accounts."},
+moneyNav:"Money",moneyH:"Money",mComm:"Your commission earned",mHeld:"Held for upcoming lessons",mStu:"Student balances",mTea:"Owed to teachers",mTop:"Total top-ups received",mWd:"Total paid to teachers",checkFirst:"Check your InstaPay / bank app that this money arrived before approving.",sendFirst:"Send the money first, then tap Mark as sent.",layBoth:"Video + board",layVideo:"Video",layBoard:"Board",tPen:"Pen",tHl:"Highlighter",tLine:"Line",tRect:"Rectangle",tErase:"Eraser",tUndo:"Undo my last stroke",tSave:"Save board as image",tLock:"Lock / unlock board for students",tClear:"Clear board",bLocked:"The teacher has locked the board.",bLockedT:"Board locked: only you can draw.",role_student:"Student",role_tutor:"Teacher",role_admin:"Admin",iAm:"I am a",teachersOnly:"This page is for teacher accounts."},
 ar:{brand:"درسك",find:"ابحث عن مدرّس",bookings:"دروسي",teach:"درّس معنا",admin:"الإدارة",wallet:"محفظتي",earnings:"أرباحي",profile:"ملفي",tLessons:"دروسي",lang:"English",login:"تسجيل الدخول",logout:"خروج",
 h1:"تعلّم أي مادة مع مدرّس من الشرق الأوسط",sub:"دروس أونلاين فردية بالعربية أو الإنجليزية. اشحن رصيدك، احجز موعدًا، وقابل مدرّسك في فصلك الخاص بالفيديو.",
 search:"بحث",searchPh:"الاسم أو الموضوع…",subject:"المادة",any:"كل المواد",maxp:"أقصى سعر للساعة",speaks:"يتحدث",anyl:"أي لغة",
@@ -66,7 +66,7 @@ haveAcc:"لديّ حساب",newAcc:"جديد هنا؟ أنشئ حسابًا",che
 welcome:"أهلًا بك!",classH:"درسك",leave:"غادر الدرس",loadingClass:"جارٍ الاتصال بفصلك…",
 errGeneric:"حدث خطأ",setupH:"خطوة أخيرة",setupP:"افتح ملف config.js والصق رابط Supabase والمفتاح العام (الخطوة 3 في دليل الإعداد).",
 notAdmin:"هذه الصفحة للإدارة فقط.",slow:"الخادم بطيء في الرد. تأكد من الإنترنت ثم حدّث الصفحة.",
-moneyNav:"المالية",moneyH:"المالية",mComm:"عمولتك المكتسبة",mHeld:"محجوز لدروس قادمة",mStu:"أرصدة الطلاب",mTea:"مستحق للمدرّسين",mTop:"إجمالي الشحن المستلم",mWd:"إجمالي المدفوع للمدرّسين",checkFirst:"تأكد من وصول المبلغ في تطبيق إنستاباي أو البنك قبل الموافقة.",sendFirst:"أرسل المبلغ أولًا، ثم اضغط تم الإرسال.",role_student:"طالب",role_tutor:"مدرّس",role_admin:"مدير",iAm:"أنا",teachersOnly:"هذه الصفحة لحسابات المدرّسين."}};
+moneyNav:"المالية",moneyH:"المالية",mComm:"عمولتك المكتسبة",mHeld:"محجوز لدروس قادمة",mStu:"أرصدة الطلاب",mTea:"مستحق للمدرّسين",mTop:"إجمالي الشحن المستلم",mWd:"إجمالي المدفوع للمدرّسين",checkFirst:"تأكد من وصول المبلغ في تطبيق إنستاباي أو البنك قبل الموافقة.",sendFirst:"أرسل المبلغ أولًا، ثم اضغط تم الإرسال.",layBoth:"فيديو + سبورة",layVideo:"فيديو",layBoard:"سبورة",tPen:"قلم",tHl:"قلم تمييز",tLine:"خط",tRect:"مستطيل",tErase:"ممحاة",tUndo:"تراجع عن آخر رسم لي",tSave:"حفظ السبورة كصورة",tLock:"قفل / فتح السبورة للطلاب",tClear:"مسح السبورة",bLocked:"المدرّس قام بقفل السبورة.",bLockedT:"السبورة مقفلة: أنت فقط يمكنك الرسم.",role_student:"طالب",role_tutor:"مدرّس",role_admin:"مدير",iAm:"أنا",teachersOnly:"هذه الصفحة لحسابات المدرّسين."}};
 const SUBJ=[["math","Mathematics","رياضيات"],["physics","Physics","فيزياء"],["chem","Chemistry","كيمياء"],["bio","Biology","أحياء"],["english","English","الإنجليزية"],["arabic","Arabic","العربية"],["french","French","الفرنسية"],["german","German","الألمانية"],["prog","Programming","برمجة"],["igcse","IGCSE","IGCSE"],["thanaweya","Thanaweya Amma","الثانوية العامة"],["uni","University engineering","هندسة جامعية"]];
 const LANGS=[["ar","Arabic","العربية"],["en","English","الإنجليزية"],["fr","French","الفرنسية"],["de","German","الألمانية"]];
 const DAYS={en:["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],ar:["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"]};
@@ -298,11 +298,37 @@ function renderWallet(){
     catch(err){fail(err);btn.disabled=false}};
 }
 
-// ---------- Classroom (Daily video) ----------
+// ---------- Classroom: Daily video + shared whiteboard ----------
+let board=null; // active board state
+function leaveBoard(){if(board){try{board.ch&&sb.removeChannel(board.ch)}catch(e){}try{board.ro&&board.ro.disconnect()}catch(e){}board=null}}
 async function renderClass(){
   if(!uid()){location.hash="login";return}
   const id=decodeURIComponent(location.hash.slice(1)).slice(6);
-  $("#app").innerHTML=`<section class="band"><div class="wrap class"><div class="row" style="margin:0"><h2 style="margin:0">${esc(t("classH"))}</h2><a class="btn alt sm" href="#bookings" style="text-decoration:none;display:inline-flex;align-items:center">${esc(t("leave"))}</a></div><div id="room"><div class="spin">${esc(t("loadingClass"))}</div></div></div></section>`;
+  const bk=S.bookings.find(b=>b.id===id);const teacher=!!bk&&bk.tutor_id===uid();
+  const COLS=["#111827","#dc2626","#2563eb","#16a34a","#f59e0b","#7c3aed"];
+  $("#app").innerHTML=`<section class="band" style="padding-top:16px"><div class="wrap class">
+  <div class="row" style="margin:0"><h2 style="margin:0">${esc(t("classH"))}</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><div class="chips" id="lay"><button class="chip" data-lay="both">${esc(t("layBoth"))}</button><button class="chip" data-lay="video">${esc(t("layVideo"))}</button><button class="chip" data-lay="board">${esc(t("layBoard"))}</button></div>
+    <a class="btn alt sm" href="#bookings" style="text-decoration:none;display:inline-flex;align-items:center">${esc(t("leave"))}</a></div></div>
+  <div class="cgrid" id="cgrid">
+    <div id="room"><div class="spin">${esc(t("loadingClass"))}</div></div>
+    <div class="bwrap">
+      <div class="btools" id="btools">
+        ${[["pen","✎",t("tPen")],["hl","▬",t("tHl")],["line","╱",t("tLine")],["rect","▭",t("tRect")],["erase","⌫",t("tErase")]].map(([k,i,l])=>`<button class="tool" data-tool="${k}" title="${esc(l)}" aria-label="${esc(l)}">${i}</button>`).join("")}
+        <span class="sep"></span>${COLS.map(c=>`<button class="sw" data-col="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}
+        <span class="sep"></span>${[2,5,10].map(z=>`<button class="tool" data-size="${z}" aria-label="size ${z}"><i style="width:${z+2}px;height:${z+2}px"></i></button>`).join("")}
+        <span class="sep"></span><button class="tool" id="bUndo" title="${esc(t("tUndo"))}">↶</button><button class="tool" id="bSave" title="${esc(t("tSave"))}">⤓</button>
+        ${teacher?`<button class="tool" id="bLock" title="${esc(t("tLock"))}">🔓</button><button class="tool" id="bClear" title="${esc(t("tClear"))}">🗑</button>`:""}
+      </div>
+      <div class="bcanvas" id="bcv"><canvas id="cv"></canvas><div class="bnote" id="bnote"></div></div>
+    </div>
+  </div></div></section>`;
+  // layout toggle
+  let lay="both";try{lay=localStorage.getItem("darsak-lay")||"both"}catch(e){}
+  const setLay=v=>{lay=v;$("#cgrid").dataset.lay=v;$("#lay").querySelectorAll("[data-lay]").forEach(b=>b.classList.toggle("on",b.dataset.lay===v));try{localStorage.setItem("darsak-lay",v)}catch(e){};board&&board.redraw()};
+  $("#lay").querySelectorAll("[data-lay]").forEach(b=>b.onclick=()=>setLay(b.dataset.lay));setLay(lay);
+  startBoard(id,teacher);
+  // video
   try{const {data,error}=await sb.functions.invoke("video-token",{body:{booking_id:id}});
     if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(_){}throw new Error(m)}
     if(!https(data?.url)||!data.token)throw new Error("No room");
@@ -311,6 +337,71 @@ async function renderClass(){
     const room=$("#room");if(room){room.innerHTML="";room.appendChild(f)}}
   catch(e){const room=$("#room");if(room){room.innerHTML=`<p class="err"></p>`;room.firstChild.textContent=t("errGeneric")+": "+(e?.message||e)}}
 }
+function startBoard(id,teacher){
+  leaveBoard();
+  const cv=$("#cv"),box=$("#bcv"),ctx=cv.getContext("2d");
+  const B=board={id,teacher,strokes:[],cur:null,tool:"pen",color:"#111827",size:5,locked:false,ch:null,ro:null,pending:[],timer:null};window.__board=B;
+  const me=uid();
+  const dpr=()=>Math.max(1,window.devicePixelRatio||1);
+  function size(){const w=box.clientWidth,h=Math.round(w*10/16);box.style.height=h+"px";cv.width=Math.round(w*dpr());cv.height=Math.round(h*dpr());cv.style.width=w+"px";cv.style.height=h+"px"}
+  function drawStroke(s){const W=cv.width,H=cv.height,p=s.pts;if(!p||!p.length)return;
+    ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
+    const lw=s.size*dpr()*(W/(900*dpr()))*1.6;ctx.lineWidth=Math.max(1,s.tool==="hl"?lw*3:lw);
+    ctx.globalCompositeOperation=s.tool==="erase"?"destination-out":"source-over";
+    ctx.strokeStyle=s.color;ctx.globalAlpha=s.tool==="hl"?0.35:1;
+    ctx.beginPath();
+    if(s.tool==="line"||s.tool==="rect"){const a=p[0],b=p[p.length-1];
+      if(s.tool==="line"){ctx.moveTo(a[0]*W,a[1]*H);ctx.lineTo(b[0]*W,b[1]*H)}else{ctx.rect(a[0]*W,a[1]*H,(b[0]-a[0])*W,(b[1]-a[1])*H)}}
+    else{ctx.moveTo(p[0][0]*W,p[0][1]*H);if(p.length===1)ctx.lineTo(p[0][0]*W+0.1,p[0][1]*H);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0]*W,p[i][1]*H)}
+    ctx.stroke();ctx.restore()}
+  B.redraw=()=>{if(board!==B)return;size();ctx.clearRect(0,0,cv.width,cv.height);B.strokes.forEach(drawStroke);if(B.cur)drawStroke(B.cur)};
+  const note=()=>{$("#bnote").textContent=B.locked?(teacher?t("bLockedT"):t("bLocked")):"";const l=$("#bLock");if(l)l.textContent=B.locked?"🔒":"🔓";cv.style.cursor=(!teacher&&B.locked)?"not-allowed":"crosshair"};
+  const send=(event,payload)=>{try{B.ch&&B.ch.send({type:"broadcast",event,payload})}catch(e){}};
+  // tools
+  const sel=()=>{$("#btools").querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("on",b.dataset.tool===B.tool));
+    $("#btools").querySelectorAll("[data-col]").forEach(b=>b.classList.toggle("on",b.dataset.col===B.color));
+    $("#btools").querySelectorAll("[data-size]").forEach(b=>b.classList.toggle("on",+b.dataset.size===B.size))};
+  $("#btools").querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{B.tool=b.dataset.tool;sel()});
+  $("#btools").querySelectorAll("[data-col]").forEach(b=>b.onclick=()=>{B.color=b.dataset.col;if(B.tool==="erase")B.tool="pen";sel()});
+  $("#btools").querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{B.size=+b.dataset.size;sel()});
+  sel();
+  $("#bUndo").onclick=()=>{for(let i=B.strokes.length-1;i>=0;i--){if(B.strokes[i].by===me){const sid=B.strokes[i].id;B.strokes.splice(i,1);send("del",{id:sid});B.redraw();break}}};
+  $("#bSave").onclick=()=>{try{const c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);
+    const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="darsak-board.png";document.body.appendChild(a);a.click();a.remove()}catch(e){fail(e)}};
+  if(teacher){$("#bClear").onclick=()=>{if(!confirmTap($("#bClear")))return;B.strokes=[];B.redraw();send("clear",{})};
+    $("#bLock").onclick=()=>{B.locked=!B.locked;note();send("lock",{locked:B.locked})}}
+  // drawing
+  const pos=e=>{const r=cv.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))].map(v=>Math.round(v*10000)/10000)};
+  const flush=()=>{B.timer=null;if(!B.cur||!B.pending.length)return;const pts=B.pending;B.pending=[];
+    send("seg",{id:B.cur.id,by:me,tool:B.cur.tool,color:B.cur.color,size:B.cur.size,pts,shape:B.cur.tool==="line"||B.cur.tool==="rect"})};
+  cv.onpointerdown=e=>{if(!teacher&&B.locked)return;cv.setPointerCapture(e.pointerId);e.preventDefault();
+    B.cur={id:me.slice(0,8)+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),by:me,tool:B.tool,color:B.color,size:B.size,pts:[pos(e)]};B.pending=[B.cur.pts[0]];B.redraw()};
+  cv.onpointermove=e=>{if(!B.cur)return;const p=pos(e);
+    if(B.cur.tool==="line"||B.cur.tool==="rect"){B.cur.pts=[B.cur.pts[0],p];B.pending=[B.cur.pts[0],p]}else{B.cur.pts.push(p);B.pending.push(p)}
+    B.redraw();if(!B.timer)B.timer=setTimeout(flush,50)};
+  const up=()=>{if(!B.cur)return;clearTimeout(B.timer);flush();B.strokes.push(B.cur);send("end",{id:B.cur.id});B.cur=null;B.redraw()};
+  cv.onpointerup=up;cv.onpointercancel=up;
+  // remote strokes
+  const live={};
+  const onSeg=s=>{let st=live[s.id]||B.strokes.find(x=>x.id===s.id);
+    if(!st){st={id:s.id,by:s.by,tool:s.tool,color:s.color,size:s.size,pts:[]};live[s.id]=st;B.strokes.push(st)}
+    if(s.shape)st.pts=s.pts;else st.pts.push(...s.pts);B.redraw()};
+  B.ro=new ResizeObserver(()=>B.redraw());B.ro.observe(box);B.redraw();note();
+  // realtime channel (Supabase Realtime broadcast; free plan)
+  try{
+    B.ch=sb.channel("board-"+id,{config:{broadcast:{self:false}}})
+      .on("broadcast",{event:"seg"},({payload})=>onSeg(payload))
+      .on("broadcast",{event:"end"},({payload})=>{delete live[payload.id]})
+      .on("broadcast",{event:"del"},({payload})=>{B.strokes=B.strokes.filter(x=>x.id!==payload.id);B.redraw()})
+      .on("broadcast",{event:"clear"},()=>{B.strokes=[];B.redraw()})
+      .on("broadcast",{event:"lock"},({payload})=>{B.locked=!!payload.locked;note()})
+      .on("broadcast",{event:"hello"},()=>{if(!teacher&&!B.strokes.length)return; // the teacher (or anyone with content) shares the board with newcomers
+        send("lock",{locked:B.locked});for(let i=0;i<B.strokes.length;i+=40)send("state",{strokes:B.strokes.slice(i,i+40)})})
+      .on("broadcast",{event:"state"},({payload})=>{(payload.strokes||[]).forEach(s=>{if(!B.strokes.some(x=>x.id===s.id))B.strokes.push(s)});B.redraw()})
+      .subscribe(st=>{if(st==="SUBSCRIBED")send("hello",{})});
+  }catch(e){console.error(e)}
+}
+window.addEventListener("hashchange",()=>{if(view()!=="class")leaveBoard()});
 
 // ---------- Become / edit tutor ----------
 let tf=null;
