@@ -1,50 +1,72 @@
 {
 // ================= Darsak website =================
 const T={
-en:{brand:"Darsak",find:"Find a tutor",bookings:"My lessons",teach:"Teach",admin:"Admin",lang:"العربية",login:"Log in",logout:"Log out",
-h1:"Learn any subject with a tutor from the Middle East",sub:"One-to-one online lessons in Arabic or English. Book a time, pay securely, and meet in your private video classroom.",
+en:{brand:"Darsak",find:"Find a tutor",bookings:"My lessons",teach:"Teach",admin:"Admin",wallet:"My wallet",earnings:"My earnings",profile:"My profile",tLessons:"My lessons",lang:"العربية",login:"Log in",logout:"Log out",
+h1:"Learn any subject with a tutor from the Middle East",sub:"One-to-one online lessons in Arabic or English. Top up your balance, book a time, and meet in your private video classroom.",
 search:"Search",searchPh:"Name or topic…",subject:"Subject",any:"All subjects",maxp:"Max price / hour",speaks:"Speaks",anyl:"Any language",
-hr:"/ hour",view:"View profile",book:"Book",found:"tutors found",none:"No tutors match yet. Try another subject or a higher price.",
-langs:"Languages",times:"Pick a time",date:"Preferred date (optional)",msg:"What do you need help with?",send:"Send booking request",close:"Close",
-pickSlot:"Pick a time first",reqSent:"Request sent. We'll confirm with you on WhatsApp.",needLogin:"Please log in or create an account to book.",
-myH:"My lessons",noBk:"No lessons yet. Find a tutor and request a lesson.",incoming:"Lessons with my students",
-st_waiting:"Waiting for confirmation",st_confirmed:"Confirmed — please pay",st_paid:"Paid — ready",st_cancelled:"Cancelled",
-pay:"Pay now",testPay:"Test mode: no real money is charged.",paidOk:"Paid (test). You can join the lesson now.",join:"Join lesson",meetL:"Open meeting link",with:"with",student:"Student",paying:"Opening payment…",
+cur:"EGP",hr:"/ hour",view:"View profile",book:"Book",found:"tutors found",none:"No tutors match yet. Try another subject or a higher price.",
+langs:"Languages",times:"1. Pick a time",dates:"2. Pick a date",msg:"What do you need help with?",close:"Close",
+price:"Price",yourBal:"Your balance",bookPay:"Book and pay from balance",notEnough:"Not enough balance.",topUpNow:"Top up",
+pickSlot:"Pick a time and a date first",booked:"Booked and paid. See you in class!",needLogin:"Please log in or create an account to book.",studentsOnly:"Only student accounts can book lessons.",
+myH:"My lessons",noBk:"No lessons yet. Find a tutor and book a lesson.",incoming:"Lessons with my students",
+st_waiting:"Waiting",st_confirmed:"Confirmed",st_paid:"Upcoming — paid",st_completed:"Completed",st_cancelled:"Cancelled — refunded",
+join:"Join lesson",meetL:"Open meeting link",with:"with",student:"Student",
+bal:"Balance",topH:"Top up your balance",topSub:"1) Send the money by InstaPay or bank transfer. 2) Enter the amount and the transfer reference below. 3) We add it to your balance after checking (usually within a few hours).",
+amount:"Amount (EGP)",method:"Method",instapay:"InstaPay",bank:"Bank transfer",payTo:"Send to",noPayInfo:"Payment details are not added yet. Please contact us on WhatsApp.",
+ref:"Transfer reference number",refPh:"From your InstaPay / bank receipt",sendReq:"Send top-up request",reqSent:"Request sent. Your balance will update after we check it.",
+myReqs:"My top-up requests",history:"History",noHist:"Nothing yet.",copy:"Copy",copied:"Copied",
+ts_pending:"Pending",ts_approved:"Added",ts_rejected:"Rejected",ws_pending:"Pending",ws_paid:"Sent",ws_rejected:"Rejected — money returned",
+k_topup:"Top-up",k_lesson_payment:"Lesson booked",k_refund:"Refund",k_lesson_earning:"Lesson earning",k_withdrawal:"Withdrawal",k_withdrawal_reversal:"Withdrawal returned",k_adjustment:"Adjustment",
+avail:"Available to withdraw",upcomingE:"Upcoming earnings (after lessons finish)",wdH:"Request a withdrawal",wdDetails:"Send to (InstaPay address, or bank name + account number + name)",wdSend:"Request withdrawal",wdSent:"Withdrawal requested. We'll send it soon.",myWds:"My withdrawal requests",
 tH:"Teach on Darsak",tSub:"Create your tutor profile. We review it within 48 hours, then students can book you.",
 fullName:"Full name",country:"Country",headline:"Headline",headPh:"e.g. IGCSE Maths teacher, 6 years",subs:"Subjects you teach",
-price:"Price per hour (USD)",lg:"Languages you teach in",bio:"About you",slotsL:"When are you free each week?",submit:"Save profile",
+priceL:"Price per hour (EGP)",lg:"Languages you teach in",bio:"About you",slotsL:"When are you free each week?",submit:"Save profile",
 tDone:"Profile saved.",pickSub:"Choose at least one subject, one language and one time",yourStatus:"Profile status",
-ts_pending:"Under review",ts_live:"Live — students can book you",ts_rejected:"Not approved",
-aH:"Admin panel",live:"Live tutors",pend:"Pending tutors",waitBk:"Bookings to confirm",pendH:"Tutors waiting for approval",noPend:"No tutors waiting.",
-approve:"Approve",reject:"Reject",allBk:"All bookings",status:"Status",meet:"Backup meeting link (optional)",save:"Save",saved:"Saved",
-rate:"USD → EGP rate used for Paymob",rateSave:"Save rate",badLink:"Links must start with https://",
+ps_pending:"Under review",ps_live:"Live — students can book you",ps_rejected:"Not approved",
+aH:"Admin panel",live:"Live tutors",pend:"Pending tutors",pTop:"Top-ups to check",pWd:"Withdrawals to send",
+setH:"Payment settings",ipa:"Your InstaPay address (students send here)",bankD:"Your bank transfer details",comm:"Platform commission %",saveSet:"Save settings",
+pendH:"Tutors waiting for approval",noPend:"Nothing waiting.",approve:"Approve",reject:"Reject",topReqH:"Top-up requests",wdReqH:"Withdrawal requests",
+markSent:"Mark as sent",allBk:"All lessons",completeNow:"Finish now (pay teacher)",cancelRefund:"Cancel & refund",meet:"Backup meeting link (optional)",save:"Save",saved:"Saved",
+sure:"Are you sure? Tap again to confirm.",badLink:"Links must start with https://",
 liH:"Log in",suH:"Create account",email:"Email",password:"Password (min 6)",wa:"WhatsApp number",doLogin:"Log in",doSignup:"Create account",
 haveAcc:"I have an account",newAcc:"New here? Create account",checkEmail:"Account created. Check your email to confirm, then log in.",
-welcome:"Welcome!",loginFirst:"Please log in first.",classH:"Your lesson",leave:"Leave lesson",loadingClass:"Connecting to your classroom…",
+welcome:"Welcome!",classH:"Your lesson",leave:"Leave lesson",loadingClass:"Connecting to your classroom…",
 errGeneric:"Something went wrong",setupH:"Almost there",setupP:"Open config.js and paste your Supabase URL and anon key (see README step 3).",
-notAdmin:"This page is for the admin only.",role_student:"Student",role_tutor:"Teacher",role_admin:"Admin",iAm:"I am a",studentsOnly:"Only student accounts can book lessons.",teachersOnly:"This page is for teacher accounts.",profile:"My profile",tLessons:"My lessons",slow:"The server is slow to answer. Check your internet and refresh."},
-ar:{brand:"درسك",find:"ابحث عن مدرّس",bookings:"دروسي",teach:"درّس معنا",admin:"الإدارة",lang:"English",login:"تسجيل الدخول",logout:"خروج",
-h1:"تعلّم أي مادة مع مدرّس من الشرق الأوسط",sub:"دروس أونلاين فردية بالعربية أو الإنجليزية. احجز موعدًا، ادفع بأمان، وقابل مدرّسك في فصلك الخاص بالفيديو.",
+notAdmin:"This page is for the admin only.",slow:"The server is slow to answer. Check your internet and refresh.",
+moneyNav:"Money",moneyH:"Money",mComm:"Your commission earned",mHeld:"Held for upcoming lessons",mStu:"Student balances",mTea:"Owed to teachers",mTop:"Total top-ups received",mWd:"Total paid to teachers",checkFirst:"Check your InstaPay / bank app that this money arrived before approving.",sendFirst:"Send the money first, then tap Mark as sent.",role_student:"Student",role_tutor:"Teacher",role_admin:"Admin",iAm:"I am a",teachersOnly:"This page is for teacher accounts."},
+ar:{brand:"درسك",find:"ابحث عن مدرّس",bookings:"دروسي",teach:"درّس معنا",admin:"الإدارة",wallet:"محفظتي",earnings:"أرباحي",profile:"ملفي",tLessons:"دروسي",lang:"English",login:"تسجيل الدخول",logout:"خروج",
+h1:"تعلّم أي مادة مع مدرّس من الشرق الأوسط",sub:"دروس أونلاين فردية بالعربية أو الإنجليزية. اشحن رصيدك، احجز موعدًا، وقابل مدرّسك في فصلك الخاص بالفيديو.",
 search:"بحث",searchPh:"الاسم أو الموضوع…",subject:"المادة",any:"كل المواد",maxp:"أقصى سعر للساعة",speaks:"يتحدث",anyl:"أي لغة",
-hr:"/ ساعة",view:"الملف الشخصي",book:"احجز",found:"مدرّس",none:"لا يوجد مدرّسون مطابقون بعد. جرّب مادة أخرى أو سعرًا أعلى.",
-langs:"اللغات",times:"اختر موعدًا",date:"التاريخ المفضّل (اختياري)",msg:"ما الذي تحتاج المساعدة فيه؟",send:"أرسل طلب الحجز",close:"إغلاق",
-pickSlot:"اختر موعدًا أولًا",reqSent:"تم إرسال الطلب. سنؤكد معك على واتساب.",needLogin:"من فضلك سجّل الدخول أو أنشئ حسابًا للحجز.",
-myH:"دروسي",noBk:"لا توجد دروس بعد. ابحث عن مدرّس واطلب درسًا.",incoming:"دروسي مع طلابي",
-st_waiting:"في انتظار التأكيد",st_confirmed:"تم التأكيد — يرجى الدفع",st_paid:"تم الدفع — جاهز",st_cancelled:"ملغي",
-pay:"ادفع الآن",testPay:"وضع التجربة: لن يتم خصم أي أموال حقيقية.",paidOk:"تم الدفع (تجربة). يمكنك دخول الدرس الآن.",join:"ادخل الدرس",meetL:"افتح رابط الاجتماع",with:"مع",student:"الطالب",paying:"جارٍ فتح صفحة الدفع…",
+cur:"ج.م",hr:"/ ساعة",view:"الملف الشخصي",book:"احجز",found:"مدرّس",none:"لا يوجد مدرّسون مطابقون بعد. جرّب مادة أخرى أو سعرًا أعلى.",
+langs:"اللغات",times:"١. اختر الوقت",dates:"٢. اختر التاريخ",msg:"ما الذي تحتاج المساعدة فيه؟",close:"إغلاق",
+price:"السعر",yourBal:"رصيدك",bookPay:"احجز وادفع من الرصيد",notEnough:"رصيدك غير كافٍ.",topUpNow:"اشحن رصيدك",
+pickSlot:"اختر الوقت والتاريخ أولًا",booked:"تم الحجز والدفع. نراك في الدرس!",needLogin:"من فضلك سجّل الدخول أو أنشئ حسابًا للحجز.",studentsOnly:"الحجز متاح لحسابات الطلاب فقط.",
+myH:"دروسي",noBk:"لا توجد دروس بعد. ابحث عن مدرّس واحجز درسًا.",incoming:"دروسي مع طلابي",
+st_waiting:"في الانتظار",st_confirmed:"مؤكد",st_paid:"قادم — مدفوع",st_completed:"تم",st_cancelled:"ملغي — تم الاسترداد",
+join:"ادخل الدرس",meetL:"افتح رابط الاجتماع",with:"مع",student:"الطالب",
+bal:"الرصيد",topH:"اشحن رصيدك",topSub:"١) حوّل المبلغ عبر إنستاباي أو تحويل بنكي. ٢) اكتب المبلغ ورقم العملية بالأسفل. ٣) نضيفه لرصيدك بعد المراجعة (عادة خلال ساعات).",
+amount:"المبلغ (ج.م)",method:"طريقة الدفع",instapay:"إنستاباي",bank:"تحويل بنكي",payTo:"حوّل إلى",noPayInfo:"لم تتم إضافة بيانات الدفع بعد. تواصل معنا على واتساب.",
+ref:"رقم العملية",refPh:"من إيصال إنستاباي أو البنك",sendReq:"أرسل طلب الشحن",reqSent:"تم إرسال الطلب. سيتم تحديث رصيدك بعد المراجعة.",
+myReqs:"طلبات الشحن",history:"السجل",noHist:"لا يوجد شيء بعد.",copy:"نسخ",copied:"تم النسخ",
+ts_pending:"قيد المراجعة",ts_approved:"تمت الإضافة",ts_rejected:"مرفوض",ws_pending:"قيد المراجعة",ws_paid:"تم الإرسال",ws_rejected:"مرفوض — أُعيد المبلغ",
+k_topup:"شحن رصيد",k_lesson_payment:"حجز درس",k_refund:"استرداد",k_lesson_earning:"ربح درس",k_withdrawal:"سحب",k_withdrawal_reversal:"إرجاع سحب",k_adjustment:"تعديل",
+avail:"متاح للسحب",upcomingE:"أرباح قادمة (بعد انتهاء الدروس)",wdH:"اطلب سحب أرباحك",wdDetails:"أرسل إلى (عنوان إنستاباي، أو اسم البنك + رقم الحساب + الاسم)",wdSend:"اطلب السحب",wdSent:"تم طلب السحب. سنرسله قريبًا.",myWds:"طلبات السحب",
 tH:"درّس على درسك",tSub:"أنشئ ملفك كمدرّس. نراجعه خلال 48 ساعة، ثم يمكن للطلاب حجزك.",
 fullName:"الاسم الكامل",country:"الدولة",headline:"عنوان مختصر",headPh:"مثال: مدرّس رياضيات IGCSE، خبرة 6 سنوات",subs:"المواد التي تدرّسها",
-price:"السعر للساعة (دولار)",lg:"لغات التدريس",bio:"نبذة عنك",slotsL:"متى تكون متاحًا كل أسبوع؟",submit:"احفظ الملف",
+priceL:"السعر للساعة (ج.م)",lg:"لغات التدريس",bio:"نبذة عنك",slotsL:"متى تكون متاحًا كل أسبوع؟",submit:"احفظ الملف",
 tDone:"تم حفظ الملف.",pickSub:"اختر مادة ولغة وموعدًا واحدًا على الأقل",yourStatus:"حالة الملف",
-ts_pending:"قيد المراجعة",ts_live:"نشط — يمكن للطلاب حجزك",ts_rejected:"غير مقبول",
-aH:"لوحة الإدارة",live:"مدرّسون نشطون",pend:"بانتظار الموافقة",waitBk:"حجوزات للتأكيد",pendH:"مدرّسون بانتظار الموافقة",noPend:"لا يوجد مدرّسون بانتظار الموافقة.",
-approve:"موافقة",reject:"رفض",allBk:"كل الحجوزات",status:"الحالة",meet:"رابط اجتماع احتياطي (اختياري)",save:"حفظ",saved:"تم الحفظ",
-rate:"سعر الدولار بالجنيه المستخدم في Paymob",rateSave:"احفظ السعر",badLink:"يجب أن تبدأ الروابط بـ https://",
+ps_pending:"قيد المراجعة",ps_live:"نشط — يمكن للطلاب حجزك",ps_rejected:"غير مقبول",
+aH:"لوحة الإدارة",live:"مدرّسون نشطون",pend:"مدرّسون بالانتظار",pTop:"شحن للمراجعة",pWd:"سحب للإرسال",
+setH:"إعدادات الدفع",ipa:"عنوان إنستاباي الخاص بك (يحوّل إليه الطلاب)",bankD:"بيانات التحويل البنكي",comm:"عمولة المنصة %",saveSet:"احفظ الإعدادات",
+pendH:"مدرّسون بانتظار الموافقة",noPend:"لا يوجد شيء بالانتظار.",approve:"موافقة",reject:"رفض",topReqH:"طلبات شحن الرصيد",wdReqH:"طلبات السحب",
+markSent:"تم الإرسال",allBk:"كل الدروس",completeNow:"إنهاء الآن (ادفع للمدرّس)",cancelRefund:"إلغاء واسترداد",meet:"رابط اجتماع احتياطي (اختياري)",save:"حفظ",saved:"تم الحفظ",
+sure:"متأكد؟ اضغط مرة أخرى للتأكيد.",badLink:"يجب أن تبدأ الروابط بـ https://",
 liH:"تسجيل الدخول",suH:"إنشاء حساب",email:"البريد الإلكتروني",password:"كلمة المرور (6 أحرف على الأقل)",wa:"رقم واتساب",doLogin:"دخول",doSignup:"إنشاء الحساب",
 haveAcc:"لديّ حساب",newAcc:"جديد هنا؟ أنشئ حسابًا",checkEmail:"تم إنشاء الحساب. افتح بريدك لتأكيده ثم سجّل الدخول.",
-welcome:"أهلًا بك!",loginFirst:"من فضلك سجّل الدخول أولًا.",classH:"درسك",leave:"غادر الدرس",loadingClass:"جارٍ الاتصال بفصلك…",
+welcome:"أهلًا بك!",classH:"درسك",leave:"غادر الدرس",loadingClass:"جارٍ الاتصال بفصلك…",
 errGeneric:"حدث خطأ",setupH:"خطوة أخيرة",setupP:"افتح ملف config.js والصق رابط Supabase والمفتاح العام (الخطوة 3 في دليل الإعداد).",
-notAdmin:"هذه الصفحة للإدارة فقط.",role_student:"طالب",role_tutor:"مدرّس",role_admin:"مدير",iAm:"أنا",studentsOnly:"الحجز متاح لحسابات الطلاب فقط.",teachersOnly:"هذه الصفحة لحسابات المدرّسين.",profile:"ملفي",tLessons:"دروسي",slow:"الخادم بطيء في الرد. تأكد من الإنترنت ثم حدّث الصفحة."}};
+notAdmin:"هذه الصفحة للإدارة فقط.",slow:"الخادم بطيء في الرد. تأكد من الإنترنت ثم حدّث الصفحة.",
+moneyNav:"المالية",moneyH:"المالية",mComm:"عمولتك المكتسبة",mHeld:"محجوز لدروس قادمة",mStu:"أرصدة الطلاب",mTea:"مستحق للمدرّسين",mTop:"إجمالي الشحن المستلم",mWd:"إجمالي المدفوع للمدرّسين",checkFirst:"تأكد من وصول المبلغ في تطبيق إنستاباي أو البنك قبل الموافقة.",sendFirst:"أرسل المبلغ أولًا، ثم اضغط تم الإرسال.",role_student:"طالب",role_tutor:"مدرّس",role_admin:"مدير",iAm:"أنا",teachersOnly:"هذه الصفحة لحسابات المدرّسين."}};
 const SUBJ=[["math","Mathematics","رياضيات"],["physics","Physics","فيزياء"],["chem","Chemistry","كيمياء"],["bio","Biology","أحياء"],["english","English","الإنجليزية"],["arabic","Arabic","العربية"],["french","French","الفرنسية"],["german","German","الألمانية"],["prog","Programming","برمجة"],["igcse","IGCSE","IGCSE"],["thanaweya","Thanaweya Amma","الثانوية العامة"],["uni","University engineering","هندسة جامعية"]];
 const LANGS=[["ar","Arabic","العربية"],["en","English","الإنجليزية"],["fr","French","الفرنسية"],["de","German","الألمانية"]];
 const DAYS={en:["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],ar:["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"]};
@@ -63,15 +85,21 @@ const slotName=s=>{const p=String(s).split("-");return (DAYS[lang][+p[0]]||"")+"
 const ini=n=>String(n||"?").trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
 const colorOf=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
 const https=u=>/^https:\/\/\S+$/.test(u||"");
-function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3200)}
-const fail=(e)=>{console.error(e);toast(t("errGeneric")+": "+(e?.message||e))};
+const money=n=>(Math.round(Number(n||0)*100)/100).toLocaleString(lang==="ar"?"ar-EG":"en-US")+" "+t("cur");
+const when=iso=>{try{return new Date(iso).toLocaleString(lang==="ar"?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return iso}};
+const day=iso=>{try{return new Date(iso).toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{day:"numeric",month:"short",year:"numeric"})}catch(e){return iso}};
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3600)}
+const errMsg=e=>{const m=e?.message||String(e);return m.replace(/^.*?ERROR:\s*/,"")};
+const fail=(e)=>{console.error(e);toast(t("errGeneric")+": "+errMsg(e))};
+// a two-tap confirmation for money actions (no browser dialogs)
+function confirmTap(btn){if(btn.dataset.armed){delete btn.dataset.armed;return true}btn.dataset.armed="1";toast(t("sure"));setTimeout(()=>delete btn.dataset.armed,4000);return false}
 
 // ---------- Supabase ----------
 const cfg=window.DARSAK_CONFIG||{};
 let sb=null;
 try{if(cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("YOUR-PROJECT"))sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,cfg.PER_TAB_LOGIN?{auth:{storage:window.sessionStorage,storageKey:"darsak-auth-tab"}}:{})}catch(e){console.error(e)}
 
-const S={session:null,profile:null,me:null,tutors:[],bookings:[],pending:[],rate:null,loaded:false};
+const S={session:null,profile:null,me:null,tutors:[],bookings:[],pending:[],settings:{},balance:0,tx:[],topups:[],wds:[],aTop:[],aWd:[],names:{},loaded:false};
 const uid=()=>S.session?.user?.id||null;
 const role=()=>uid()?(S.profile?.role||"student"):null;
 const isAdmin=()=>role()==="admin";
@@ -83,51 +111,61 @@ async function q(p){const {data,error}=await p;if(error)throw error;return data}
 async function loadAll(){
   const slow=setTimeout(()=>{if(!S.loaded)toast(t("slow"))},10000);
   try{
+    try{await sb.rpc("release_due_lessons")}catch(e){}
     S.tutors=await q(sb.from("tutors").select("*").eq("status","live").order("created_at",{ascending:false}));
     if(uid()){
       S.profile=await q(sb.from("profiles").select("*").eq("id",uid()).maybeSingle());
       S.me=await q(sb.from("tutors").select("*").eq("id",uid()).maybeSingle());
-      S.bookings=await q(sb.from("bookings").select("*, tutors(name)").order("created_at",{ascending:false}));
+      S.bookings=await q(sb.from("bookings").select("*, tutors(name)").order("lesson_at",{ascending:false,nullsFirst:false}));
+      S.settings=(await q(sb.from("settings").select("*").eq("id",1).maybeSingle()))||{};
+      S.balance=Number(await q(sb.rpc("my_balance")))||0;
+      S.tx=await q(sb.from("wallet_tx").select("*").eq("user_id",uid()).order("created_at",{ascending:false}).limit(50));
+      S.topups=await q(sb.from("topups").select("*").eq("user_id",uid()).order("created_at",{ascending:false}).limit(20));
+      S.wds=await q(sb.from("withdrawals").select("*").eq("user_id",uid()).order("created_at",{ascending:false}).limit(20));
       if(isAdmin()){
         S.pending=await q(sb.from("tutors").select("*").eq("status","pending").order("created_at",{ascending:true}));
-        const st=await q(sb.from("settings").select("usd_to_egp").eq("id",1).maybeSingle());S.rate=st?.usd_to_egp??null;
-        const ids=[...new Set(S.bookings.map(b=>b.student_id))];
-        S.students={};if(ids.length){(await q(sb.from("profiles").select("id,full_name,whatsapp").in("id",ids))).forEach(p=>S.students[p.id]=p)}
+        S.aTop=await q(sb.from("topups").select("*").eq("status","pending").order("created_at",{ascending:true}));
+        S.aWd=await q(sb.from("withdrawals").select("*").eq("status","pending").order("created_at",{ascending:true}));
+        const ids=[...new Set([...S.bookings.map(b=>b.student_id),...S.aTop.map(x=>x.user_id),...S.aWd.map(x=>x.user_id)])];
+        try{S.summary=await q(sb.rpc("admin_money_summary"))}catch(e){S.summary={}}
+        S.names={};if(ids.length){(await q(sb.from("profiles").select("id,full_name,whatsapp").in("id",ids))).forEach(p=>S.names[p.id]=p)}
       }
-    }else{S.profile=null;S.me=null;S.bookings=[];S.pending=[]}
+    }else{S.profile=null;S.me=null;S.bookings=[];S.pending=[];S.balance=0;S.tx=[];S.topups=[];S.wds=[]}
   }catch(e){fail(e)}
   S.loaded=true;clearTimeout(slow);
 }
 
 // ---------- Routing ----------
-const VIEWS=["find","bookings","teach","admin","login"];
+const VIEWS=["find","bookings","teach","admin","login","wallet","money"];
 function view(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("class/"))return"class";return VIEWS.includes(h)?h:home()}
 function chrome(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   $("#brand").textContent=t("brand");$("#langBtn").textContent=t("lang");
-  const v=view();const items=isAdmin()?[["admin","admin"],["find","find"]]:isTutor()?[["bookings","tLessons"],["teach","profile"]]:isStudent()?[["find","find"],["bookings","bookings"]]:[["find","find"],["teach","teach"]];
+  const v=view();
+  const items=isAdmin()?[["admin","admin"],["money","moneyNav"],["find","find"]]:isTutor()?[["bookings","tLessons"],["wallet","earnings"],["teach","profile"]]:isStudent()?[["find","find"],["bookings","bookings"],["wallet","wallet"]]:[["find","find"],["teach","teach"]];
   $("#nav").innerHTML=items.map(([k,l])=>`<a href="#${k}" class="${k===v?"on":""}">${esc(t(l))}</a>`).join("");
   document.title=(role()?t("role_"+role())+" · ":"")+t("brand");
   const ab=$("#authBtn");ab.hidden=!sb;ab.textContent=uid()?t("logout"):t("login");
-  $("#meName").textContent=role()?(t("role_"+role())+" · "+(S.profile?.full_name||"")):"";
+  $("#meName").textContent=role()?(t("role_"+role())+" · "+(S.profile?.full_name||"")+((isStudent()||isTutor())?" · "+money(S.balance):"")):"";
 }
 function render(){
   chrome();
   if(!sb){$("#app").innerHTML=`<div class="setup"><h2>${esc(t("setupH"))}</h2><p>${esc(t("setupP"))}</p></div>`;return}
   const v=view();
   if(v!=="find")$("#app").innerHTML="";
-  ({find:renderFind,bookings:renderBookings,teach:renderTeach,admin:renderAdmin,login:renderLogin,class:renderClass})[v]();
+  ({find:renderFind,bookings:renderBookings,teach:renderTeach,admin:renderAdmin,login:renderLogin,class:renderClass,wallet:renderWallet,money:renderMoney})[v]();
 }
+async function refresh(){await loadAll();render()}
 
 // ---------- Find ----------
-let F={q:"",sub:"",max:50,lg:""};
+let F={q:"",sub:"",max:1000,lg:""};
 function card(x){
   return `<article class="card"><div class="who"><div class="av" style="background:${colorOf(x.id)}">${esc(ini(x.name))}</div><div><b>${esc(x.name)}</b><span>${esc(x.country)}</span></div></div>
   <div style="font-weight:600">${esc(x.headline)}</div>
   <div class="chips">${(x.subjects||[]).map(s=>`<span class="chip">${esc(subName(s))}</span>`).join("")}</div>
   <p class="bio">${esc(x.bio)}</p>
   <div class="tag">${esc(t("langs"))}: ${(x.languages||[]).map(lgName).map(esc).join(" · ")}</div>
-  <div class="row"><div class="price">$${esc(x.price)} <small>${esc(t("hr"))}</small></div>
+  <div class="row"><div class="price">${esc(money(x.price))} <small>${esc(t("hr"))}</small></div>
   <div style="display:flex;gap:6px"><button class="btn alt sm" data-prof="${esc(x.id)}">${esc(t("view"))}</button><button class="btn sm" data-prof="${esc(x.id)}">${esc(t("book"))}</button></div></div></article>`;
 }
 function renderFind(){
@@ -135,7 +173,7 @@ function renderFind(){
     $("#app").innerHTML=`<section class="band hero"><div class="wrap"><h1>${esc(t("h1"))}</h1><p>${esc(t("sub"))}</p>
     <div class="filters"><div><label for="fq">${esc(t("search"))}</label><input id="fq" placeholder="${esc(t("searchPh"))}"></div>
     <div><label for="fs">${esc(t("subject"))}</label><select id="fs"><option value="">${esc(t("any"))}</option>${SUBJ.map(s=>`<option value="${s[0]}">${esc(s[L()])}</option>`).join("")}</select></div>
-    <div><label for="fm">${esc(t("maxp"))}: <span id="fmv"></span></label><input id="fm" type="range" min="5" max="100" step="1" style="padding:0;background:transparent"></div>
+    <div><label for="fm">${esc(t("maxp"))}: <span id="fmv"></span></label><input id="fm" type="range" min="50" max="1000" step="25" style="padding:0;background:transparent"></div>
     <div><label for="fl">${esc(t("speaks"))}</label><select id="fl"><option value="">${esc(t("anyl"))}</option>${LANGS.map(s=>`<option value="${s[0]}">${esc(s[L()])}</option>`).join("")}</select></div></div></div></section>
     <section class="band"><div class="wrap"><p class="tag" id="count"></p><div class="grid" id="grid"></div></div></section>`;
     $("#fq").value=F.q;$("#fs").value=F.sub;$("#fm").value=F.max;$("#fl").value=F.lg;
@@ -145,66 +183,119 @@ function renderFind(){
   grid();
 }
 function grid(){
-  $("#fmv").textContent="$"+F.max;const qq=F.q.trim().toLowerCase();
+  $("#fmv").textContent=money(F.max);const qq=F.q.trim().toLowerCase();
   const list=S.tutors.filter(x=>+x.price<=F.max&&(!F.sub||x.subjects.includes(F.sub))&&(!F.lg||x.languages.includes(F.lg))&&(!qq||(x.name+" "+x.headline+" "+x.bio+" "+x.subjects.map(subName).join(" ")).toLowerCase().includes(qq)));
   $("#count").textContent=list.length+" "+t("found");
   $("#grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">${esc(t("none"))}</div>`;
 }
 
-// ---------- Tutor profile + booking ----------
-let pick=null;
+// ---------- Tutor profile + booking (pay from balance) ----------
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function nextDates(slot,n=4){ // our day index: 0=Sat … 6=Fri ; JS getDay: 0=Sun … 6=Sat
+  const [di,hm]=String(slot).split("-");const want=(+di+6)%7;const [hh,mm]=hm.split(":").map(Number);
+  const out=[];const d=new Date();d.setHours(0,0,0,0);
+  for(let i=0;i<35&&out.length<n;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()!==want)continue;
+    const start=new Date(x);start.setHours(hh,mm,0,0);if(start.getTime()<Date.now()+30*60000)continue;out.push(x)}
+  return out;
+}
+let pick=null,pickDate=null;
 function openTutor(id){
-  const x=S.tutors.find(z=>z.id===id);if(!x)return;pick=null;
-  $("#sheet").innerHTML=`<div class="who"><div class="av" style="background:${colorOf(x.id)}">${esc(ini(x.name))}</div><div><b>${esc(x.name)}</b><span>${esc(x.country)} · $${esc(x.price)} ${esc(t("hr"))}</span></div></div>
+  const x=S.tutors.find(z=>z.id===id);if(!x)return;pick=null;pickDate=null;
+  const enough=S.balance>=+x.price;
+  $("#sheet").innerHTML=`<div class="who"><div class="av" style="background:${colorOf(x.id)}">${esc(ini(x.name))}</div><div><b>${esc(x.name)}</b><span>${esc(x.country)} · ${esc(money(x.price))} ${esc(t("hr"))}</span></div></div>
   <h3 style="margin:14px 0 6px">${esc(x.headline)}</h3><p style="margin:0 0 10px;white-space:pre-line">${esc(x.bio)}</p>
   <div class="chips" style="margin-bottom:8px">${x.subjects.map(s=>`<span class="chip">${esc(subName(s))}</span>`).join("")}</div>
   <div class="tag" style="margin-bottom:16px">${esc(t("langs"))}: ${x.languages.map(lgName).map(esc).join(" · ")}</div>
   <form class="f" id="bf"><div><label>${esc(t("times"))}</label><div class="slots">${x.slots.map(s=>`<button type="button" class="chip" data-slot="${esc(s)}">${esc(slotName(s))}</button>`).join("")}</div></div>
-  <div><label for="bd">${esc(t("date"))}</label><input id="bd" type="date"></div>
+  <div id="dateBox"></div>
   <div><label for="bm">${esc(t("msg"))}</label><textarea id="bm" maxlength="600"></textarea></div>
-  ${!uid()?`<p class="err">${esc(t("needLogin"))}</p>`:!isStudent()?`<p class="err">${esc(t("studentsOnly"))}</p>`:""}
-  <div class="row"><button type="button" class="btn alt" id="mclose">${esc(t("close"))}</button>${isStudent()?`<button class="btn acc" id="bsend">${esc(t("send"))}</button>`:uid()?"":`<a class="btn acc" href="#login" id="golog" style="text-decoration:none;display:inline-flex;align-items:center">${esc(t("login"))}</a>`}</div></form>`;
+  ${!uid()?`<p class="err">${esc(t("needLogin"))}</p>`:!isStudent()?`<p class="err">${esc(t("studentsOnly"))}</p>`:
+   `<div class="item"><div>${esc(t("price"))}: <b>${esc(money(x.price))}</b> · ${esc(t("yourBal"))}: <b>${esc(money(S.balance))}</b></div>${enough?"":`<div class="err">${esc(t("notEnough"))} <a href="#wallet" id="gotop">${esc(t("topUpNow"))}</a></div>`}</div>`}
+  <div class="row"><button type="button" class="btn alt" id="mclose">${esc(t("close"))}</button>${isStudent()?`<button class="btn acc" id="bsend" ${enough?"":"disabled"}>${esc(t("bookPay"))}</button>`:uid()?"":`<a class="btn acc" href="#login" id="golog" style="text-decoration:none;display:inline-flex;align-items:center">${esc(t("login"))}</a>`}</div></form>`;
   $("#modal").classList.add("on");
-  $("#sheet").querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{pick=b.dataset.slot;$("#sheet").querySelectorAll("[data-slot]").forEach(o=>o.classList.toggle("on",o===b))});
-  $("#mclose").onclick=closeM;if($("#golog"))$("#golog").onclick=closeM;
+  const sheet=$("#sheet");
+  sheet.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{pick=b.dataset.slot;pickDate=null;sheet.querySelectorAll("[data-slot]").forEach(o=>o.classList.toggle("on",o===b));
+    const ds=nextDates(pick);$("#dateBox").innerHTML=`<label>${esc(t("dates"))}</label><div class="slots">${ds.map(d=>`<button type="button" class="chip" data-date="${ymd(d)}">${esc(day(d))}</button>`).join("")}</div>`;
+    $("#dateBox").querySelectorAll("[data-date]").forEach(c=>c.onclick=()=>{pickDate=c.dataset.date;$("#dateBox").querySelectorAll("[data-date]").forEach(o=>o.classList.toggle("on",o===c))})});
+  $("#mclose").onclick=closeM;["#golog","#gotop"].forEach(s=>{if($(s))$(s).onclick=closeM});
   $("#bf").onsubmit=async e=>{e.preventDefault();if(!isStudent())return;
-    if(!pick)return toast(t("pickSlot"));
+    if(!pick||!pickDate)return toast(t("pickSlot"));
     const btn=$("#bsend");btn.disabled=true;
-    try{await q(sb.from("bookings").insert({tutor_id:x.id,slot:pick,lesson_date:$("#bd").value||null,note:$("#bm").value.trim()}));
-      closeM();toast(t("reqSent"));await loadAll();location.hash="bookings";render()}
+    try{await q(sb.rpc("book_lesson",{p_tutor:x.id,p_slot:pick,p_date:pickDate,p_note:$("#bm").value.trim()}));
+      closeM();toast(t("booked"));await loadAll();location.hash="bookings";render()}
     catch(err){fail(err);btn.disabled=false}};
 }
 function closeM(){$("#modal").classList.remove("on")}
 
-// ---------- Bookings ----------
-const pill=s=>`<span class="pill p-${{waiting:"wait",confirmed:"ok",paid:"paid",cancelled:"no"}[s]||"wait"}">${esc(t("st_"+s))}</span>`;
+// ---------- Lessons ----------
+const pill=s=>`<span class="pill p-${{waiting:"wait",confirmed:"ok",paid:"paid",completed:"ok",cancelled:"no"}[s]||"wait"}">${esc(t("st_"+s))}</span>`;
 function bookingItem(b,asTutor){
   const other=asTutor?(t("student")+": "+(b.student_name||"")):(t("with")+" "+(b.tutors?.name||""));
   const acts=[];
-  if(!asTutor&&b.status==="confirmed")acts.push(`<button class="btn acc sm" data-pay="${esc(b.id)}">${esc(t("pay"))}</button>`);
-  const payNote=!asTutor&&b.status==="confirmed"&&!cfg.PAYMENTS_ENABLED?`<div class="tag">${esc(t("testPay"))}</div>`:"";
   if(b.status==="paid")acts.push(`<a class="btn sm" style="text-decoration:none;display:inline-flex;align-items:center" href="#class/${esc(b.id)}">${esc(t("join"))}</a>`);
-  if((b.status==="paid"||b.status==="confirmed")&&https(b.meet_link))acts.push(`<a class="btn alt sm" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(b.meet_link)}" target="_blank" rel="noopener">${esc(t("meetL"))}</a>`);
-  return `<div class="item"><div class="row" style="margin:0"><b>${esc(slotName(b.slot))}${b.lesson_date?" · "+esc(b.lesson_date):""} · ${esc(other)}</b>${pill(b.status)}</div>
-  ${b.note?`<div class="tag">${esc(b.note)}</div>`:""}${payNote}${b.amount_egp?`<div class="tag">${esc(b.amount_egp)} EGP</div>`:""}
+  if(b.status==="paid"&&https(b.meet_link))acts.push(`<a class="btn alt sm" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(b.meet_link)}" target="_blank" rel="noopener">${esc(t("meetL"))}</a>`);
+  return `<div class="item"><div class="row" style="margin:0"><b>${b.lesson_at?esc(when(b.lesson_at)):esc(slotName(b.slot))} · ${esc(other)}</b>${pill(b.status)}</div>
+  ${b.note?`<div class="tag">${esc(b.note)}</div>`:""}${b.amount_egp?`<div class="tag">${esc(money(b.amount_egp))}</div>`:""}
   ${acts.length?`<div class="row" style="justify-content:flex-start">${acts.join("")}</div>`:""}</div>`;
 }
 function renderBookings(){
   if(!uid()){location.hash="login";return}
   if(isAdmin()){location.hash="admin";return}
-  if(isTutor()){const teach=S.bookings.filter(b=>b.tutor_id===uid());
-    $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("incoming"))}</h2><div class="list">${teach.length?teach.map(b=>bookingItem(b,true)).join(""):`<div class="empty">—</div>`}</div></div></section>`;return}
-  const mine=S.bookings.filter(b=>b.student_id===uid());
-  $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("myH"))}</h2><div class="list">${mine.length?mine.map(b=>bookingItem(b,false)).join(""):`<div class="empty">${esc(t("noBk"))}</div>`}</div></div></section>`;
-  $("#app").querySelectorAll("[data-pay]").forEach(btn=>btn.onclick=async()=>{
-    btn.disabled=true;toast(t("paying"));
-    try{if(!cfg.PAYMENTS_ENABLED){const {error}=await sb.functions.invoke("test-pay",{body:{booking_id:btn.dataset.pay}});
-        if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(_){}throw new Error(m)}
-        toast(t("paidOk"));await loadAll();renderBookings();return}
-      const {data,error}=await sb.functions.invoke("create-payment",{body:{booking_id:btn.dataset.pay}});
-      if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(_){}throw new Error(m)}
-      if(!https(data?.url))throw new Error("No payment link");location.href=data.url}
-    catch(e){fail(e);btn.disabled=false}});
+  const list=isTutor()?S.bookings.filter(b=>b.tutor_id===uid()):S.bookings.filter(b=>b.student_id===uid());
+  const order=b=>({paid:0,waiting:1,confirmed:1,completed:2,cancelled:3}[b.status]??4);
+  list.sort((a,b)=>order(a)-order(b)||(order(a)===0?String(a.lesson_at).localeCompare(String(b.lesson_at)):String(b.lesson_at).localeCompare(String(a.lesson_at))));
+  $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(isTutor()?t("incoming"):t("myH"))}</h2><div class="list">${list.length?list.map(b=>bookingItem(b,isTutor())).join(""):`<div class="empty">${esc(t("noBk"))}</div>`}</div></div></section>`;
+}
+
+// ---------- Wallet (student top-ups / teacher earnings) ----------
+const txList=()=>S.tx.length?S.tx.map(x=>`<div class="row" style="margin:0;padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(t("k_"+x.kind))} <span class="tag">${esc(when(x.created_at))}</span></span><b dir="ltr" style="color:${x.amount>0?"var(--ok)":"var(--bad)"}">${x.amount>0?"+":""}${esc(money(x.amount))}</b></div>`).join(""):`<div class="empty">${esc(t("noHist"))}</div>`;
+function renderWallet(){
+  if(!uid()){location.hash="login";return}
+  if(isAdmin()){location.hash="admin";return}
+  const st=S.settings||{};
+  if(isStudent()){
+    $("#app").innerHTML=`<section class="band"><div class="wrap">
+    <div class="stats" style="grid-template-columns:1fr"><div class="stat"><b>${esc(money(S.balance))}</b>${esc(t("bal"))}</div></div>
+    <h2>${esc(t("topH"))}</h2><p class="tag" style="font-size:15px;margin-top:-6px">${esc(t("topSub"))}</p>
+    <form class="f" id="topf">
+      <div><label>${esc(t("method"))}</label><div class="chips"><button type="button" class="chip on" data-m="instapay">${esc(t("instapay"))}</button><button type="button" class="chip" data-m="bank">${esc(t("bank"))}</button></div></div>
+      <div class="item" id="payto"></div>
+      <div class="two"><div><label for="tamt">${esc(t("amount"))}</label><input id="tamt" type="number" min="1" max="100000" step="1" required dir="ltr"></div>
+      <div><label for="tref">${esc(t("ref"))}</label><input id="tref" required maxlength="120" dir="ltr" placeholder="${esc(t("refPh"))}"></div></div>
+      <div><button class="btn acc" id="tsend">${esc(t("sendReq"))}</button></div></form>
+    <h3 style="margin-top:28px">${esc(t("myReqs"))}</h3><div class="list">${S.topups.length?S.topups.map(x=>`<div class="item"><div class="row" style="margin:0"><b>${esc(money(x.amount))} · ${esc(t(x.method))}</b><span class="pill ${x.status==="approved"?"p-ok":x.status==="pending"?"p-wait":"p-no"}">${esc(t("ts_"+x.status))}</span></div><div class="tag">${esc(when(x.created_at))} · ${esc(x.reference)}</div></div>`).join(""):`<div class="empty">${esc(t("noHist"))}</div>`}</div>
+    <h3 style="margin-top:28px">${esc(t("history"))}</h3><div>${txList()}</div></div></section>`;
+    let m="instapay";
+    const showTo=()=>{const v=m==="instapay"?st.instapay_address:st.bank_details;const box=$("#payto");
+      if(!v){box.innerHTML=`<span class="err">${esc(t("noPayInfo"))}</span>`;return}
+      box.innerHTML=`<div class="tag">${esc(t("payTo"))}</div><div class="row" style="margin:0"><b dir="ltr" style="white-space:pre-line"></b><button type="button" class="btn alt sm" id="cpy">${esc(t("copy"))}</button></div>`;
+      box.querySelector("b").textContent=v;
+      $("#cpy").onclick=async()=>{try{await navigator.clipboard.writeText(v);toast(t("copied"))}catch(e){}}};
+    showTo();
+    $("#topf").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{m=b.dataset.m;$("#topf").querySelectorAll("[data-m]").forEach(o=>o.classList.toggle("on",o===b));showTo()});
+    $("#topf").onsubmit=async e=>{e.preventDefault();const btn=$("#tsend");btn.disabled=true;
+      try{await q(sb.rpc("request_topup",{p_amount:+$("#tamt").value,p_method:m,p_reference:$("#tref").value.trim()}));toast(t("reqSent"));await refresh()}
+      catch(err){fail(err);btn.disabled=false}};
+    return;
+  }
+  // teacher
+  const comm=Number(st.commission_pct||0);
+  const upcoming=S.bookings.filter(b=>b.tutor_id===uid()&&b.status==="paid").reduce((s,b)=>s+Number(b.amount_egp||0)*(100-comm)/100,0);
+  $("#app").innerHTML=`<section class="band"><div class="wrap">
+  <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><b>${esc(money(S.balance))}</b>${esc(t("avail"))}</div><div class="stat"><b>${esc(money(upcoming))}</b>${esc(t("upcomingE"))}</div></div>
+  <h2>${esc(t("wdH"))}</h2>
+  <form class="f" id="wdf">
+    <div><label>${esc(t("method"))}</label><div class="chips"><button type="button" class="chip on" data-m="instapay">${esc(t("instapay"))}</button><button type="button" class="chip" data-m="bank">${esc(t("bank"))}</button></div></div>
+    <div class="two"><div><label for="wamt">${esc(t("amount"))}</label><input id="wamt" type="number" min="1" step="1" required dir="ltr"></div>
+    <div><label for="wdet">${esc(t("wdDetails"))}</label><input id="wdet" required maxlength="300" dir="ltr"></div></div>
+    <div><button class="btn acc" id="wsend" ${S.balance>0?"":"disabled"}>${esc(t("wdSend"))}</button></div></form>
+  <h3 style="margin-top:28px">${esc(t("myWds"))}</h3><div class="list">${S.wds.length?S.wds.map(x=>`<div class="item"><div class="row" style="margin:0"><b>${esc(money(x.amount))} · ${esc(t(x.method))}</b><span class="pill ${x.status==="paid"?"p-ok":x.status==="pending"?"p-wait":"p-no"}">${esc(t("ws_"+x.status))}</span></div><div class="tag">${esc(when(x.created_at))} · <span dir="ltr">${esc(x.details)}</span></div></div>`).join(""):`<div class="empty">${esc(t("noHist"))}</div>`}</div>
+  <h3 style="margin-top:28px">${esc(t("history"))}</h3><div>${txList()}</div></div></section>`;
+  let m="instapay";$("#wamt").value=S.balance>0?Math.floor(S.balance):"";
+  $("#wdf").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{m=b.dataset.m;$("#wdf").querySelectorAll("[data-m]").forEach(o=>o.classList.toggle("on",o===b))});
+  $("#wdf").onsubmit=async e=>{e.preventDefault();const btn=$("#wsend");btn.disabled=true;
+    try{await q(sb.rpc("request_withdrawal",{p_amount:+$("#wamt").value,p_method:m,p_details:$("#wdet").value.trim()}));toast(t("wdSent"));await refresh()}
+    catch(err){fail(err);btn.disabled=false}};
 }
 
 // ---------- Classroom (Daily video) ----------
@@ -228,51 +319,71 @@ function renderTeach(){
   if(!isTutor()){$("#app").innerHTML=`<section class="band"><div class="wrap"><div class="empty">${esc(t("teachersOnly"))}</div></div></section>`;return}
   const m=S.me;if(!tf)tf={subs:[...(m?.subjects||[])],slots:[...(m?.slots||[])],langs:m?.languages?.length?[...m.languages]:["ar"]};
   $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("tH"))}</h2><p class="tag" style="font-size:15px;margin:-6px 0 18px">${esc(t("tSub"))}</p>
-  ${m?`<p>${esc(t("yourStatus"))}: <span class="pill ${m.status==="live"?"p-ok":m.status==="pending"?"p-wait":"p-no"}">${esc(t("ts_"+m.status))}</span></p>`:""}
+  ${m?`<p>${esc(t("yourStatus"))}: <span class="pill ${m.status==="live"?"p-ok":m.status==="pending"?"p-wait":"p-no"}">${esc(t("ps_"+m.status))}</span></p>`:""}
   <form class="f" id="tf"><div class="two"><div><label for="tn">${esc(t("fullName"))}</label><input id="tn" required maxlength="80"></div><div><label for="tc">${esc(t("country"))}</label><select id="tc">${COUNTRIES.map(c=>`<option>${c}</option>`).join("")}</select></div></div>
   <div><label for="th">${esc(t("headline"))}</label><input id="th" required maxlength="120" placeholder="${esc(t("headPh"))}"></div>
   <div><label>${esc(t("subs"))}</label><div class="chips">${SUBJ.map(s=>`<button type="button" class="chip${tf.subs.includes(s[0])?" on":""}" data-k="subs" data-v="${s[0]}">${esc(s[L()])}</button>`).join("")}</div></div>
   <div><label>${esc(t("lg"))}</label><div class="chips">${LANGS.map(s=>`<button type="button" class="chip${tf.langs.includes(s[0])?" on":""}" data-k="langs" data-v="${s[0]}">${esc(s[L()])}</button>`).join("")}</div></div>
-  <div class="two"><div><label for="tp">${esc(t("price"))}</label><input id="tp" type="number" min="1" max="999" step="0.5" required></div><div><label for="tw">${esc(t("wa"))}</label><input id="tw" type="tel" dir="ltr" required></div></div>
+  <div class="two"><div><label for="tp">${esc(t("priceL"))}</label><input id="tp" type="number" min="1" max="999" step="1" required dir="ltr"></div><div><label for="tw">${esc(t("wa"))}</label><input id="tw" type="tel" dir="ltr" required></div></div>
   <div><label for="tb">${esc(t("bio"))}</label><textarea id="tb" required maxlength="1500"></textarea></div>
   <div><label>${esc(t("slotsL"))}</label><div class="chips">${DAYS[lang].flatMap((d,i)=>HOURS.map(h=>{const v=i+"-"+h;return `<button type="button" class="chip${tf.slots.includes(v)?" on":""}" data-k="slots" data-v="${v}">${esc(d+" "+h)}</button>`})).join("")}</div></div>
   <div><button class="btn acc" id="tsave">${esc(t("submit"))}</button></div></form></div></section>`;
   $("#tn").value=m?.name||S.profile?.full_name||"";$("#tc").value=m?.country||"Egypt";$("#th").value=m?.headline||"";
-  $("#tp").value=m?.price??12;$("#tw").value=S.profile?.whatsapp||"";$("#tb").value=m?.bio||"";
+  $("#tp").value=m?.price??200;$("#tw").value=S.profile?.whatsapp||"";$("#tb").value=m?.bio||"";
   $("#tf").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const a=tf[b.dataset.k],v=b.dataset.v,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.classList.toggle("on",i<0)});
   $("#tf").onsubmit=async e=>{e.preventDefault();
     if(!tf.subs.length||!tf.slots.length||!tf.langs.length)return toast(t("pickSub"));
     const btn=$("#tsave");btn.disabled=true;
     try{
       await q(sb.from("profiles").update({whatsapp:$("#tw").value.trim()}).eq("id",uid()));
-      await q(sb.from("tutors").upsert({id:uid(),name:$("#tn").value.trim(),country:$("#tc").value,headline:$("#th").value.trim(),bio:$("#tb").value.trim(),subjects:[...tf.subs],languages:[...tf.langs],price:Math.max(1,+$("#tp").value||10),slots:[...tf.slots]}));
-      toast(t("tDone"));tf=null;await loadAll();render();
+      await q(sb.from("tutors").upsert({id:uid(),name:$("#tn").value.trim(),country:$("#tc").value,headline:$("#th").value.trim(),bio:$("#tb").value.trim(),subjects:[...tf.subs],languages:[...tf.langs],price:Math.max(1,+$("#tp").value||100),slots:[...tf.slots]}));
+      toast(t("tDone"));tf=null;await refresh();
     }catch(err){fail(err);btn.disabled=false}};
 }
 
 // ---------- Admin ----------
+const nm=id=>S.names?.[id]?.full_name||"";
+const wa=id=>S.names?.[id]?.whatsapp||"";
+const adminRun=async(btn,fn)=>{btn.disabled=true;try{await fn();toast(t("saved"));await refresh()}catch(e){fail(e);btn.disabled=false}};
 function renderAdmin(){
   if(!isAdmin()){$("#app").innerHTML=`<section class="band"><div class="wrap"><div class="empty">${esc(t("notAdmin"))}</div></div></section>`;return}
-  const wait=S.bookings.filter(b=>b.status==="waiting").length;
   $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("aH"))}</h2>
-  <div class="stats"><div class="stat"><b>${S.tutors.length}</b>${esc(t("live"))}</div><div class="stat"><b>${S.pending.length}</b>${esc(t("pend"))}</div><div class="stat"><b>${wait}</b>${esc(t("waitBk"))}</div></div>
-  <form class="f" id="rf" style="margin-bottom:24px"><div><label for="rate">${esc(t("rate"))}</label><div style="display:flex;gap:8px"><input id="rate" type="number" min="0.01" step="0.01" dir="ltr" style="max-width:180px"><button class="btn sm">${esc(t("rateSave"))}</button></div></div></form>
-  <h3>${esc(t("pendH"))}</h3><div class="list" style="margin-bottom:24px">${S.pending.length?S.pending.map(x=>`<div class="item"><div class="row" style="margin:0"><b>${esc(x.name)} · ${esc(x.country)} · $${esc(x.price)}</b><div style="display:flex;gap:6px"><button class="btn sm" data-ts="live" data-id="${esc(x.id)}">${esc(t("approve"))}</button><button class="btn alt sm" data-ts="rejected" data-id="${esc(x.id)}">${esc(t("reject"))}</button></div></div><div>${esc(x.headline)}</div><div class="tag">${x.subjects.map(subName).map(esc).join(" · ")} — ${x.slots.map(slotName).map(esc).join(", ")}</div><div class="tag" style="white-space:pre-line">${esc(x.bio)}</div></div>`).join(""):`<div class="empty">${esc(t("noPend"))}</div>`}</div>
-  <h3>${esc(t("allBk"))}</h3><div class="list">${S.bookings.length?S.bookings.map(b=>{const st=S.students?.[b.student_id]||{};return `<div class="item"><div class="row" style="margin:0"><b>${esc(slotName(b.slot))}${b.lesson_date?" · "+esc(b.lesson_date):""} · ${esc(b.tutors?.name||"")}</b>${pill(b.status)}</div>
-  <div class="tag">${esc(t("student"))}: ${esc(st.full_name||b.student_name)} — WhatsApp: <span dir="ltr">${esc(st.whatsapp||"")}</span>${b.note?" — "+esc(b.note):""}</div>
-  <div class="adm"><div><label class="tag">${esc(t("status"))}</label><select data-f="status" data-b="${esc(b.id)}">${["waiting","confirmed","paid","cancelled"].map(s=>`<option value="${s}"${b.status===s?" selected":""}>${esc(t("st_"+s))}</option>`).join("")}</select></div>
-  <div><label class="tag">${esc(t("meet"))}</label><input data-f="meet" data-b="${esc(b.id)}" dir="ltr" placeholder="https://meet.google.com/…"></div>
-  <div style="align-self:end"><button class="btn sm" data-save="${esc(b.id)}">${esc(t("save"))}</button></div></div></div>`}).join(""):`<div class="empty">${esc(t("noBk"))}</div>`}</div></div></section>`;
-  $("#rate").value=S.rate??"";
+  <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="stat"><b>${S.tutors.length}</b>${esc(t("live"))}</div><div class="stat"><b>${S.pending.length}</b>${esc(t("pend"))}</div><a class="stat" href="#money" style="text-decoration:none;color:inherit"><b>${S.aTop.length}</b>${esc(t("pTop"))}</a><a class="stat" href="#money" style="text-decoration:none;color:inherit"><b>${S.aWd.length}</b>${esc(t("pWd"))}</a></div>
+
+  <h3>${esc(t("pendH"))}</h3><div class="list" style="margin-bottom:24px">${S.pending.length?S.pending.map(x=>`<div class="item"><div class="row" style="margin:0"><b>${esc(x.name)} · ${esc(x.country)} · ${esc(money(x.price))}</b><div style="display:flex;gap:6px"><button class="btn sm" data-ts="live" data-id="${esc(x.id)}">${esc(t("approve"))}</button><button class="btn alt sm" data-ts="rejected" data-id="${esc(x.id)}">${esc(t("reject"))}</button></div></div><div>${esc(x.headline)}</div><div class="tag">${x.subjects.map(subName).map(esc).join(" · ")} — ${x.slots.map(slotName).map(esc).join(", ")}</div><div class="tag" style="white-space:pre-line">${esc(x.bio)}</div></div>`).join(""):`<div class="empty">${esc(t("noPend"))}</div>`}</div>
+
+  <h3>${esc(t("allBk"))}</h3><div class="list" style="margin-bottom:24px">${S.bookings.length?S.bookings.map(b=>`<div class="item"><div class="row" style="margin:0"><b>${b.lesson_at?esc(when(b.lesson_at)):esc(slotName(b.slot))} · ${esc(b.tutors?.name||"")} · ${esc(nm(b.student_id)||b.student_name)}</b>${pill(b.status)}</div>
+  <div class="tag">${b.amount_egp?esc(money(b.amount_egp))+" · ":""}WhatsApp: <span dir="ltr">${esc(wa(b.student_id))}</span>${b.note?" — "+esc(b.note):""}</div>
+  ${b.status==="paid"?`<div class="row" style="justify-content:flex-start"><button class="btn sm" data-done="${esc(b.id)}">${esc(t("completeNow"))}</button><button class="btn alt sm" data-cancel="${esc(b.id)}">${esc(t("cancelRefund"))}</button></div>
+  <div class="adm"><div><label class="tag">${esc(t("meet"))}</label><input data-f="meet" data-b="${esc(b.id)}" dir="ltr" placeholder="https://meet.google.com/…"></div><div style="align-self:end"><button class="btn alt sm" data-save="${esc(b.id)}">${esc(t("save"))}</button></div></div>`:""}</div>`).join(""):`<div class="empty">${esc(t("noBk"))}</div>`}</div></div></section>`;
   S.bookings.forEach(b=>{const m=document.querySelector(`input[data-f=meet][data-b="${CSS.escape(b.id)}"]`);if(m)m.value=b.meet_link||""});
-  $("#rf").onsubmit=async e=>{e.preventDefault();const v=+$("#rate").value;if(!(v>0))return;
-    try{await q(sb.from("settings").update({usd_to_egp:v}).eq("id",1));S.rate=v;toast(t("saved"))}catch(err){fail(err)}};
-  $("#app").querySelectorAll("[data-ts]").forEach(btn=>btn.onclick=async()=>{btn.disabled=true;
-    try{await q(sb.from("tutors").update({status:btn.dataset.ts}).eq("id",btn.dataset.id));await loadAll();renderAdmin()}catch(e){fail(e);btn.disabled=false}});
-  $("#app").querySelectorAll("[data-save]").forEach(btn=>btn.onclick=async()=>{const id=btn.dataset.save;
-    const g=f=>document.querySelector(`[data-f=${f}][data-b="${CSS.escape(id)}"]`).value.trim();const meet=g("meet");
-    if(meet&&!https(meet))return toast(t("badLink"));btn.disabled=true;
-    try{await q(sb.from("bookings").update({status:g("status"),meet_link:meet||null}).eq("id",id));toast(t("saved"));await loadAll();renderAdmin()}catch(e){fail(e);btn.disabled=false}});
+  $("#app").querySelectorAll("[data-done]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_complete_booking",{p_id:btn.dataset.done})))});
+  $("#app").querySelectorAll("[data-cancel]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_cancel_booking",{p_id:btn.dataset.cancel})))});
+  $("#app").querySelectorAll("[data-ts]").forEach(btn=>btn.onclick=()=>adminRun(btn,()=>q(sb.from("tutors").update({status:btn.dataset.ts}).eq("id",btn.dataset.id))));
+  $("#app").querySelectorAll("[data-save]").forEach(btn=>btn.onclick=()=>{const id=btn.dataset.save;const meet=document.querySelector(`[data-f=meet][data-b="${CSS.escape(id)}"]`).value.trim();
+    if(meet&&!https(meet))return toast(t("badLink"));adminRun(btn,()=>q(sb.from("bookings").update({meet_link:meet||null}).eq("id",id)))});
+}
+function renderMoney(){
+  if(!isAdmin()){$("#app").innerHTML=`<section class="band"><div class="wrap"><div class="empty">${esc(t("notAdmin"))}</div></div></section>`;return}
+  const st=S.settings||{},m=S.summary||{};
+  const box=(v,l)=>`<div class="stat"><b>${esc(money(v))}</b>${esc(t(l))}</div>`;
+  $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("moneyH"))}</h2>
+  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">${box(m.commission_earned,"mComm")}${box(m.held_upcoming,"mHeld")}${box(m.student_balances,"mStu")}${box(m.teacher_balances,"mTea")}${box(m.topups_total,"mTop")}${box(m.withdrawals_paid,"mWd")}</div>
+
+  <h3>${esc(t("topReqH"))}</h3><div class="list" style="margin-bottom:24px">${S.aTop.length?S.aTop.map(x=>`<div class="item"><div class="row" style="margin:0"><b>${esc(money(x.amount))} · ${esc(t(x.method))} · ${esc(nm(x.user_id))}</b><div style="display:flex;gap:6px"><button class="btn sm" data-top="${esc(x.id)}" data-ok="1">${esc(t("approve"))}</button><button class="btn alt sm" data-top="${esc(x.id)}" data-ok="0">${esc(t("reject"))}</button></div></div><div class="tag">${esc(t("ref"))}: <b dir="ltr">${esc(x.reference)}</b> · ${esc(when(x.created_at))} · WhatsApp: <span dir="ltr">${esc(wa(x.user_id))}</span></div><div class="tag">${esc(t("checkFirst"))}</div></div>`).join(""):`<div class="empty">${esc(t("noPend"))}</div>`}</div>
+
+  <h3>${esc(t("wdReqH"))}</h3><div class="list" style="margin-bottom:24px">${S.aWd.length?S.aWd.map(x=>`<div class="item"><div class="row" style="margin:0"><b>${esc(money(x.amount))} · ${esc(t(x.method))} · ${esc(nm(x.user_id))}</b><div style="display:flex;gap:6px"><button class="btn sm" data-wd="${esc(x.id)}" data-ok="1">${esc(t("markSent"))}</button><button class="btn alt sm" data-wd="${esc(x.id)}" data-ok="0">${esc(t("reject"))}</button></div></div><div class="tag">${esc(t("payTo"))}: <b dir="ltr">${esc(x.details)}</b> · ${esc(when(x.created_at))}</div><div class="tag">${esc(t("sendFirst"))}</div></div>`).join(""):`<div class="empty">${esc(t("noPend"))}</div>`}</div>
+
+  <h3>${esc(t("setH"))}</h3>
+  <form class="f" id="sf"><div><label for="sipa">${esc(t("ipa"))}</label><input id="sipa" dir="ltr" maxlength="120" placeholder="yourname@instapay"></div>
+  <div><label for="sbank">${esc(t("bankD"))}</label><textarea id="sbank" maxlength="500" placeholder="Bank / Account name / Account number / IBAN"></textarea></div>
+  <div><label for="scomm">${esc(t("comm"))}</label><input id="scomm" type="number" min="0" max="99" step="1" dir="ltr" style="max-width:140px"></div>
+  <div><button class="btn sm" id="ssave">${esc(t("saveSet"))}</button></div></form></div></section>`;
+  $("#sipa").value=st.instapay_address||"";$("#sbank").value=st.bank_details||"";$("#scomm").value=st.commission_pct??0;
+  $("#sf").onsubmit=e=>{e.preventDefault();const c=Math.min(99,Math.max(0,+$("#scomm").value||0));
+    adminRun($("#ssave"),()=>q(sb.from("settings").update({instapay_address:$("#sipa").value.trim(),bank_details:$("#sbank").value.trim(),commission_pct:c}).eq("id",1)))};
+  $("#app").querySelectorAll("[data-top]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_review_topup",{p_id:btn.dataset.top,p_approve:btn.dataset.ok==="1"})))});
+  $("#app").querySelectorAll("[data-wd]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_review_withdrawal",{p_id:btn.dataset.wd,p_paid:btn.dataset.ok==="1"})))});
 }
 
 // ---------- Login / sign up ----------
@@ -291,7 +402,7 @@ function renderLogin(){
     const email=$("#ae").value.trim(),password=$("#ap").value;
     try{
       if(su){const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$("#an").value.trim(),whatsapp:$("#aw").value.trim(),role:signRole},emailRedirectTo:location.origin+location.pathname}});
-        if(error)throw error;if(!data.session){toast(t("checkEmail"));mode="login";renderLogin();return}}
+        if(error)throw error;mode="login";signRole="student";if(!data.session){toast(t("checkEmail"));renderLogin();return}}
       else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error}
       toast(t("welcome"));
     }catch(err){fail(err);btn.disabled=false}};
@@ -303,7 +414,7 @@ $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
 $("#langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";try{localStorage.setItem("darsak-lang",lang)}catch(e){}$("#app").innerHTML="";render()};
 $("#authBtn").onclick=async()=>{if(uid()){await sb.auth.signOut()}else{location.hash="login"}};
-window.addEventListener("hashchange",()=>{window.scrollTo(0,0);closeM();render()});
+window.addEventListener("hashchange",async()=>{window.scrollTo(0,0);closeM();if(["wallet","bookings","admin","money"].includes(view())&&uid()){await loadAll()}render()});
 
 (async()=>{
   if(!sb){render();return}
@@ -311,6 +422,6 @@ window.addEventListener("hashchange",()=>{window.scrollTo(0,0);closeM();render()
   await loadAll();render();
   let last=uid();
   sb.auth.onAuthStateChange(async(_ev,session)=>{S.session=session;if(uid()===last)return;last=uid();
-    await loadAll();if(uid()&&(view()==="login"||location.hash.length<2))location.hash=home();else if(!uid())location.hash="find";else{$("#app").innerHTML="";render()}});
+    await loadAll();if(uid()&&(view()==="login"||location.hash.length<2))location.hash=home();else if(!uid())location.hash="find";$("#app").innerHTML="";render()});
 })();
 }
