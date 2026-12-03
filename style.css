@@ -102,3 +102,8 @@ form.f{display:grid;gap:14px;max-width:720px}
 .tool:disabled{opacity:.4;cursor:default}
 .bbusy{position:absolute;inset:auto 0 0 0;margin:auto;bottom:40%;width:max-content;max-width:90%;background:rgba(16,33,31,.85);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px}
 [dir=rtl] #pPrev,[dir=rtl] #pNext{transform:scaleX(-1)}
+
+.ltimer{font-weight:700;font-size:15px;padding:6px 12px;border-radius:99px;background:var(--teal2);color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ltimer.soon{background:light-dark(#fff3d6,#3a2b06);color:var(--warn)}
+.ltimer.warn{background:light-dark(#fde3e1,#3b1512);color:var(--bad)}
+.ltimer.after{background:light-dark(#eef1f1,#1f2a29);color:var(--mut)}
