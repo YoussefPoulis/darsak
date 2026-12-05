@@ -97,7 +97,7 @@ nBooked:"{n} booked a lesson on {at}",nCancelled:"The lesson on {at} with {n} wa
 nProblem:"{n} reported a problem with the lesson on {at}",nReviewAsk:"How was your lesson with {n}? Tap to rate",nRemind24:"Reminder: lesson with {n} tomorrow, {at}",nRemind1:"Your lesson with {n} starts in 1 hour ({at})",
 nTopOk:"Top-up of {x} approved",nTopNo:"Top-up of {x} was not approved",nWdPaid:"We sent you {x}",nWdNo:"Withdrawal of {x} rejected — the money is back in your balance",
 nApproved:"Your teacher profile is live 🎉",nUpdOk:"Your profile changes were approved",nUpdNo:"Your profile changes were not approved",nReview:"{n} rated you {r} ★",nOther:"Update",
-k_package_purchase:"Package bought",k_package_use:"Lesson from package",k_package_refund:"Package refund",discL:"discount"});
+k_package_purchase:"Package bought",k_package_use:"Lesson from package",k_package_refund:"Package refund",discL:"discount",mTrial:"Trial lessons income (100% Darsak)",mTrialN:"{n} trial lessons taught · teachers get nothing for trials",mTrialUp:"Upcoming trial lessons (paid, not yet taught)",mTotal:"Darsak total income (commission + trials)"});
 Object.assign(T.ar,{ratingL:"التقييم",review1:"تقييم",reviewsW:"تقييمات",newTeacher:"مدرّس جديد",unreadW:"غير مقروءة",notifsH:"الإشعارات",
 fDays:"الأيام",fTime:"وقت الدرس",fMore:"المزيد",tod_morning:"صباحًا",tod_afternoon:"ظهرًا",tod_evening:"مساءً",tod_night:"ليلًا",r4plus:"4 نجوم فأكثر",clearF:"مسح الفلاتر",sortBy:"ترتيب حسب",
 sort_rec:"الأنسب",sort_rating:"الأعلى تقييمًا",sort_priceLo:"الأقل سعرًا",sort_priceHi:"الأعلى سعرًا",sort_lessons:"الأكثر دروسًا",tzShown:"الأيام والأوقات بتوقيتك",
@@ -118,7 +118,7 @@ nBooked:"حجز {n} درسًا يوم {at}",nCancelled:"تم إلغاء درس {
 nProblem:"أبلغ {n} عن مشكلة في درس {at}",nReviewAsk:"كيف كان درسك مع {n}؟ اضغط للتقييم",nRemind24:"تذكير: درس مع {n} غدًا، {at}",nRemind1:"درسك مع {n} يبدأ خلال ساعة ({at})",
 nTopOk:"تمت الموافقة على شحن {x}",nTopNo:"لم تتم الموافقة على شحن {x}",nWdPaid:"أرسلنا لك {x}",nWdNo:"تم رفض سحب {x} وأُعيد المبلغ إلى رصيدك",
 nApproved:"ملفك كمدرّس منشور الآن 🎉",nUpdOk:"تمت الموافقة على تعديلات ملفك",nUpdNo:"لم تتم الموافقة على تعديلات ملفك",nReview:"قيّمك {n} بـ {r} ★",nOther:"تحديث",
-k_package_purchase:"شراء باقة",k_package_use:"درس من باقة",k_package_refund:"استرداد باقة",discL:"خصم"});
+k_package_purchase:"شراء باقة",k_package_use:"درس من باقة",k_package_refund:"استرداد باقة",discL:"خصم",mTrial:"دخل الدروس التجريبية (100% لدرسك)",mTrialN:"{n} درسًا تجريبيًا · لا يحصل المدرّس على شيء من الدروس التجريبية",mTrialUp:"دروس تجريبية قادمة (مدفوعة ولم تُدرَّس بعد)",mTotal:"إجمالي دخل درسك (العمولة + الدروس التجريبية)"});
 const t=k=>T[lang][k]||T.en[k]||k;
 const L=()=>lang==="ar"?2:1;
 const subName=id=>{const s=SUBJ.find(x=>x[0]===id);return s?s[L()]:id};
@@ -1085,6 +1085,7 @@ function renderMoney(){
   const box=(v,l)=>`<div class="stat"><b>${esc(money(v))}</b>${esc(t(l))}</div>`;
   $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("moneyH"))}</h2>
   <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">${box(m.commission_earned,"mComm")}${box(m.held_upcoming,"mHeld")}${box(m.student_balances,"mStu")}${box(m.teacher_balances,"mTea")}${box(m.topups_total,"mTop")}${box(m.withdrawals_paid,"mWd")}${box(m.packages_held,"mPkg")}</div>
+  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><b>${esc(money(m.trial_income))}</b>🎁 ${esc(t("mTrial"))}<small class="tag" style="display:block">${esc(t("mTrialN").replace("{n}",nf(m.trial_count||0)))}</small></div>${box(m.trial_upcoming,"mTrialUp")}<div class="stat"><b>${esc(money((+m.commission_earned||0)+(+m.trial_income||0)))}</b>${esc(t("mTotal"))}</div></div>
 
   <h3>${esc(t("topReqH"))}</h3><div class="list" style="margin-bottom:24px">${S.aTop.length?S.aTop.map(x=>`<div class="item"><div class="row" style="margin:0"><b>${esc(money(x.amount))} · ${esc(mName(x.method))} · ${esc(nm(x.user_id))}</b><div style="display:flex;gap:6px"><button class="btn sm" data-top="${esc(x.id)}" data-ok="1">${esc(t("approve"))}</button><button class="btn alt sm" data-top="${esc(x.id)}" data-ok="0">${esc(t("reject"))}</button></div></div><div class="tag">${esc(t("ref"))}: <b dir="ltr">${esc(x.reference)}</b> · ${esc(when(x.created_at))} · WhatsApp: <span dir="ltr">${esc(wa(x.user_id))}</span></div><div class="tag">${esc(t("checkFirst"))}</div></div>`).join(""):`<div class="empty">${esc(t("noPend"))}</div>`}</div>
 
