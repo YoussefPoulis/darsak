@@ -449,3 +449,4 @@ details.tbl th,details.tbl td{padding:6px 8px;border-bottom:1px solid var(--line
 .starpick button:focus-visible{outline:3px solid var(--acc);border-radius:8px}
 #spkL{font-weight:600;margin-inline-start:6px}
 @media (max-width:520px){.rvsum{grid-template-columns:1fr}.pk-opts{grid-template-columns:1fr}}
+.bell[hidden]{display:none}
