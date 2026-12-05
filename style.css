@@ -454,3 +454,10 @@ details.tbl th,details.tbl td{padding:6px 8px;border-bottom:1px solid var(--line
 .vbadge{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--ok);background:light-dark(#e7f6ee,#123526);border-radius:99px;padding:1px 8px;margin:2px 0;width:fit-content}
 .who div>.vbadge{display:flex}
 .chat-note{padding:6px 12px;margin:0;border-top:1px solid var(--line);font-size:12.5px}
+
+.pushbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px;background:light-dark(#f6fbfa,#0f2725)}
+.pushbox.on{background:light-dark(#eef8f3,#0f2a22);border-color:light-dark(#bfe3cf,#24533f)}
+.pushbox.blocked,.pushbox.unsupported{background:light-dark(#fff8ec,#2a2210);border-color:light-dark(#f1d9a8,#5a4719)}
+.pushbox .pb-h{margin-bottom:2px}.pushbox p{margin:4px 0 8px}
+.pushnag{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px}
+.pushnag .pn-b{display:flex;gap:8px;flex-wrap:wrap}

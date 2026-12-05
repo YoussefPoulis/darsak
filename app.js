@@ -97,7 +97,7 @@ nBooked:"{n} booked a lesson on {at}",nCancelled:"The lesson on {at} with {n} wa
 nProblem:"{n} reported a problem with the lesson on {at}",nReviewAsk:"How was your lesson with {n}? Tap to rate",nRemind24:"Reminder: lesson with {n} tomorrow, {at}",nRemind1:"Your lesson with {n} starts in 1 hour ({at})",
 nTopOk:"Top-up of {x} approved",nTopNo:"Top-up of {x} was not approved",nWdPaid:"We sent you {x}",nWdNo:"Withdrawal of {x} rejected — the money is back in your balance",
 nApproved:"Your teacher profile is live 🎉",nUpdOk:"Your profile changes were approved",nUpdNo:"Your profile changes were not approved",nReview:"{n} rated you {r} ★",nOther:"Update",
-k_package_purchase:"Package bought",k_package_use:"Lesson from package",k_package_refund:"Package refund",discL:"discount",verifiedL:"Verified",verifiedHelp:"Darsak checked this teacher's ID or certificates",verifiedOnly:"Verified teachers",verifyB:"Mark verified",unverifyB:"Remove badge",verifiedOn:"Verified on",nVerified:"Your profile is now verified ✅ — the badge shows on your card",hiddenNums:"📵 Phone numbers and WhatsApp links are hidden. Please keep lessons and payments on Darsak — it protects you if something goes wrong.",mTrial:"Trial lessons income (100% Darsak)",mTrialN:"{n} trial lessons taught · teachers get nothing for trials",mTrialUp:"Upcoming trial lessons (paid, not yet taught)",mTotal:"Darsak total income (commission + trials)"});
+k_package_purchase:"Package bought",k_package_use:"Lesson from package",k_package_refund:"Package refund",discL:"discount",pushH:"Notifications on this phone / computer",pushOnTxt:"On ✅ — you get lesson reminders (24 hours and 1 hour before), bookings, cancellations and payments here, even when Darsak is closed.",pushOffTxt:"Get lesson reminders and updates as notifications on this device. Free, and you can turn them off any time.",pushBlocked:"Notifications are blocked for Darsak in this browser. Open the browser's site settings (the 🔒 next to the address), allow Notifications, then reload.",pushIos:"On iPhone: tap Share ⬆️ then “Add to Home Screen”, open Darsak from the new icon, then turn notifications on here.",pushUnsupported:"This browser can't show notifications. Try Chrome, Edge, Firefox or Safari (on iPhone: add Darsak to the Home Screen first).",pushIosFirst:"On iPhone, add Darsak to the Home Screen first (Share ⬆️ → Add to Home Screen).",pushTest:"Send a test",pushTurnOff:"Turn off on this device",pushTurnOn:"Turn on notifications",pushOnToast:"Notifications are on ✅",pushTestSent:"Test sent — it should pop up in a few seconds",pushDenied:"You didn't allow notifications. You can allow them later from the browser's site settings.",pushNagTxt:"Never miss a lesson: get reminders on this device 1 hour before each lesson.",notNow:"Not now",nTest:"Notifications work ✅",verifiedL:"Verified",verifiedHelp:"Darsak checked this teacher's ID or certificates",verifiedOnly:"Verified teachers",verifyB:"Mark verified",unverifyB:"Remove badge",verifiedOn:"Verified on",nVerified:"Your profile is now verified ✅ — the badge shows on your card",hiddenNums:"📵 Phone numbers and WhatsApp links are hidden. Please keep lessons and payments on Darsak — it protects you if something goes wrong.",mTrial:"Trial lessons income (100% Darsak)",mTrialN:"{n} trial lessons taught · teachers get nothing for trials",mTrialUp:"Upcoming trial lessons (paid, not yet taught)",mTotal:"Darsak total income (commission + trials)"});
 Object.assign(T.ar,{ratingL:"التقييم",review1:"تقييم",reviewsW:"تقييمات",newTeacher:"مدرّس جديد",unreadW:"غير مقروءة",notifsH:"الإشعارات",
 fDays:"الأيام",fTime:"وقت الدرس",fMore:"المزيد",tod_morning:"صباحًا",tod_afternoon:"ظهرًا",tod_evening:"مساءً",tod_night:"ليلًا",r4plus:"4 نجوم فأكثر",clearF:"مسح الفلاتر",sortBy:"ترتيب حسب",
 sort_rec:"الأنسب",sort_rating:"الأعلى تقييمًا",sort_priceLo:"الأقل سعرًا",sort_priceHi:"الأعلى سعرًا",sort_lessons:"الأكثر دروسًا",tzShown:"الأيام والأوقات بتوقيتك",
@@ -118,7 +118,7 @@ nBooked:"حجز {n} درسًا يوم {at}",nCancelled:"تم إلغاء درس {
 nProblem:"أبلغ {n} عن مشكلة في درس {at}",nReviewAsk:"كيف كان درسك مع {n}؟ اضغط للتقييم",nRemind24:"تذكير: درس مع {n} غدًا، {at}",nRemind1:"درسك مع {n} يبدأ خلال ساعة ({at})",
 nTopOk:"تمت الموافقة على شحن {x}",nTopNo:"لم تتم الموافقة على شحن {x}",nWdPaid:"أرسلنا لك {x}",nWdNo:"تم رفض سحب {x} وأُعيد المبلغ إلى رصيدك",
 nApproved:"ملفك كمدرّس منشور الآن 🎉",nUpdOk:"تمت الموافقة على تعديلات ملفك",nUpdNo:"لم تتم الموافقة على تعديلات ملفك",nReview:"قيّمك {n} بـ {r} ★",nOther:"تحديث",
-k_package_purchase:"شراء باقة",k_package_use:"درس من باقة",k_package_refund:"استرداد باقة",discL:"خصم",verifiedL:"موثّق",verifiedHelp:"تحقّق درسك من هوية المدرّس أو شهاداته",verifiedOnly:"مدرّسون موثّقون",verifyB:"توثيق المدرّس",unverifyB:"إزالة التوثيق",verifiedOn:"تم التوثيق في",nVerified:"تم توثيق ملفك ✅ — الشارة تظهر الآن على بطاقتك",hiddenNums:"📵 أرقام الهواتف وروابط واتساب تُخفى تلقائيًا. احجز وادفع داخل درسك — هذا يحميك إذا حدثت أي مشكلة.",mTrial:"دخل الدروس التجريبية (100% لدرسك)",mTrialN:"{n} درسًا تجريبيًا · لا يحصل المدرّس على شيء من الدروس التجريبية",mTrialUp:"دروس تجريبية قادمة (مدفوعة ولم تُدرَّس بعد)",mTotal:"إجمالي دخل درسك (العمولة + الدروس التجريبية)"});
+k_package_purchase:"شراء باقة",k_package_use:"درس من باقة",k_package_refund:"استرداد باقة",discL:"خصم",pushH:"الإشعارات على هذا الهاتف / الكمبيوتر",pushOnTxt:"مفعّلة ✅ — ستصلك تذكيرات الدروس (قبل 24 ساعة وقبل ساعة) والحجوزات والإلغاء والمدفوعات هنا، حتى لو كان درسك مغلقًا.",pushOffTxt:"استقبل تذكيرات الدروس والتحديثات كإشعارات على هذا الجهاز. مجانًا، ويمكنك إيقافها في أي وقت.",pushBlocked:"الإشعارات محظورة لموقع درسك في هذا المتصفح. افتح إعدادات الموقع (علامة 🔒 بجوار العنوان) واسمح بالإشعارات ثم أعد تحميل الصفحة.",pushIos:"على الآيفون: اضغط مشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»، وافتح درسك من الأيقونة الجديدة، ثم فعّل الإشعارات من هنا.",pushUnsupported:"هذا المتصفح لا يدعم الإشعارات. جرّب Chrome أو Edge أو Firefox أو Safari (على الآيفون: أضف درسك إلى الشاشة الرئيسية أولًا).",pushIosFirst:"على الآيفون أضف درسك إلى الشاشة الرئيسية أولًا (مشاركة ⬆️ ← إضافة إلى الشاشة الرئيسية).",pushTest:"إرسال إشعار تجريبي",pushTurnOff:"إيقاف على هذا الجهاز",pushTurnOn:"تفعيل الإشعارات",pushOnToast:"تم تفعيل الإشعارات ✅",pushTestSent:"تم الإرسال — سيظهر الإشعار خلال ثوانٍ",pushDenied:"لم تسمح بالإشعارات. يمكنك السماح بها لاحقًا من إعدادات الموقع في المتصفح.",pushNagTxt:"لا تفوّت أي درس: فعّل التذكير على هذا الجهاز قبل كل درس بساعة.",notNow:"ليس الآن",nTest:"الإشعارات تعمل ✅",verifiedL:"موثّق",verifiedHelp:"تحقّق درسك من هوية المدرّس أو شهاداته",verifiedOnly:"مدرّسون موثّقون",verifyB:"توثيق المدرّس",unverifyB:"إزالة التوثيق",verifiedOn:"تم التوثيق في",nVerified:"تم توثيق ملفك ✅ — الشارة تظهر الآن على بطاقتك",hiddenNums:"📵 أرقام الهواتف وروابط واتساب تُخفى تلقائيًا. احجز وادفع داخل درسك — هذا يحميك إذا حدثت أي مشكلة.",mTrial:"دخل الدروس التجريبية (100% لدرسك)",mTrialN:"{n} درسًا تجريبيًا · لا يحصل المدرّس على شيء من الدروس التجريبية",mTrialUp:"دروس تجريبية قادمة (مدفوعة ولم تُدرَّس بعد)",mTotal:"إجمالي دخل درسك (العمولة + الدروس التجريبية)"});
 const t=k=>T[lang][k]||T.en[k]||k;
 const L=()=>lang==="ar"?2:1;
 const subName=id=>{const s=SUBJ.find(x=>x[0]===id);return s?s[L()]:id};
@@ -169,7 +169,7 @@ function confirmTap(btn){if(btn.dataset.armed){delete btn.dataset.armed;return t
 // ---------- Supabase ----------
 const cfg=window.DARSAK_CONFIG||{};
 let sb=null;
-try{if(cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("YOUR-PROJECT"))sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,cfg.PER_TAB_LOGIN?{auth:{storage:window.sessionStorage,storageKey:"darsak-auth-tab"}}:{})}catch(e){console.error(e)}
+try{if(cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("YOUR-PROJECT"))sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,cfg.PER_TAB_LOGIN&&!(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)&&navigator.standalone!==true?{auth:{storage:window.sessionStorage,storageKey:"darsak-auth-tab"}}:{})}catch(e){console.error(e)}
 
 const PUB=(cfg.SUPABASE_URL||"")+"/storage/v1/object/public/";
 const okPub=u=>typeof u==="string"&&u.startsWith(PUB)&&/^[\w\-./:%]+$/.test(u);
@@ -258,6 +258,7 @@ function chrome(){
   $("#nav").innerHTML=items.map(([k,l])=>`<a href="#${k}" class="${k===v?"on":""}">${esc(t(l))}${k==="messages"&&un?`<span class="badge" aria-label="${esc(t("unreadL"))}">${un>99?"99+":un}</span>`:""}</a>`).join("");
   document.title=(role()?t("role_"+role())+" · ":"")+t("brand");
   const ab=$("#authBtn");ab.hidden=!sb;ab.textContent=uid()?t("logout"):t("login");
+  pushSync();
   let bell=$("#bellBtn");if(!bell){bell=document.createElement("button");bell.id="bellBtn";bell.type="button";bell.className="bell";bell.onclick=()=>openNotifs();$("#meName").before(bell)}
   {const nu=(S.notifs||[]).filter(n=>!n.read_at).length;bell.hidden=!role();bell.setAttribute("aria-label",t("notifsH")+(nu?" ("+nu+" "+t("unreadW")+")":""));bell.innerHTML=`<span aria-hidden="true">🔔</span>${nu?`<span class="badge">${nu>99?"99+":nu}</span>`:""}`}
   let av=$("#meAv");if(!av){av=document.createElement("img");av.id="meAv";av.alt="";av.className="meav";$("#meName").before(av)}
@@ -381,6 +382,50 @@ function openTutor(id){
     catch(err){fail(err);btn.disabled=false}};
 }
 function closeM(){$("#modal").classList.remove("on")}
+// ---------- Phone & browser notifications (free Web Push) ----------
+const pushOK=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isStandalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+let swReg=null,lastPushSync="";
+async function swReady(){if(!("serviceWorker" in navigator))return null;if(swReg)return swReg;try{swReg=await navigator.serviceWorker.register("sw.js");return swReg}catch(e){return null}}
+async function pushState(){
+  if(!pushOK())return isIOS()&&!isStandalone()?"ios":"unsupported";
+  if(Notification.permission==="denied")return "blocked";
+  const r=await swReady();const s=r&&await r.pushManager.getSubscription();
+  return s&&Notification.permission==="granted"?"on":"off"}
+const u8=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function pushKey(){let {data}=await sb.rpc("push_public_key");
+  if(!data){try{await fetch(cfg.SUPABASE_URL+"/functions/v1/notify-send",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"})}catch(e){}({data}=await sb.rpc("push_public_key"))}
+  return data}
+async function pushSave(s){const j=s.toJSON();await q(sb.rpc("save_push_sub",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_lang:lang}))}
+async function pushOn(){
+  if(!pushOK())throw new Error(t(isIOS()?"pushIosFirst":"pushUnsupported"));
+  const perm=await Notification.requestPermission();if(perm!=="granted")throw new Error(t("pushDenied"));
+  const r=await swReady();if(!r)throw new Error(t("pushUnsupported"));await navigator.serviceWorker.ready;
+  const key=await pushKey();if(!key)throw new Error(t("pushUnsupported"));
+  let s=await r.pushManager.getSubscription();if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(key)});
+  await pushSave(s);lastPushSync=uid()+lang}
+async function pushOff(){const r=await swReady();const s=r&&await r.pushManager.getSubscription();if(s){try{await sb.rpc("delete_push_sub",{p_endpoint:s.endpoint})}catch(e){}try{await s.unsubscribe()}catch(e){}}}
+// keep this device linked to whoever is logged in, in the current language
+async function pushSync(){if(!uid()||!pushOK()||Notification.permission!=="granted")return;const k=uid()+lang;if(k===lastPushSync)return;lastPushSync=k;
+  try{const r=await swReady();const s=r&&await r.pushManager.getSubscription();if(s)await pushSave(s)}catch(e){lastPushSync=""}}
+function pushBoxHtml(){return `<div class="pushbox" id="pushBox" aria-live="polite"><div class="spin">${esc(t("loading"))}</div></div>`}
+async function fillPushBox(){const box=$("#pushBox");if(!box)return;const st=await pushState();if(box!==$("#pushBox"))return;
+  const head=`<div class="pb-h">📱 <b>${esc(t("pushH"))}</b></div>`;
+  const msg={on:"pushOnTxt",off:"pushOffTxt",blocked:"pushBlocked",ios:"pushIos",unsupported:"pushUnsupported"}[st];
+  box.className="pushbox "+st;
+  box.innerHTML=head+`<p class="tag">${esc(t(msg))}</p>`+(st==="on"?`<div class="row" style="justify-content:flex-start"><button type="button" class="btn sm" id="pbTest">🔔 ${esc(t("pushTest"))}</button><button type="button" class="btn alt sm" id="pbOff">${esc(t("pushTurnOff"))}</button></div>`:
+    st==="off"?`<div class="row" style="justify-content:flex-start"><button type="button" class="btn acc" id="pbOn">🔔 ${esc(t("pushTurnOn"))}</button></div>`:"");
+  if($("#pbOn"))$("#pbOn").onclick=async e=>{e.target.disabled=true;try{await pushOn();toast(t("pushOnToast"));try{await sb.rpc("push_test")}catch(_){}}catch(err){fail(err)}fillPushBox()};
+  if($("#pbOff"))$("#pbOff").onclick=async e=>{e.target.disabled=true;await pushOff();toast(t("saved"));fillPushBox()};
+  if($("#pbTest"))$("#pbTest").onclick=async e=>{e.target.disabled=true;try{await q(sb.rpc("push_test"));toast(t("pushTestSent"))}catch(err){fail(err)}setTimeout(()=>{if($("#pbTest"))$("#pbTest").disabled=false},4000)}}
+// gentle reminder on "My lessons" until notifications are on (hidden for 7 days after "Not now")
+async function pushNag(){const box=$("#pushNag");if(!box)return;
+  let until=0;try{until=+localStorage.getItem("darsak-pushnag")||0}catch(e){}
+  if(Date.now()<until)return;const st=await pushState();if(box!==$("#pushNag")||!(st==="off"||st==="ios"))return;
+  box.innerHTML=`<div class="notice pushnag"><span>📱 ${esc(t(st==="ios"?"pushIos":"pushNagTxt"))}</span><span class="pn-b">${st==="off"?`<button type="button" class="btn acc sm" id="pnOn">${esc(t("pushTurnOn"))}</button>`:""}<button type="button" class="btn alt sm" id="pnNo">${esc(t("notNow"))}</button></span></div>`;
+  $("#pnNo").onclick=()=>{try{localStorage.setItem("darsak-pushnag",String(Date.now()+7*864e5))}catch(e){}box.innerHTML=""};
+  if($("#pnOn"))$("#pnOn").onclick=async e=>{e.target.disabled=true;try{await pushOn();toast(t("pushOnToast"));box.innerHTML="";try{await sb.rpc("push_test")}catch(_){}}catch(err){fail(err);e.target.disabled=false}}}
 // ---------- Packages ----------
 function pkgBoxHtml(x,trial,myPkg){
   if(isTutor()||isAdmin())return "";
@@ -434,7 +479,7 @@ function notifInfo(n){const d=n.data||{};const at=d.at?when(d.at):"";const other
     resched_ask:["📅","nReschedAsk",{n:d.tutor,at,to:d.new_at?when(d.new_at):""},"#bookings"],problem:["⚠️","nProblem",{n:d.student,at},"#bookings"],
     review_ask:["⭐","nReviewAsk",{n:d.tutor},"#bookings"],remind24:["⏰","nRemind24",{n:other,at},"#bookings"],remind1:["⏰","nRemind1",{n:other,at},"#bookings"],
     topup_ok:["💰","nTopOk",{x:money(d.amount)},"#wallet"],topup_no:["💰","nTopNo",{x:money(d.amount)},"#wallet"],wd_paid:["💸","nWdPaid",{x:money(d.amount)},"#wallet"],wd_no:["💸","nWdNo",{x:money(d.amount)},"#wallet"],
-    approved:["🎉","nApproved",{},"#teach"],verified:["✅","nVerified",{},"#teach"],upd_ok:["✅","nUpdOk",{},"#teach"],upd_no:["✏️","nUpdNo",{},"#teach"],review:["⭐","nReview",{n:d.student,r:d.rating},"#insights"]}[n.kind]||["🔔","nOther",{},"#"+home()];
+    approved:["🎉","nApproved",{},"#teach"],verified:["✅","nVerified",{},"#teach"],test:["🔔","nTest",{},"#account"],upd_ok:["✅","nUpdOk",{},"#teach"],upd_no:["✏️","nUpdNo",{},"#teach"],review:["⭐","nReview",{n:d.student,r:d.rating},"#insights"]}[n.kind]||["🔔","nOther",{},"#"+home()];
   let s=t(R[1]);Object.entries(R[2]).forEach(([k,v])=>{s=s.split("{"+k+"}").join(v==null?"":String(v))});if(n.kind==="booked"&&d.trial)s+=" · 🎁 "+t("trialL");
   return {ic:R[0],txt:s,href:R[3]}}
 async function openNotifs(){const list=S.notifs||[];
@@ -569,7 +614,8 @@ function renderBookings(){
   const stats=isTutor()?`<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><b>${esc(String(Math.max(nDone,doneN(uid()))))}</b>${esc(t("lessonsDoneT"))}</div><div class="stat"><b>${nUp}</b>${esc(t("upcomingL"))}</div></div>`:
     `<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><b>${nDone}</b>${esc(t("lessonsDoneS"))}</div><div class="stat"><b>${nUp}</b>${esc(t("upcomingL"))}</div></div>`;
   let bv="cal";try{bv=localStorage.getItem("darsak-bv")||"cal"}catch(e){}
-  $("#app").innerHTML=`<section class="band"><div class="wrap">${stats}<div class="row" style="margin:0 0 12px"><h2 style="margin:0">${esc(isTutor()?t("incoming"):t("myH"))}</h2>
+  setTimeout(()=>pushNag(),30);
+  $("#app").innerHTML=`<section class="band"><div class="wrap">${stats}<div id="pushNag"></div><div class="row" style="margin:0 0 12px"><h2 style="margin:0">${esc(isTutor()?t("incoming"):t("myH"))}</h2>
     <div class="chips" id="bview"><button class="chip ${bv==="cal"?"on":""}" data-bv="cal">📅 ${esc(t("calendar"))}</button><button class="chip ${bv==="list"?"on":""}" data-bv="list">☰ ${esc(t("listV"))}</button></div></div>
     <div id="bbody"></div></div></section>`;
   const body=$("#bbody");
@@ -1522,8 +1568,8 @@ function renderAccount(){
   const p=S.profile||{};
   const passForm=`<h3 style="margin-top:28px">${esc(t("chPass"))}</h3><form class="f" id="pwf"><div class="two"><div><label for="pw1">${esc(t("newPass"))}</label><input id="pw1" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div>
     <div><label for="pw2">${esc(t("newPass2"))}</label><input id="pw2" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div></div><div><button class="btn sm" id="pws">${esc(t("savePass"))}</button></div></form>`;
-  const notifForm=`<h3 style="margin-top:28px">🔔 ${esc(t("notifsH"))}</h3><label class="agree"><input type="checkbox" id="acNotify"> <span><b>${esc(t("emailNotifyL"))}</b> — ${esc(t("emailNotifyHelp"))}</span></label>`;
-  const wireNotif=()=>{const c=$("#acNotify");c.checked=S.profile?.email_notify!==false;c.onchange=async()=>{c.disabled=true;try{await q(sb.from("profiles").update({email_notify:c.checked}).eq("id",uid()));S.profile.email_notify=c.checked;toast(t("saved"))}catch(err){fail(err);c.checked=!c.checked}c.disabled=false}};
+  const notifForm=`<h3 style="margin-top:28px">🔔 ${esc(t("notifsH"))}</h3>${pushBoxHtml()}<label class="agree"><input type="checkbox" id="acNotify"> <span><b>${esc(t("emailNotifyL"))}</b> — ${esc(t("emailNotifyHelp"))}</span></label>`;
+  const wireNotif=()=>{fillPushBox();const c=$("#acNotify");c.checked=S.profile?.email_notify!==false;c.onchange=async()=>{c.disabled=true;try{await q(sb.from("profiles").update({email_notify:c.checked}).eq("id",uid()));S.profile.email_notify=c.checked;toast(t("saved"))}catch(err){fail(err);c.checked=!c.checked}c.disabled=false}};
   const wirePass=()=>{$("#pwf").onsubmit=async e=>{e.preventDefault();const a=$("#pw1").value,b=$("#pw2").value;if(a.length<8)return toast(t("passShort"));if(a!==b)return toast(t("passMismatch"));
     const btn=$("#pws");btn.disabled=true;try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;$("#pwf").reset();toast(t("passOk"))}catch(err){fail(err)}btn.disabled=false}};
   if(isTutor()){$("#app").innerHTML=`<section class="band"><div class="wrap auth"><h2>${esc(t("accH"))}</h2><p class="tag">${esc(t("tutorAcc"))} <a href="#teach">${esc(t("profile"))}</a></p>${notifForm}${passForm}</div></section>`;wirePass();wireNotif();return}
@@ -1582,11 +1628,12 @@ document.addEventListener("click",e=>{const p=e.target.closest("[data-prof]");if
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
 $("#langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";try{localStorage.setItem("darsak-lang",lang)}catch(e){}$("#app").innerHTML="";render()};
-$("#authBtn").onclick=async()=>{if(uid()){await sb.auth.signOut()}else{location.hash="login"}};
+$("#authBtn").onclick=async()=>{if(uid()){try{const r=await swReady();const s=r&&await r.pushManager.getSubscription();if(s)await sb.rpc("delete_push_sub",{p_endpoint:s.endpoint})}catch(e){}lastPushSync="";await sb.auth.signOut()}else{location.hash="login"}};
 setInterval(()=>{if((view()==="bookings"||view()==="admin")&&uid()&&!$("#modal").classList.contains("on")&&!document.hidden)refresh().catch(()=>{})},60000);
 setInterval(()=>{if(view()==="bookings"&&uid()&&!$("#modal").classList.contains("on"))renderBookings()},30000);
 setInterval(()=>{pollMsgs().catch(()=>{})},20000);
 setInterval(()=>{pollNotifs().catch(()=>{})},60000);
+swReady();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pollMsgs().catch(()=>{})});
 window.addEventListener("hashchange",async()=>{window.scrollTo(0,0);closeM();if(["wallet","bookings","admin","money"].includes(view())&&uid()){await loadAll()}render()});
 
