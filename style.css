@@ -450,3 +450,7 @@ details.tbl th,details.tbl td{padding:6px 8px;border-bottom:1px solid var(--line
 #spkL{font-weight:600;margin-inline-start:6px}
 @media (max-width:520px){.rvsum{grid-template-columns:1fr}.pk-opts{grid-template-columns:1fr}}
 .bell[hidden]{display:none}
+
+.vbadge{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--ok);background:light-dark(#e7f6ee,#123526);border-radius:99px;padding:1px 8px;margin:2px 0;width:fit-content}
+.who div>.vbadge{display:flex}
+.chat-note{padding:6px 12px;margin:0;border-top:1px solid var(--line);font-size:12.5px}

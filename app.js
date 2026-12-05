@@ -97,7 +97,7 @@ nBooked:"{n} booked a lesson on {at}",nCancelled:"The lesson on {at} with {n} wa
 nProblem:"{n} reported a problem with the lesson on {at}",nReviewAsk:"How was your lesson with {n}? Tap to rate",nRemind24:"Reminder: lesson with {n} tomorrow, {at}",nRemind1:"Your lesson with {n} starts in 1 hour ({at})",
 nTopOk:"Top-up of {x} approved",nTopNo:"Top-up of {x} was not approved",nWdPaid:"We sent you {x}",nWdNo:"Withdrawal of {x} rejected — the money is back in your balance",
 nApproved:"Your teacher profile is live 🎉",nUpdOk:"Your profile changes were approved",nUpdNo:"Your profile changes were not approved",nReview:"{n} rated you {r} ★",nOther:"Update",
-k_package_purchase:"Package bought",k_package_use:"Lesson from package",k_package_refund:"Package refund",discL:"discount",mTrial:"Trial lessons income (100% Darsak)",mTrialN:"{n} trial lessons taught · teachers get nothing for trials",mTrialUp:"Upcoming trial lessons (paid, not yet taught)",mTotal:"Darsak total income (commission + trials)"});
+k_package_purchase:"Package bought",k_package_use:"Lesson from package",k_package_refund:"Package refund",discL:"discount",verifiedL:"Verified",verifiedHelp:"Darsak checked this teacher's ID or certificates",verifiedOnly:"Verified teachers",verifyB:"Mark verified",unverifyB:"Remove badge",verifiedOn:"Verified on",nVerified:"Your profile is now verified ✅ — the badge shows on your card",hiddenNums:"📵 Phone numbers and WhatsApp links are hidden. Please keep lessons and payments on Darsak — it protects you if something goes wrong.",mTrial:"Trial lessons income (100% Darsak)",mTrialN:"{n} trial lessons taught · teachers get nothing for trials",mTrialUp:"Upcoming trial lessons (paid, not yet taught)",mTotal:"Darsak total income (commission + trials)"});
 Object.assign(T.ar,{ratingL:"التقييم",review1:"تقييم",reviewsW:"تقييمات",newTeacher:"مدرّس جديد",unreadW:"غير مقروءة",notifsH:"الإشعارات",
 fDays:"الأيام",fTime:"وقت الدرس",fMore:"المزيد",tod_morning:"صباحًا",tod_afternoon:"ظهرًا",tod_evening:"مساءً",tod_night:"ليلًا",r4plus:"4 نجوم فأكثر",clearF:"مسح الفلاتر",sortBy:"ترتيب حسب",
 sort_rec:"الأنسب",sort_rating:"الأعلى تقييمًا",sort_priceLo:"الأقل سعرًا",sort_priceHi:"الأعلى سعرًا",sort_lessons:"الأكثر دروسًا",tzShown:"الأيام والأوقات بتوقيتك",
@@ -118,7 +118,7 @@ nBooked:"حجز {n} درسًا يوم {at}",nCancelled:"تم إلغاء درس {
 nProblem:"أبلغ {n} عن مشكلة في درس {at}",nReviewAsk:"كيف كان درسك مع {n}؟ اضغط للتقييم",nRemind24:"تذكير: درس مع {n} غدًا، {at}",nRemind1:"درسك مع {n} يبدأ خلال ساعة ({at})",
 nTopOk:"تمت الموافقة على شحن {x}",nTopNo:"لم تتم الموافقة على شحن {x}",nWdPaid:"أرسلنا لك {x}",nWdNo:"تم رفض سحب {x} وأُعيد المبلغ إلى رصيدك",
 nApproved:"ملفك كمدرّس منشور الآن 🎉",nUpdOk:"تمت الموافقة على تعديلات ملفك",nUpdNo:"لم تتم الموافقة على تعديلات ملفك",nReview:"قيّمك {n} بـ {r} ★",nOther:"تحديث",
-k_package_purchase:"شراء باقة",k_package_use:"درس من باقة",k_package_refund:"استرداد باقة",discL:"خصم",mTrial:"دخل الدروس التجريبية (100% لدرسك)",mTrialN:"{n} درسًا تجريبيًا · لا يحصل المدرّس على شيء من الدروس التجريبية",mTrialUp:"دروس تجريبية قادمة (مدفوعة ولم تُدرَّس بعد)",mTotal:"إجمالي دخل درسك (العمولة + الدروس التجريبية)"});
+k_package_purchase:"شراء باقة",k_package_use:"درس من باقة",k_package_refund:"استرداد باقة",discL:"خصم",verifiedL:"موثّق",verifiedHelp:"تحقّق درسك من هوية المدرّس أو شهاداته",verifiedOnly:"مدرّسون موثّقون",verifyB:"توثيق المدرّس",unverifyB:"إزالة التوثيق",verifiedOn:"تم التوثيق في",nVerified:"تم توثيق ملفك ✅ — الشارة تظهر الآن على بطاقتك",hiddenNums:"📵 أرقام الهواتف وروابط واتساب تُخفى تلقائيًا. احجز وادفع داخل درسك — هذا يحميك إذا حدثت أي مشكلة.",mTrial:"دخل الدروس التجريبية (100% لدرسك)",mTrialN:"{n} درسًا تجريبيًا · لا يحصل المدرّس على شيء من الدروس التجريبية",mTrialUp:"دروس تجريبية قادمة (مدفوعة ولم تُدرَّس بعد)",mTotal:"إجمالي دخل درسك (العمولة + الدروس التجريبية)"});
 const t=k=>T[lang][k]||T.en[k]||k;
 const L=()=>lang==="ar"?2:1;
 const subName=id=>{const s=SUBJ.find(x=>x[0]===id);return s?s[L()]:id};
@@ -196,6 +196,7 @@ const rateTag=id=>{const r=ratingOf(id);return r&&r.n?`<span class="rate" title=
 const activePkg=id=>(S.packages||[]).find(p=>p.tutor_id===id&&p.student_id===uid()&&p.status==="active"&&p.lessons_left>0)||null;
 const pkgPct=n=>{const s=(S.settings&&S.settings.pkg5_pct!=null)?S.settings:(S.pub||{});return Number(n===5?(s.pkg5_pct??5):(s.pkg10_pct??10))};
 const pkgOffers=x=>[5,10].map(n=>{const pct=pkgPct(n),unit=Math.round(+x.price*(100-pct))/100,total=Math.round(unit*n*100)/100;return {n,pct,unit,total,save:Math.round((+x.price*n-total)*100)/100}});
+const vTag=x=>x&&x.verified?`<span class="vbadge" title="${esc(t("verifiedHelp"))}">✅ ${esc(t("verifiedL"))}</span>`:"";
 const doneTag=id=>`<span class="done">✓ ${esc(String(doneN(id)))} ${esc(t(doneN(id)===1?"lessonDone1":"lessonsDone"))}</span>`;
 const S={session:null,profile:null,me:null,tutors:[],bookings:[],pending:[],settings:{},balance:0,tx:[],topups:[],wds:[],aTop:[],aWd:[],names:{},counts:{},threads:[],myUpd:null,aUpd:[],ratings:{},packages:[],notifs:[],myRevs:{},aRevs:[],loaded:false};
 const uid=()=>S.session?.user?.id||null;
@@ -276,9 +277,9 @@ function render(){
 async function refresh(){await loadAll();msgSubscribe();render()}
 
 // ---------- Find ----------
-let F={q:"",sub:"",max:5000,lg:"",days:[],tod:"",sort:"rec",r4:false,vid:false};
+let F={q:"",sub:"",max:5000,lg:"",days:[],tod:"",sort:"rec",r4:false,vid:false,ver:false};
 function card(x){
-  return `<article class="card"><div class="who">${avatarHtml(x.photo_url,x.name,x.id)}<div><b>${esc(x.name)}</b><span>${esc(x.country)}</span>${rateTag(x.id)}${doneTag(x.id)}</div></div>
+  return `<article class="card"><div class="who">${avatarHtml(x.photo_url,x.name,x.id)}<div><b>${esc(x.name)}</b>${vTag(x)}<span>${esc(x.country)}</span>${rateTag(x.id)}${doneTag(x.id)}</div></div>
   <div style="font-weight:600">${esc(x.headline)}</div>
   <div class="chips">${(x.subjects||[]).map(s=>`<span class="chip">${esc(subName(s))}</span>`).join("")}</div>
   <p class="bio">${esc(x.bio)}</p>
@@ -294,10 +295,10 @@ function tutorTimes(x){const key=x.id+"|"+(x.slots||[]).join(",");if(TT.has(key)
   (x.slots||[]).forEach(sl=>{const o=slotDates(sl,1,0)[0];if(!o)return;const d=new Date(o.at);set.add(((d.getDay()+1)%7)+"-"+d.getHours())});TT.set(key,set);return set}
 const inTod=(h,k)=>{const r=TODS.find(x=>x[0]===k);if(!r)return true;return h>=r[2]&&h<r[3]||h+24>=r[2]&&h+24<r[3]};
 function fitsTime(x){if(!F.days.length&&!F.tod)return true;for(const k of tutorTimes(x)){const [d,h]=k.split("-").map(Number);if((!F.days.length||F.days.includes(d))&&(!F.tod||inTod(h,F.tod)))return true}return false}
-const recScore=x=>{const r=ratingOf(x.id);return (r&&r.n?r.avg+Math.min(r.n,20)/20:3.6)+Math.min(doneN(x.id),50)/50+(okPub(x.video_url)?.3:0)+(okPub(x.photo_url)?.2:0)};
+const recScore=x=>{const r=ratingOf(x.id);return (r&&r.n?r.avg+Math.min(r.n,20)/20:3.6)+Math.min(doneN(x.id),50)/50+(okPub(x.video_url)?.3:0)+(okPub(x.photo_url)?.2:0)+(x.verified?.4:0)};
 const SORTS={rec:(a,b)=>recScore(b)-recScore(a),rating:(a,b)=>((ratingOf(b.id)?.avg||0)-(ratingOf(a.id)?.avg||0))||((ratingOf(b.id)?.n||0)-(ratingOf(a.id)?.n||0)),
   priceLo:(a,b)=>a.price-b.price,priceHi:(a,b)=>b.price-a.price,lessons:(a,b)=>doneN(b.id)-doneN(a.id)};
-const fActive=()=>!!(F.q.trim()||F.sub||F.lg||F.max<5000||F.days.length||F.tod||F.r4||F.vid);
+const fActive=()=>!!(F.q.trim()||F.sub||F.lg||F.max<5000||F.days.length||F.tod||F.r4||F.vid||F.ver);
 function renderFind(){
   if(!$("#fq")){
     $("#app").innerHTML=`<section class="band hero"><div class="wrap"><h1>${esc(t("h1"))}</h1><p>${esc(t("sub"))}</p>
@@ -308,7 +309,7 @@ function renderFind(){
     <div class="filters2">
       <div class="fgrp"><span class="flabel">📅 ${esc(t("fDays"))}</span><div class="chips" id="fDays">${DAYS[lang].map((d,i)=>`<button type="button" class="chip" data-fd="${i}" aria-pressed="false">${esc(d)}</button>`).join("")}</div></div>
       <div class="fgrp"><span class="flabel">🕒 ${esc(t("fTime"))}</span><div class="chips" id="fTod">${TODS.map(([k,ic,a,b])=>`<button type="button" class="chip" data-ft="${k}" aria-pressed="false">${ic} ${esc(t("tod_"+k))} <small dir="ltr">${a}–${b%24}</small></button>`).join("")}</div></div>
-      <div class="fgrp"><span class="flabel">✨ ${esc(t("fMore"))}</span><div class="chips"><button type="button" class="chip" id="fR4" aria-pressed="false">★ ${esc(t("r4plus"))}</button><button type="button" class="chip" id="fVid" aria-pressed="false">▶ ${esc(t("hasVideo"))}</button></div></div>
+      <div class="fgrp"><span class="flabel">✨ ${esc(t("fMore"))}</span><div class="chips"><button type="button" class="chip" id="fR4" aria-pressed="false">★ ${esc(t("r4plus"))}</button><button type="button" class="chip" id="fVid" aria-pressed="false">▶ ${esc(t("hasVideo"))}</button><button type="button" class="chip" id="fVer" aria-pressed="false">✅ ${esc(t("verifiedOnly"))}</button></div></div>
     </div></div></section>
     <section class="band"><div class="wrap"><div class="row fres"><p class="tag" id="count" style="margin:0"></p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="btn alt sm" id="fClear">✕ ${esc(t("clearF"))}</button><label for="fSort" class="tag">${esc(t("sortBy"))}</label><select id="fSort" style="width:auto">${Object.keys(SORTS).map(k=>`<option value="${k}">${esc(t("sort_"+k))}</option>`).join("")}</select></div></div><div class="grid" id="grid"></div></div></section>`;
     $("#fq").oninput=e=>{F.q=e.target.value;grid()};$("#fs").onchange=e=>{F.sub=e.target.value;grid()};
@@ -316,8 +317,8 @@ function renderFind(){
     $("#fSort").onchange=e=>{F.sort=e.target.value;grid()};
     $("#fDays").querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>{const d=+b.dataset.fd;F.days=F.days.includes(d)?F.days.filter(x=>x!==d):[...F.days,d];grid()});
     $("#fTod").querySelectorAll("[data-ft]").forEach(b=>b.onclick=()=>{F.tod=F.tod===b.dataset.ft?"":b.dataset.ft;grid()});
-    $("#fR4").onclick=()=>{F.r4=!F.r4;grid()};$("#fVid").onclick=()=>{F.vid=!F.vid;grid()};
-    $("#fClear").onclick=()=>{F={q:"",sub:"",max:5000,lg:"",days:[],tod:"",sort:F.sort,r4:false,vid:false};grid()};
+    $("#fR4").onclick=()=>{F.r4=!F.r4;grid()};$("#fVid").onclick=()=>{F.vid=!F.vid;grid()};$("#fVer").onclick=()=>{F.ver=!F.ver;grid()};
+    $("#fClear").onclick=()=>{F={q:"",sub:"",max:5000,lg:"",days:[],tod:"",sort:F.sort,r4:false,vid:false,ver:false};grid()};
   }
   grid();
 }
@@ -325,10 +326,10 @@ function grid(){
   $("#fq").value!==F.q&&($("#fq").value=F.q);$("#fs").value=F.sub;$("#fm").value=F.max;$("#fl").value=F.lg;$("#fSort").value=F.sort;
   const on=(el,v)=>{el.classList.toggle("on",v);el.setAttribute("aria-pressed",String(v))};
   $("#fDays").querySelectorAll("[data-fd]").forEach(b=>on(b,F.days.includes(+b.dataset.fd)));$("#fTod").querySelectorAll("[data-ft]").forEach(b=>on(b,F.tod===b.dataset.ft));
-  on($("#fR4"),F.r4);on($("#fVid"),F.vid);$("#fClear").hidden=!fActive();
+  on($("#fR4"),F.r4);on($("#fVid"),F.vid);on($("#fVer"),F.ver);$("#fClear").hidden=!fActive();
   $("#fmv").textContent=money(F.max);const qq=F.q.trim().toLowerCase();
   const list=S.tutors.filter(x=>+x.price<=F.max&&(!F.sub||x.subjects.includes(F.sub))&&(!F.lg||x.languages.includes(F.lg))&&(!qq||(x.name+" "+x.headline+" "+x.bio+" "+x.subjects.map(subName).join(" ")).toLowerCase().includes(qq))
-    &&(!F.r4||(ratingOf(x.id)?.n&&ratingOf(x.id).avg>=4))&&(!F.vid||okPub(x.video_url))&&fitsTime(x)).sort(SORTS[F.sort]||SORTS.rec);
+    &&(!F.r4||(ratingOf(x.id)?.n&&ratingOf(x.id).avg>=4))&&(!F.vid||okPub(x.video_url))&&(!F.ver||x.verified)&&fitsTime(x)).sort(SORTS[F.sort]||SORTS.rec);
   $("#count").textContent=list.length+" "+t("found")+(F.days.length||F.tod?" · "+t("tzShown"):"");
   $("#grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">${esc(t("none"))}${fActive()?`<div style="margin-top:10px"><button type="button" class="btn alt sm" id="fClear2">${esc(t("clearF"))}</button></div>`:""}</div>`;
   if($("#fClear2"))$("#fClear2").onclick=()=>$("#fClear").click();
@@ -349,7 +350,7 @@ function openTutor(id){
   const x=S.tutors.find(z=>z.id===id);if(!x)return;pick=null;pickDate=null;if(x.id!==uid())logEvents("view",[x.id]);
   const trial=isTrialFor(x.id)||!uid();const myPkg=isStudent()&&!trial?activePkg(x.id):null;
   const cost=trial?trialPrice(x.price):myPkg?+myPkg.unit_price:+x.price;const enough=!!myPkg||S.balance>=cost;
-  $("#sheet").innerHTML=`<div class="who">${avatarHtml(x.photo_url,x.name,x.id,"av lg")}<div><b>${esc(x.name)}</b><span>${esc(x.country)} · ${esc(money(x.price))} ${esc(t("hr"))}</span>${rateTag(x.id)}${doneTag(x.id)}</div></div>
+  $("#sheet").innerHTML=`<div class="who">${avatarHtml(x.photo_url,x.name,x.id,"av lg")}<div><b>${esc(x.name)}</b>${vTag(x)}<span>${esc(x.country)} · ${esc(money(x.price))} ${esc(t("hr"))}</span>${rateTag(x.id)}${doneTag(x.id)}</div></div>
   ${okPub(x.video_url)?`<video class="intro" controls preload="metadata" playsinline src="${esc(x.video_url)}"></video>`:""}
   <h3 style="margin:14px 0 6px">${esc(x.headline)}</h3><p style="margin:0 0 10px;white-space:pre-line">${esc(x.bio)}</p>
   <div class="chips" style="margin-bottom:8px">${x.subjects.map(s=>`<span class="chip">${esc(subName(s))}</span>`).join("")}</div>
@@ -433,7 +434,7 @@ function notifInfo(n){const d=n.data||{};const at=d.at?when(d.at):"";const other
     resched_ask:["📅","nReschedAsk",{n:d.tutor,at,to:d.new_at?when(d.new_at):""},"#bookings"],problem:["⚠️","nProblem",{n:d.student,at},"#bookings"],
     review_ask:["⭐","nReviewAsk",{n:d.tutor},"#bookings"],remind24:["⏰","nRemind24",{n:other,at},"#bookings"],remind1:["⏰","nRemind1",{n:other,at},"#bookings"],
     topup_ok:["💰","nTopOk",{x:money(d.amount)},"#wallet"],topup_no:["💰","nTopNo",{x:money(d.amount)},"#wallet"],wd_paid:["💸","nWdPaid",{x:money(d.amount)},"#wallet"],wd_no:["💸","nWdNo",{x:money(d.amount)},"#wallet"],
-    approved:["🎉","nApproved",{},"#teach"],upd_ok:["✅","nUpdOk",{},"#teach"],upd_no:["✏️","nUpdNo",{},"#teach"],review:["⭐","nReview",{n:d.student,r:d.rating},"#insights"]}[n.kind]||["🔔","nOther",{},"#"+home()];
+    approved:["🎉","nApproved",{},"#teach"],verified:["✅","nVerified",{},"#teach"],upd_ok:["✅","nUpdOk",{},"#teach"],upd_no:["✏️","nUpdNo",{},"#teach"],review:["⭐","nReview",{n:d.student,r:d.rating},"#insights"]}[n.kind]||["🔔","nOther",{},"#"+home()];
   let s=t(R[1]);Object.entries(R[2]).forEach(([k,v])=>{s=s.split("{"+k+"}").join(v==null?"":String(v))});if(n.kind==="booked"&&d.trial)s+=" · 🎁 "+t("trialL");
   return {ic:R[0],txt:s,href:R[3]}}
 async function openNotifs(){const list=S.notifs||[];
@@ -945,7 +946,7 @@ function renderTeach(){
   <div><label>${esc(t("subs"))}</label><div class="chips">${SUBJ.map(s=>`<button type="button" class="chip${tf.subs.includes(s[0])?" on":""}" data-k="subs" data-v="${s[0]}">${esc(s[L()])}</button>`).join("")}</div></div>
   <div><label>${esc(t("lg"))}</label><div class="chips">${LANGS.map(s=>`<button type="button" class="chip${tf.langs.includes(s[0])?" on":""}" data-k="langs" data-v="${s[0]}">${esc(s[L()])}</button>`).join("")}</div></div>
   <div class="two"><div><label for="tp">${esc(t("priceL"))} <small>(${esc(t("priceMax"))})</small></label><input id="tp" type="number" min="1" max="5000" step="1" required dir="ltr"></div><div><label for="tw">${esc(t("wa"))}</label><input id="tw" type="tel" dir="ltr" required></div></div>
-  <div><label for="tb">${esc(t("bio"))}</label><textarea id="tb" required maxlength="1500"></textarea></div>
+  <div><label for="tb">${esc(t("bio"))}</label><textarea id="tb" required maxlength="1500"></textarea><div class="tag">${esc(t("hiddenNums"))}</div></div>
   <div><button class="btn acc" id="tsave">${esc(t(live?(pend?"updResend":"updSend"):"submit"))}</button></div></form></div></section>`;
   drawAvail($("#availCard"));
   if($("#updW"))$("#updW").onclick=async e=>{const b=e.target;if(!confirmTap(b))return;b.disabled=true;try{await q(sb.rpc("withdraw_tutor_update"));tf=null;toast(t("saved"));await refresh()}catch(err){fail(err);b.disabled=false}};
@@ -1061,7 +1062,7 @@ function renderAdmin(){
   <h3>${esc(t("pendH"))}</h3><div class="list" style="margin-bottom:24px">${S.pending.length?S.pending.map(x=>`<div class="item"><div class="who">${avatarHtml(x.photo_url,x.name,x.id)}<span class="tag">${okPub(x.photo_url)?"":esc(t("noPhoto"))} ${okPub(x.video_url)?"":esc(t("noVideo"))}</span></div>${okPub(x.video_url)?`<video class="intro sm" controls preload="metadata" playsinline src="${esc(x.video_url)}"></video>`:""}<div class="row" style="margin:0"><b>${esc(x.name)} · ${esc(x.country)} · ${esc(money(x.price))}</b><div style="display:flex;gap:6px"><button class="btn sm" data-ts="live" data-id="${esc(x.id)}">${esc(t("approve"))}</button><button class="btn alt sm" data-ts="rejected" data-id="${esc(x.id)}">${esc(t("reject"))}</button></div></div><div>${esc(x.headline)}</div><div class="tag">${x.subjects.map(subName).map(esc).join(" · ")} — ${x.slots.map(slotName).map(esc).join(", ")}</div><div class="tag" style="white-space:pre-line">${esc(x.bio)}</div></div>`).join(""):`<div class="empty">${esc(t("noPend"))}</div>`}</div>
 
   <h3>⭐ ${esc(t("revAdminH"))}</h3><div class="list" style="margin-bottom:24px">${(S.aRevs||[]).length?S.aRevs.slice(0,20).map(r=>`<div class="item rev"><div class="row" style="margin:0"><div class="rv-h">${starRow(r.rating)}<b>${esc((S.tutors.find(x=>x.id===r.tutor_id)||{}).name||"")}</b><small>← ${esc(r.student_name||"")} · ${esc(day(new Date(r.created_at)))}</small>${r.hidden?`<span class="pill p-no">${esc(t("hiddenL"))}</span>`:""}</div><button class="btn alt sm" data-rvh="${esc(r.id)}" data-h="${r.hidden?0:1}">${esc(t(r.hidden?"showRev":"hideRev"))}</button></div>${r.body?`<p>${esc(r.body)}</p>`:""}${r.reply?`<div class="rv-r"><b>${esc(t("tReply"))}</b> <span>${esc(r.reply)}</span></div>`:""}</div>`).join(""):`<div class="empty">${esc(t("noReviews"))}</div>`}</div>
-  <h3>${esc(t("teachersH"))}</h3><div class="list" style="margin-bottom:24px">${S.tutors.length?[...S.tutors].sort((a,b)=>doneN(b.id)-doneN(a.id)).map(x=>`<div class="item"><div class="row" style="margin:0"><div class="who">${avatarHtml(x.photo_url,x.name,x.id)}<div><b>${esc(x.name)}</b><span>${esc(x.country)} · ${esc(money(x.price))}</span></div></div><div class="stat mini"><b>${esc(String(doneN(x.id)))}</b>${esc(t("lessonsDone"))}</div></div></div>`).join(""):`<div class="empty">${esc(t("noTeachers"))}</div>`}</div>
+  <h3>${esc(t("teachersH"))}</h3><div class="list" style="margin-bottom:24px">${S.tutors.length?[...S.tutors].sort((a,b)=>doneN(b.id)-doneN(a.id)).map(x=>`<div class="item"><div class="row" style="margin:0"><div class="who">${avatarHtml(x.photo_url,x.name,x.id)}<div><b>${esc(x.name)}</b>${vTag(x)}<span>${esc(x.country)} · ${esc(money(x.price))}</span></div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn ${x.verified?"alt":""} sm" data-ver="${esc(x.id)}" data-on="${x.verified?0:1}">${x.verified?"✕ "+esc(t("unverifyB")):"✅ "+esc(t("verifyB"))}</button><div class="stat mini"><b>${esc(String(doneN(x.id)))}</b>${esc(t("lessonsDone"))}</div></div></div>${x.verified&&x.verified_at?`<div class="tag">${esc(t("verifiedOn"))} ${esc(day(new Date(x.verified_at)))}</div>`:""}</div>`).join(""):`<div class="empty">${esc(t("noTeachers"))}</div>`}</div>
   <h3>${esc(t("allBk"))}</h3><div class="list" style="margin-bottom:24px">${S.bookings.length?S.bookings.map(b=>`<div class="item"><div class="row" style="margin:0"><b>${b.lesson_at?esc(when(b.lesson_at)):esc(slotName(b.slot))} · ${esc(b.tutors?.name||"")} · ${esc(nm(b.student_id)||b.student_name)}</b>${pill(b.status)}</div>
   <div class="tag">${b.amount_egp?esc(money(b.amount_egp))+" · ":""}WhatsApp: <span dir="ltr">${esc(wa(b.student_id))}</span>${b.note?" — "+esc(b.note):""}</div>
   ${b.status==="paid"?`<div class="row" style="justify-content:flex-start"><button class="btn sm" data-done="${esc(b.id)}">${esc(t("completeNow"))}</button><button class="btn alt sm" data-cancel="${esc(b.id)}">${esc(t("cancelRefund"))}</button></div>
@@ -1075,6 +1076,7 @@ function renderAdmin(){
   $("#app").querySelectorAll("[data-upd]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;const id=+btn.dataset.upd;const note=(document.querySelector(`[data-unote="${id}"]`)?.value||"").trim();
     adminRun(btn,()=>q(sb.rpc("admin_review_tutor_update",{p_id:id,p_approve:btn.dataset.ok==="1",p_note:note})))});
   $("#app").querySelectorAll("[data-rvh]").forEach(btn=>btn.onclick=()=>adminRun(btn,()=>q(sb.rpc("admin_hide_review",{p_id:btn.dataset.rvh,p_hidden:btn.dataset.h==="1"}))));
+  $("#app").querySelectorAll("[data-ver]").forEach(btn=>btn.onclick=()=>{if(btn.dataset.on==="0"&&!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_set_verified",{p_id:btn.dataset.ver,p_on:btn.dataset.on==="1"})))});
   $("#app").querySelectorAll("[data-ts]").forEach(btn=>btn.onclick=()=>adminRun(btn,()=>q(sb.from("tutors").update({status:btn.dataset.ts}).eq("id",btn.dataset.id))));
   $("#app").querySelectorAll("[data-save]").forEach(btn=>btn.onclick=()=>{const id=btn.dataset.save;const meet=document.querySelector(`[data-f=meet][data-b="${CSS.escape(id)}"]`).value.trim();
     if(meet&&!https(meet))return toast(t("badLink"));adminRun(btn,()=>q(sb.from("bookings").update({meet_link:meet||null}).eq("id",id)))});
@@ -1440,6 +1442,7 @@ async function renderMessages(){
    <div class="chat" id="chat">${!other?`<div class="empty chat-empty">💬 ${esc(t("pickThread"))}</div>`:!cur?`<div class="empty chat-empty">${esc(t("cantMsg"))}<div><a class="btn alt sm" href="#messages" style="text-decoration:none;margin-top:10px">${esc(t("backL"))}</a></div></div>`:
    `<div class="chat-h"><a class="btn alt sm back" href="#messages" aria-label="${esc(t("backL"))}">‹</a>${avatarHtml(cur.other_photo,cur.other_name,cur.other_id)}<div><b>${esc(cur.other_name||"")}</b><span class="tag">${esc(t("role_"+(cur.other_role||"student")))}</span></div></div>
     <div class="chat-l" id="msgList" aria-live="polite"><div class="spin">…</div></div>
+    ${cur.other_role!=="admin"&&!isAdmin()?`<div class="tag chat-note">${esc(t("hiddenNums"))}</div>`:""}
     <form class="chat-f" id="msgF"><textarea id="msgT" rows="1" maxlength="2000" placeholder="${esc(t("typeMsg"))}" aria-label="${esc(t("typeMsg"))}"></textarea><button class="btn acc" id="msgS" aria-label="${esc(t("send"))}">${esc(t("send"))}</button></form>`}
    </div></div></div></section>`;
   if(!other||!cur){conv=null;return}
