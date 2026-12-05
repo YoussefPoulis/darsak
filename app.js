@@ -77,6 +77,48 @@ const COLORS=["#0d5c55","#c2410c","#7c3aed","#0369a1","#b45309","#be123c","#1580
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lang="ar";try{lang=localStorage.getItem("darsak-lang")||"ar"}catch(e){}
+Object.assign(T.en,{ratingL:"Rating",review1:"review",reviewsW:"reviews",newTeacher:"New teacher",unreadW:"unread",notifsH:"Notifications",
+fDays:"Days",fTime:"Time of day",fMore:"More",tod_morning:"Morning",tod_afternoon:"Afternoon",tod_evening:"Evening",tod_night:"Night",r4plus:"4 stars & up",clearF:"Clear filters",sortBy:"Sort by",
+sort_rec:"Recommended",sort_rating:"Top rated",sort_priceLo:"Lowest price",sort_priceHi:"Highest price",sort_lessons:"Most lessons",tzShown:"days and times in your time zone",
+fromPkg:"Paid from your package",pkgLeftN:"{l} of {n} lessons left",reviewsH:"Reviews",noReviews:"No reviews yet.",noReviewsT:"No reviews yet. After each finished lesson, the student is asked to rate you.",
+revInsSub:"What students say about you. A short, polite reply builds trust.",pkgAfterTrial:"After your trial lesson you can save up to {p}% with a package of 5 or 10 lessons.",
+pkgActive:"Your package with this teacher",pkgUseHint:"Your next bookings with this teacher are paid from the package automatically.",pkgH:"Save with a package",pkgSub:"Pay once, then book 50-minute lessons whenever you like.",
+saveX:"Save {x}",pkgConfirm:"Buy {n} lessons with {t} for {x}? The money is taken from your balance now.",pkgBuy:"Buy package",pkgTerms:"Unused lessons can be refunded to your balance at any time from “My wallet”.",
+pkgBought:"Package bought! Now pick a time for your next lesson.",pk_active:"Active",pk_used:"Used up",pk_cancelled:"Refunded",pkgCancel:"Refund unused lessons ({x})",pkgCancelled:"{x} was returned to your balance.",
+myPkgs:"My packages",noPkgs:"No packages yet. After a trial lesson, open the teacher's profile to save with 5 or 10 lessons.",hiddenL:"Hidden",tReply:"Teacher's reply:",editReply:"Edit reply",replyL:"Reply",
+replyHint:"Your reply is shown to everyone under the review. Keep it short and polite.",editReview:"Edit your review of {t}",rateH:"Rate {t}",rateHint:"Your first name, stars and comment are shown on the teacher's profile.",
+st1:"Poor",st2:"Fair",st3:"Good",st4:"Very good",st5:"Excellent",rvText:"Your comment",rvPh:"What did you like? How did the teacher help you?",saveReview:"Save review",postReview:"Post review",
+reviewThanks:"Thank you! Your review is posted.",editReviewB:"Edit review",rateB:"Rate teacher",pkgLesson:"Package lesson",cxTutorPkg:"The lesson goes back to the student's package.",
+cxPkg:"The lesson goes back to your package, so you can book it again.",revAdminH:"Latest reviews",showRev:"Show",hideRev:"Hide",mPkg:"Held in packages",
+pkg5L:"Package of 5 lessons: discount %",pkg10L:"Package of 10 lessons: discount %",pkgSetHelp:"Teachers are paid from the discounted lesson price.",
+emailNotifyL:"Email me",emailNotifyHelp:"lesson reminders (24 hours and 1 hour before), new bookings, cancellations and payments. You always see them under 🔔 too.",
+noNotifs:"No notifications yet.",notifsEmailHint:"You can turn the emails on or off in",
+nBooked:"{n} booked a lesson on {at}",nCancelled:"The lesson on {at} with {n} was cancelled",nMoved:"Your lesson with {n} moved to {at}",nReschedAsk:"{n} asks to move your lesson on {at} to {to}",
+nProblem:"{n} reported a problem with the lesson on {at}",nReviewAsk:"How was your lesson with {n}? Tap to rate",nRemind24:"Reminder: lesson with {n} tomorrow, {at}",nRemind1:"Your lesson with {n} starts in 1 hour ({at})",
+nTopOk:"Top-up of {x} approved",nTopNo:"Top-up of {x} was not approved",nWdPaid:"We sent you {x}",nWdNo:"Withdrawal of {x} rejected — the money is back in your balance",
+nApproved:"Your teacher profile is live 🎉",nUpdOk:"Your profile changes were approved",nUpdNo:"Your profile changes were not approved",nReview:"{n} rated you {r} ★",nOther:"Update",
+k_package_purchase:"Package bought",k_package_use:"Lesson from package",k_package_refund:"Package refund",discL:"discount"});
+Object.assign(T.ar,{ratingL:"التقييم",review1:"تقييم",reviewsW:"تقييمات",newTeacher:"مدرّس جديد",unreadW:"غير مقروءة",notifsH:"الإشعارات",
+fDays:"الأيام",fTime:"وقت الدرس",fMore:"المزيد",tod_morning:"صباحًا",tod_afternoon:"ظهرًا",tod_evening:"مساءً",tod_night:"ليلًا",r4plus:"4 نجوم فأكثر",clearF:"مسح الفلاتر",sortBy:"ترتيب حسب",
+sort_rec:"الأنسب",sort_rating:"الأعلى تقييمًا",sort_priceLo:"الأقل سعرًا",sort_priceHi:"الأعلى سعرًا",sort_lessons:"الأكثر دروسًا",tzShown:"الأيام والأوقات بتوقيتك",
+fromPkg:"مدفوع من باقتك",pkgLeftN:"متبقٍ {l} من {n} دروس",reviewsH:"التقييمات",noReviews:"لا توجد تقييمات بعد.",noReviewsT:"لا توجد تقييمات بعد. بعد كل درس مكتمل يُطلب من الطالب تقييمك.",
+revInsSub:"ما يقوله الطلاب عنك. ردّ قصير ولطيف يبني الثقة.",pkgAfterTrial:"بعد الدرس التجريبي يمكنك التوفير حتى {p}% بباقة من 5 أو 10 دروس.",
+pkgActive:"باقتك مع هذا المدرّس",pkgUseHint:"حجوزاتك القادمة مع هذا المدرّس تُدفع من الباقة تلقائيًا.",pkgH:"وفّر مع باقة",pkgSub:"ادفع مرة واحدة، ثم احجز دروسًا مدتها 50 دقيقة وقتما تشاء.",
+saveX:"وفّر {x}",pkgConfirm:"شراء {n} دروس مع {t} مقابل {x}؟ سيُخصم المبلغ من رصيدك الآن.",pkgBuy:"اشترِ الباقة",pkgTerms:"يمكنك استرداد الدروس غير المستخدمة إلى رصيدك في أي وقت من «محفظتي».",
+pkgBought:"تم شراء الباقة! اختر الآن موعد درسك القادم.",pk_active:"نشطة",pk_used:"مكتملة",pk_cancelled:"مستردة",pkgCancel:"استرداد الدروس المتبقية ({x})",pkgCancelled:"تمت إعادة {x} إلى رصيدك.",
+myPkgs:"باقاتي",noPkgs:"لا توجد باقات بعد. بعد الدرس التجريبي افتح ملف المدرّس لتوفّر بباقة 5 أو 10 دروس.",hiddenL:"مخفي",tReply:"رد المدرّس:",editReply:"تعديل الرد",replyL:"رد",
+replyHint:"ردّك يظهر للجميع تحت التقييم. اجعله قصيرًا ولطيفًا.",editReview:"عدّل تقييمك لـ {t}",rateH:"قيّم {t}",rateHint:"يظهر اسمك الأول والنجوم وتعليقك في ملف المدرّس.",
+st1:"ضعيف",st2:"مقبول",st3:"جيد",st4:"جيد جدًا",st5:"ممتاز",rvText:"تعليقك",rvPh:"ما الذي أعجبك؟ كيف ساعدك المدرّس؟",saveReview:"حفظ التقييم",postReview:"نشر التقييم",
+reviewThanks:"شكرًا! تم نشر تقييمك.",editReviewB:"تعديل التقييم",rateB:"قيّم المدرّس",pkgLesson:"درس من باقة",cxTutorPkg:"يعود الدرس إلى باقة الطالب.",
+cxPkg:"يعود الدرس إلى باقتك لتحجزه مرة أخرى.",revAdminH:"أحدث التقييمات",showRev:"إظهار",hideRev:"إخفاء",mPkg:"محجوز في الباقات",
+pkg5L:"باقة 5 دروس: نسبة الخصم %",pkg10L:"باقة 10 دروس: نسبة الخصم %",pkgSetHelp:"يُحسب أجر المدرّس من سعر الدرس بعد الخصم.",
+emailNotifyL:"أرسل لي بريدًا إلكترونيًا",emailNotifyHelp:"تذكير بالدروس (قبل 24 ساعة وقبل ساعة)، والحجوزات الجديدة، والإلغاء، والمدفوعات. ستجدها دائمًا أيضًا تحت 🔔.",
+noNotifs:"لا توجد إشعارات بعد.",notifsEmailHint:"يمكنك تشغيل أو إيقاف رسائل البريد من",
+nBooked:"حجز {n} درسًا يوم {at}",nCancelled:"تم إلغاء درس {at} مع {n}",nMoved:"تم نقل درسك مع {n} إلى {at}",nReschedAsk:"يطلب {n} نقل درس {at} إلى {to}",
+nProblem:"أبلغ {n} عن مشكلة في درس {at}",nReviewAsk:"كيف كان درسك مع {n}؟ اضغط للتقييم",nRemind24:"تذكير: درس مع {n} غدًا، {at}",nRemind1:"درسك مع {n} يبدأ خلال ساعة ({at})",
+nTopOk:"تمت الموافقة على شحن {x}",nTopNo:"لم تتم الموافقة على شحن {x}",nWdPaid:"أرسلنا لك {x}",nWdNo:"تم رفض سحب {x} وأُعيد المبلغ إلى رصيدك",
+nApproved:"ملفك كمدرّس منشور الآن 🎉",nUpdOk:"تمت الموافقة على تعديلات ملفك",nUpdNo:"لم تتم الموافقة على تعديلات ملفك",nReview:"قيّمك {n} بـ {r} ★",nOther:"تحديث",
+k_package_purchase:"شراء باقة",k_package_use:"درس من باقة",k_package_refund:"استرداد باقة",discL:"خصم"});
 const t=k=>T[lang][k]||T.en[k]||k;
 const L=()=>lang==="ar"?2:1;
 const subName=id=>{const s=SUBJ.find(x=>x[0]===id);return s?s[L()]:id};
@@ -148,8 +190,14 @@ async function fnCall(name,body){const {data,error}=await sb.functions.invoke(na
   if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch(_){}throw new Error(m)}
   if(data&&data.error)throw new Error(data.error);return data}
 const doneN=id=>S.counts[id]||0;
+const ratingOf=id=>S.ratings[id]||null;
+const starRow=v=>{const r=Math.round((+v||0)*2)/2;return `<span class="stars" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${r>=i?"f":r>=i-.5?"h":""}">★</i>`).join("")}</span>`};
+const rateTag=id=>{const r=ratingOf(id);return r&&r.n?`<span class="rate" title="${esc(t("ratingL"))}"><i class="rs" aria-hidden="true">★</i> <b>${esc(nf(r.avg,{maximumFractionDigits:1,minimumFractionDigits:1}))}</b> <small>(${esc(nf(r.n))} ${esc(t(r.n===1?"review1":"reviewsW"))})</small></span>`:`<span class="rate new">✨ ${esc(t("newTeacher"))}</span>`};
+const activePkg=id=>(S.packages||[]).find(p=>p.tutor_id===id&&p.student_id===uid()&&p.status==="active"&&p.lessons_left>0)||null;
+const pkgPct=n=>{const s=(S.settings&&S.settings.pkg5_pct!=null)?S.settings:(S.pub||{});return Number(n===5?(s.pkg5_pct??5):(s.pkg10_pct??10))};
+const pkgOffers=x=>[5,10].map(n=>{const pct=pkgPct(n),unit=Math.round(+x.price*(100-pct))/100,total=Math.round(unit*n*100)/100;return {n,pct,unit,total,save:Math.round((+x.price*n-total)*100)/100}});
 const doneTag=id=>`<span class="done">✓ ${esc(String(doneN(id)))} ${esc(t(doneN(id)===1?"lessonDone1":"lessonsDone"))}</span>`;
-const S={session:null,profile:null,me:null,tutors:[],bookings:[],pending:[],settings:{},balance:0,tx:[],topups:[],wds:[],aTop:[],aWd:[],names:{},counts:{},threads:[],myUpd:null,aUpd:[],loaded:false};
+const S={session:null,profile:null,me:null,tutors:[],bookings:[],pending:[],settings:{},balance:0,tx:[],topups:[],wds:[],aTop:[],aWd:[],names:{},counts:{},threads:[],myUpd:null,aUpd:[],ratings:{},packages:[],notifs:[],myRevs:{},aRevs:[],loaded:false};
 const uid=()=>S.session?.user?.id||null;
 const role=()=>uid()?(S.profile?.role||"student"):null;
 const isAdmin=()=>role()==="admin";
@@ -165,6 +213,7 @@ async function loadAll(){
     S.tutors=await q(sb.from("tutors").select("*").eq("status","live").order("created_at",{ascending:false}));
     try{const {data}=await sb.rpc("public_info");if(data)S.pub=data}catch(e){}
     try{const {data}=await sb.rpc("tutor_lesson_counts");S.counts={};(data||[]).forEach(r=>{S.counts[r.tutor_id]=Number(r.completed)||0})}catch(e){}
+    try{const {data}=await sb.rpc("tutor_ratings");S.ratings={};(data||[]).forEach(r=>{S.ratings[r.tutor_id]={avg:+r.avg_rating,n:+r.n}})}catch(e){}
     if(uid()){
       S.profile=await q(sb.from("profiles").select("*").eq("id",uid()).maybeSingle());
       S.me=await q(sb.from("tutors").select("*").eq("id",uid()).maybeSingle());
@@ -176,6 +225,10 @@ async function loadAll(){
       S.wds=await q(sb.from("withdrawals").select("*").eq("user_id",uid()).order("created_at",{ascending:false}).limit(20));
       if(S.profile?.disabled){toast(t("accRemoved"));await sb.auth.signOut();return}
       if(isStudent()||isTutor()){try{const {data}=await sb.rpc("my_threads");S.threads=data||[]}catch(e){S.threads=[]}}
+      try{S.packages=await q(sb.from("packages").select("*").order("created_at",{ascending:false}))}catch(e){S.packages=[]}
+      try{S.notifs=await q(sb.from("notifications").select("id,kind,data,read_at,created_at").eq("user_id",uid()).order("created_at",{ascending:false}).limit(40))}catch(e){S.notifs=[]}
+      S.myRevs={};if(isStudent()){try{(await q(sb.from("reviews").select("*").eq("student_id",uid()))).forEach(r=>{S.myRevs[r.tutor_id]=r})}catch(e){}}
+      if(isAdmin()){try{S.aRevs=await q(sb.from("reviews").select("*").order("created_at",{ascending:false}).limit(40))}catch(e){S.aRevs=[]}}
       if(isTutor()){try{S.myUpd=(await q(sb.from("tutor_updates").select("*").eq("tutor_id",uid()).order("created_at",{ascending:false}).limit(1)))[0]||null}catch(e){S.myUpd=null}}
       if(isAdmin()){
         S.pending=await q(sb.from("tutors").select("*").eq("status","pending").order("created_at",{ascending:true}));
@@ -186,7 +239,7 @@ async function loadAll(){
         try{S.summary=await q(sb.rpc("admin_money_summary"))}catch(e){S.summary={}}
         S.names={};if(ids.length){(await q(sb.from("profiles").select("id,full_name,whatsapp").in("id",ids))).forEach(p=>S.names[p.id]=p)}
       }
-    }else{S.profile=null;S.me=null;S.bookings=[];S.pending=[];S.balance=0;S.tx=[];S.topups=[];S.wds=[];S.threads=[];S.myUpd=null;S.aUpd=[]}
+    }else{S.profile=null;S.me=null;S.bookings=[];S.pending=[];S.balance=0;S.tx=[];S.topups=[];S.wds=[];S.threads=[];S.myUpd=null;S.aUpd=[];S.packages=[];S.notifs=[];S.myRevs={};S.aRevs=[]}
   }catch(e){fail(e)}
   S.loaded=true;clearTimeout(slow);
 }
@@ -204,6 +257,8 @@ function chrome(){
   $("#nav").innerHTML=items.map(([k,l])=>`<a href="#${k}" class="${k===v?"on":""}">${esc(t(l))}${k==="messages"&&un?`<span class="badge" aria-label="${esc(t("unreadL"))}">${un>99?"99+":un}</span>`:""}</a>`).join("");
   document.title=(role()?t("role_"+role())+" · ":"")+t("brand");
   const ab=$("#authBtn");ab.hidden=!sb;ab.textContent=uid()?t("logout"):t("login");
+  let bell=$("#bellBtn");if(!bell){bell=document.createElement("button");bell.id="bellBtn";bell.type="button";bell.className="bell";bell.onclick=()=>openNotifs();$("#meName").before(bell)}
+  {const nu=(S.notifs||[]).filter(n=>!n.read_at).length;bell.hidden=!role();bell.setAttribute("aria-label",t("notifsH")+(nu?" ("+nu+" "+t("unreadW")+")":""));bell.innerHTML=`<span aria-hidden="true">🔔</span>${nu?`<span class="badge">${nu>99?"99+":nu}</span>`:""}`}
   let av=$("#meAv");if(!av){av=document.createElement("img");av.id="meAv";av.alt="";av.className="meav";$("#meName").before(av)}
   const au=S.profile?.avatar_url;if(role()&&okPub(au)){av.src=au;av.hidden=false}else{av.hidden=true;av.removeAttribute("src")}
   $("#meName").textContent=role()?(t("role_"+role())+" · "+(S.profile?.full_name||"")+((isStudent()||isTutor())?" · "+money(S.balance):"")):"";
@@ -221,9 +276,9 @@ function render(){
 async function refresh(){await loadAll();msgSubscribe();render()}
 
 // ---------- Find ----------
-let F={q:"",sub:"",max:5000,lg:""};
+let F={q:"",sub:"",max:5000,lg:"",days:[],tod:"",sort:"rec",r4:false,vid:false};
 function card(x){
-  return `<article class="card"><div class="who">${avatarHtml(x.photo_url,x.name,x.id)}<div><b>${esc(x.name)}</b><span>${esc(x.country)}</span>${doneTag(x.id)}</div></div>
+  return `<article class="card"><div class="who">${avatarHtml(x.photo_url,x.name,x.id)}<div><b>${esc(x.name)}</b><span>${esc(x.country)}</span>${rateTag(x.id)}${doneTag(x.id)}</div></div>
   <div style="font-weight:600">${esc(x.headline)}</div>
   <div class="chips">${(x.subjects||[]).map(s=>`<span class="chip">${esc(subName(s))}</span>`).join("")}</div>
   <p class="bio">${esc(x.bio)}</p>
@@ -233,25 +288,50 @@ function card(x){
   <div class="row"><div class="price">${esc(money(x.price))} <small>${esc(t("hr"))}</small></div>
   <div style="display:flex;gap:6px"><button class="btn alt sm" data-prof="${esc(x.id)}">${esc(t("view"))}</button><button class="btn sm" data-prof="${esc(x.id)}">${esc(t("book"))}</button></div></div></article>`;
 }
+const TODS=[["morning","🌅",6,12],["afternoon","☀️",12,17],["evening","🌇",17,21],["night","🌙",21,30]];
+const TT=new Map(); // tutor -> set of "dayIdx-hour" in the viewer's time zone
+function tutorTimes(x){const key=x.id+"|"+(x.slots||[]).join(",");if(TT.has(key))return TT.get(key);const set=new Set();
+  (x.slots||[]).forEach(sl=>{const o=slotDates(sl,1,0)[0];if(!o)return;const d=new Date(o.at);set.add(((d.getDay()+1)%7)+"-"+d.getHours())});TT.set(key,set);return set}
+const inTod=(h,k)=>{const r=TODS.find(x=>x[0]===k);if(!r)return true;return h>=r[2]&&h<r[3]||h+24>=r[2]&&h+24<r[3]};
+function fitsTime(x){if(!F.days.length&&!F.tod)return true;for(const k of tutorTimes(x)){const [d,h]=k.split("-").map(Number);if((!F.days.length||F.days.includes(d))&&(!F.tod||inTod(h,F.tod)))return true}return false}
+const recScore=x=>{const r=ratingOf(x.id);return (r&&r.n?r.avg+Math.min(r.n,20)/20:3.6)+Math.min(doneN(x.id),50)/50+(okPub(x.video_url)?.3:0)+(okPub(x.photo_url)?.2:0)};
+const SORTS={rec:(a,b)=>recScore(b)-recScore(a),rating:(a,b)=>((ratingOf(b.id)?.avg||0)-(ratingOf(a.id)?.avg||0))||((ratingOf(b.id)?.n||0)-(ratingOf(a.id)?.n||0)),
+  priceLo:(a,b)=>a.price-b.price,priceHi:(a,b)=>b.price-a.price,lessons:(a,b)=>doneN(b.id)-doneN(a.id)};
+const fActive=()=>!!(F.q.trim()||F.sub||F.lg||F.max<5000||F.days.length||F.tod||F.r4||F.vid);
 function renderFind(){
   if(!$("#fq")){
     $("#app").innerHTML=`<section class="band hero"><div class="wrap"><h1>${esc(t("h1"))}</h1><p>${esc(t("sub"))}</p>
-    <div class="filters"><div><label for="fq">${esc(t("search"))}</label><input id="fq" placeholder="${esc(t("searchPh"))}"></div>
+    <div class="filters"><div><label for="fq">${esc(t("search"))}</label><input id="fq" type="search" placeholder="${esc(t("searchPh"))}"></div>
     <div><label for="fs">${esc(t("subject"))}</label><select id="fs"><option value="">${esc(t("any"))}</option>${SUBJ.map(s=>`<option value="${s[0]}">${esc(s[L()])}</option>`).join("")}</select></div>
     <div><label for="fm">${esc(t("maxp"))}: <span id="fmv"></span></label><input id="fm" type="range" min="50" max="5000" step="50" style="padding:0;background:transparent"></div>
-    <div><label for="fl">${esc(t("speaks"))}</label><select id="fl"><option value="">${esc(t("anyl"))}</option>${LANGS.map(s=>`<option value="${s[0]}">${esc(s[L()])}</option>`).join("")}</select></div></div></div></section>
-    <section class="band"><div class="wrap"><p class="tag" id="count"></p><div class="grid" id="grid"></div></div></section>`;
-    $("#fq").value=F.q;$("#fs").value=F.sub;$("#fm").value=F.max;$("#fl").value=F.lg;
+    <div><label for="fl">${esc(t("speaks"))}</label><select id="fl"><option value="">${esc(t("anyl"))}</option>${LANGS.map(s=>`<option value="${s[0]}">${esc(s[L()])}</option>`).join("")}</select></div></div>
+    <div class="filters2">
+      <div class="fgrp"><span class="flabel">📅 ${esc(t("fDays"))}</span><div class="chips" id="fDays">${DAYS[lang].map((d,i)=>`<button type="button" class="chip" data-fd="${i}" aria-pressed="false">${esc(d)}</button>`).join("")}</div></div>
+      <div class="fgrp"><span class="flabel">🕒 ${esc(t("fTime"))}</span><div class="chips" id="fTod">${TODS.map(([k,ic,a,b])=>`<button type="button" class="chip" data-ft="${k}" aria-pressed="false">${ic} ${esc(t("tod_"+k))} <small dir="ltr">${a}–${b%24}</small></button>`).join("")}</div></div>
+      <div class="fgrp"><span class="flabel">✨ ${esc(t("fMore"))}</span><div class="chips"><button type="button" class="chip" id="fR4" aria-pressed="false">★ ${esc(t("r4plus"))}</button><button type="button" class="chip" id="fVid" aria-pressed="false">▶ ${esc(t("hasVideo"))}</button></div></div>
+    </div></div></section>
+    <section class="band"><div class="wrap"><div class="row fres"><p class="tag" id="count" style="margin:0"></p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="btn alt sm" id="fClear">✕ ${esc(t("clearF"))}</button><label for="fSort" class="tag">${esc(t("sortBy"))}</label><select id="fSort" style="width:auto">${Object.keys(SORTS).map(k=>`<option value="${k}">${esc(t("sort_"+k))}</option>`).join("")}</select></div></div><div class="grid" id="grid"></div></div></section>`;
     $("#fq").oninput=e=>{F.q=e.target.value;grid()};$("#fs").onchange=e=>{F.sub=e.target.value;grid()};
     $("#fm").oninput=e=>{F.max=+e.target.value;grid()};$("#fl").onchange=e=>{F.lg=e.target.value;grid()};
+    $("#fSort").onchange=e=>{F.sort=e.target.value;grid()};
+    $("#fDays").querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>{const d=+b.dataset.fd;F.days=F.days.includes(d)?F.days.filter(x=>x!==d):[...F.days,d];grid()});
+    $("#fTod").querySelectorAll("[data-ft]").forEach(b=>b.onclick=()=>{F.tod=F.tod===b.dataset.ft?"":b.dataset.ft;grid()});
+    $("#fR4").onclick=()=>{F.r4=!F.r4;grid()};$("#fVid").onclick=()=>{F.vid=!F.vid;grid()};
+    $("#fClear").onclick=()=>{F={q:"",sub:"",max:5000,lg:"",days:[],tod:"",sort:F.sort,r4:false,vid:false};grid()};
   }
   grid();
 }
 function grid(){
+  $("#fq").value!==F.q&&($("#fq").value=F.q);$("#fs").value=F.sub;$("#fm").value=F.max;$("#fl").value=F.lg;$("#fSort").value=F.sort;
+  const on=(el,v)=>{el.classList.toggle("on",v);el.setAttribute("aria-pressed",String(v))};
+  $("#fDays").querySelectorAll("[data-fd]").forEach(b=>on(b,F.days.includes(+b.dataset.fd)));$("#fTod").querySelectorAll("[data-ft]").forEach(b=>on(b,F.tod===b.dataset.ft));
+  on($("#fR4"),F.r4);on($("#fVid"),F.vid);$("#fClear").hidden=!fActive();
   $("#fmv").textContent=money(F.max);const qq=F.q.trim().toLowerCase();
-  const list=S.tutors.filter(x=>+x.price<=F.max&&(!F.sub||x.subjects.includes(F.sub))&&(!F.lg||x.languages.includes(F.lg))&&(!qq||(x.name+" "+x.headline+" "+x.bio+" "+x.subjects.map(subName).join(" ")).toLowerCase().includes(qq)));
-  $("#count").textContent=list.length+" "+t("found");
-  $("#grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">${esc(t("none"))}</div>`;
+  const list=S.tutors.filter(x=>+x.price<=F.max&&(!F.sub||x.subjects.includes(F.sub))&&(!F.lg||x.languages.includes(F.lg))&&(!qq||(x.name+" "+x.headline+" "+x.bio+" "+x.subjects.map(subName).join(" ")).toLowerCase().includes(qq))
+    &&(!F.r4||(ratingOf(x.id)?.n&&ratingOf(x.id).avg>=4))&&(!F.vid||okPub(x.video_url))&&fitsTime(x)).sort(SORTS[F.sort]||SORTS.rec);
+  $("#count").textContent=list.length+" "+t("found")+(F.days.length||F.tod?" · "+t("tzShown"):"");
+  $("#grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">${esc(t("none"))}${fActive()?`<div style="margin-top:10px"><button type="button" class="btn alt sm" id="fClear2">${esc(t("clearF"))}</button></div>`:""}</div>`;
+  if($("#fClear2"))$("#fClear2").onclick=()=>$("#fClear").click();
   logImpressions(list.slice(0,60).map(x=>x.id));
 }
 
@@ -267,24 +347,31 @@ function nextDates(slot,n=4){ // our day index: 0=Sat … 6=Fri ; JS getDay: 0=S
 let pick=null,pickDate=null;
 function openTutor(id){
   const x=S.tutors.find(z=>z.id===id);if(!x)return;pick=null;pickDate=null;if(x.id!==uid())logEvents("view",[x.id]);
-  const trial=isTrialFor(x.id)||!uid();const cost=trial?trialPrice(x.price):+x.price;const enough=S.balance>=cost;
-  $("#sheet").innerHTML=`<div class="who">${avatarHtml(x.photo_url,x.name,x.id,"av lg")}<div><b>${esc(x.name)}</b><span>${esc(x.country)} · ${esc(money(x.price))} ${esc(t("hr"))}</span>${doneTag(x.id)}</div></div>
+  const trial=isTrialFor(x.id)||!uid();const myPkg=isStudent()&&!trial?activePkg(x.id):null;
+  const cost=trial?trialPrice(x.price):myPkg?+myPkg.unit_price:+x.price;const enough=!!myPkg||S.balance>=cost;
+  $("#sheet").innerHTML=`<div class="who">${avatarHtml(x.photo_url,x.name,x.id,"av lg")}<div><b>${esc(x.name)}</b><span>${esc(x.country)} · ${esc(money(x.price))} ${esc(t("hr"))}</span>${rateTag(x.id)}${doneTag(x.id)}</div></div>
   ${okPub(x.video_url)?`<video class="intro" controls preload="metadata" playsinline src="${esc(x.video_url)}"></video>`:""}
   <h3 style="margin:14px 0 6px">${esc(x.headline)}</h3><p style="margin:0 0 10px;white-space:pre-line">${esc(x.bio)}</p>
   <div class="chips" style="margin-bottom:8px">${x.subjects.map(s=>`<span class="chip">${esc(subName(s))}</span>`).join("")}</div>
   <div class="tag" style="margin-bottom:16px">${esc(t("langs"))}: ${x.languages.map(lgName).map(esc).join(" · ")}</div>
+  ${pkgBoxHtml(x,trial,myPkg)}
   ${trial?`<div class="trialbox">🎁 <div><b>${esc(t(uid()?"trialYours":"trialH"))}</b><span>${esc(t("trialSub").replace("{p}",money(trialPrice(x.price))).replace("{m}",TRIAL_MIN))}</span></div></div>`:""}
   <form class="f" id="bf"><div><label>${esc(t("pickTime"))}</label>${tzNote()}<div id="wkCal" class="wkcal"><div class="spin">${esc(t("loading"))}</div></div></div>
   <div id="pickSum"></div>
   <div><label for="bm">${esc(t("msg"))}</label><textarea id="bm" maxlength="600"></textarea></div>
   ${!uid()?`<p class="err">${esc(t("needLogin"))}</p>`:!isStudent()?`<p class="err">${esc(t("studentsOnly"))}</p>`:
+   myPkg?`<div class="item">📦 <b>${esc(t("fromPkg"))}</b> · ${esc(t("pkgLeftN").replace("{l}",nf(myPkg.lessons_left)).replace("{n}",nf(myPkg.lessons_total)))}</div>`:
    `<div class="item"><div>${esc(t(trial?"trialPriceL":"price"))}: <b>${esc(money(cost))}</b>${trial?` <s class="tag">${esc(money(x.price))}</s>`:""} · ${esc(t("yourBal"))}: <b>${esc(money(S.balance))}</b></div>${enough?"":`<div class="err">${esc(t("notEnough"))} <a href="#wallet" id="gotop">${esc(t("topUpNow"))}</a></div>`}</div>`}
-  <div class="row"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn alt" id="mclose">${esc(t("close"))}</button>${isStudent()?`<a class="btn alt" id="msgT" href="#messages/${esc(x.id)}" style="text-decoration:none;display:inline-flex;align-items:center">💬 ${esc(t("msgTeacher"))}</a>`:""}</div>${isStudent()?`<button class="btn acc" id="bsend" ${enough?"":"disabled"}>${esc(t("bookPay"))}</button>`:uid()?"":`<a class="btn acc" href="#login" id="golog" style="text-decoration:none;display:inline-flex;align-items:center">${esc(t("login"))}</a>`}</div></form>`;
+  <div class="row"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn alt" id="mclose">${esc(t("close"))}</button>${isStudent()?`<a class="btn alt" id="msgT" href="#messages/${esc(x.id)}" style="text-decoration:none;display:inline-flex;align-items:center">💬 ${esc(t("msgTeacher"))}</a>`:""}</div>${isStudent()?`<button class="btn acc" id="bsend" ${enough?"":"disabled"}>${esc(t("bookPay"))}</button>`:uid()?"":`<a class="btn acc" href="#login" id="golog" style="text-decoration:none;display:inline-flex;align-items:center">${esc(t("login"))}</a>`}</div></form>
+  <h3 style="margin:22px 0 8px">⭐ ${esc(t("reviewsH"))}</h3><div id="revList"><div class="spin">${esc(t("loading"))}</div></div>`;
   $("#modal").classList.add("on");
   const sheet=$("#sheet");
   weekCal($("#wkCal"),x,trial?TRIAL_MIN:LESSON_MIN,(sl,dt,at)=>{pick=sl;pickDate=dt;
     $("#pickSum").innerHTML=sl?`<div class="picksum">📅 <b>${esc(new Date(at).toLocaleString(lang==="ar"?"ar-EG":"en-GB",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))}</b> · ${esc(nf(trial?TRIAL_MIN:LESSON_MIN))} ${esc(t("minShort"))}${trial?" · 🎁 "+esc(t("trialL")):""}</div>`:""});
   $("#mclose").onclick=closeM;["#golog","#gotop","#msgT"].forEach(s=>{if($(s))$(s).onclick=closeM});
+  wirePkgBox(x);
+  (async()=>{const box=$("#revList");try{const l=(await q(sb.from("reviews").select("*").eq("tutor_id",x.id).order("created_at",{ascending:false}).limit(100))).filter(r=>!r.hidden);
+    if(box!==$("#revList"))return;box.innerHTML=l.length?revSummary(l)+`<div class="revlist">${revsHtml(l.slice(0,30),false)}</div>`:`<div class="empty" style="padding:14px">${esc(t("noReviews"))}</div>`}catch(e){if(box)box.innerHTML=""}})();
   $("#bf").onsubmit=async e=>{e.preventDefault();if(!isStudent())return;
     if(!pick||!pickDate)return toast(t("pickSlot"));
     const btn=$("#bsend");btn.disabled=true;
@@ -293,6 +380,77 @@ function openTutor(id){
     catch(err){fail(err);btn.disabled=false}};
 }
 function closeM(){$("#modal").classList.remove("on")}
+// ---------- Packages ----------
+function pkgBoxHtml(x,trial,myPkg){
+  if(isTutor()||isAdmin())return "";
+  const best=Math.max(pkgPct(5),pkgPct(10));
+  if(trial)return best>0?`<div class="tag pk-note">📦 ${esc(t("pkgAfterTrial").replace("{p}",nf(best)))}</div>`:"";
+  if(myPkg)return `<div class="pkgbox have"><div class="pk-h">📦 <b>${esc(t("pkgActive"))}</b><span>${esc(t("pkgLeftN").replace("{l}",nf(myPkg.lessons_left)).replace("{n}",nf(myPkg.lessons_total)))}</span></div>
+    <div class="pk-bar" role="img" aria-label="${esc(t("pkgLeftN").replace("{l}",myPkg.lessons_left).replace("{n}",myPkg.lessons_total))}"><i style="width:${(myPkg.lessons_total-myPkg.lessons_left)/myPkg.lessons_total*100}%"></i></div>
+    <div class="tag">${esc(t("pkgUseHint"))}</div></div>`;
+  return `<div class="pkgbox"><div class="pk-h">📦 <b>${esc(t("pkgH"))}</b><span>${esc(t("pkgSub"))}</span></div>
+    <div class="pk-opts">${pkgOffers(x).map(o=>`<button type="button" class="pk-opt" data-pk="${o.n}"><span class="pk-n">${esc(nf(o.n))} ${esc(t("lessonsWord"))}</span><b>${esc(money(o.total))}</b><small>${esc(money(o.unit))} / ${esc(t("lessonOne"))}</small>${o.pct?`<em>${esc(t("saveX").replace("{x}",money(o.save)))} (${esc(nf(o.pct/100,{style:"percent"}))})</em>`:""}</button>`).join("")}</div>
+    <div id="pkConfirm"></div></div>`}
+function wirePkgBox(x){const box=$("#sheet").querySelector(".pkgbox:not(.have)");if(!box)return;
+  box.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{
+    box.querySelectorAll("[data-pk]").forEach(o=>o.classList.toggle("on",o===b));
+    if(!uid()){$("#pkConfirm").innerHTML=`<p class="err">${esc(t("needLogin"))}</p>`;return}
+    const o=pkgOffers(x).find(z=>z.n===+b.dataset.pk);const ok=S.balance>=o.total;
+    $("#pkConfirm").innerHTML=`<div class="notice ${ok?"ok":"wait"}">${esc(t("pkgConfirm").replace("{n}",nf(o.n)).replace("{t}",x.name).replace("{x}",money(o.total)))}
+      ${ok?"":`<div class="err">${esc(t("notEnough"))} <a href="#wallet" id="pkTop">${esc(t("topUpNow"))}</a></div>`}
+      <div class="row" style="justify-content:flex-start;margin-top:8px"><button type="button" class="btn acc sm" id="pkBuy" ${ok?"":"disabled"}>${esc(t("pkgBuy"))}</button><button type="button" class="btn alt sm" id="pkNo">${esc(t("cancel"))}</button></div><div class="tag">${esc(t("pkgTerms"))}</div></div>`;
+    if($("#pkTop"))$("#pkTop").onclick=closeM;
+    $("#pkNo").onclick=()=>{$("#pkConfirm").innerHTML="";box.querySelectorAll("[data-pk]").forEach(z=>z.classList.remove("on"))};
+    $("#pkBuy").onclick=async e=>{e.target.disabled=true;try{await q(sb.rpc("buy_package",{p_tutor:x.id,p_n:o.n}));toast(t("pkgBought"));await loadAll();chrome();openTutor(x.id)}catch(err){fail(err);e.target.disabled=false}}})}
+function pkgItem(p){const tu=S.tutors.find(x=>x.id===p.tutor_id);const used=p.lessons_total-p.lessons_left;
+  return `<div class="item"><div class="row" style="margin:0"><b>📦 ${esc(nf(p.lessons_total))} ${esc(t("lessonsWord"))} · ${esc(tu?.name||"")}</b><span class="pill ${p.status==="active"?"p-ok":p.status==="used"?"p-paid":"p-no"}">${esc(t("pk_"+p.status))}</span></div>
+    <div class="pk-bar"><i style="width:${used/p.lessons_total*100}%"></i></div>
+    <div class="tag">${esc(t("pkgLeftN").replace("{l}",nf(p.lessons_left)).replace("{n}",nf(p.lessons_total)))} · ${esc(money(p.unit_price))} / ${esc(t("lessonOne"))}${+p.discount_pct?" ("+esc(t("discL"))+" "+esc(nf(p.discount_pct/100,{style:"percent"}))+")":""} · ${esc(day(new Date(p.created_at)))}</div>
+    ${p.status==="active"?`<div class="row" style="justify-content:flex-start">${tu?`<button class="btn sm" data-prof="${esc(tu.id)}">${esc(t("book"))}</button>`:""}${p.lessons_left>0?`<button class="btn alt sm" data-pkx="${esc(p.id)}">${esc(t("pkgCancel").replace("{x}",money(p.lessons_left*p.unit_price)))}</button>`:""}</div>`:""}</div>`}
+// ---------- Reviews ----------
+function revSummary(l){const n=l.length;const avg=n?l.reduce((a,r)=>a+r.rating,0)/n:0;const c=[5,4,3,2,1].map(k=>[k,l.filter(r=>r.rating===k).length]);
+  return `<div class="rvsum"><div class="rvbig"><b>${n?esc(nf(avg,{maximumFractionDigits:1,minimumFractionDigits:1})):"—"}</b>${starRow(avg)}<small>${esc(nf(n))} ${esc(t(n===1?"review1":"reviewsW"))}</small></div>
+    <div class="rvbars">${c.map(([k,v])=>`<div class="rvb"><span>${k} ★</span><i><em style="width:${n?v/n*100:0}%"></em></i><span>${esc(nf(v))}</span></div>`).join("")}</div></div>`}
+function revsHtml(l,canReply){return l.map(r=>`<div class="rev"><div class="rv-h">${starRow(r.rating)}<b>${esc(r.student_name||t("student"))}</b><small>${esc(day(new Date(r.updated_at||r.created_at)))}</small>${r.hidden?`<span class="pill p-no">${esc(t("hiddenL"))}</span>`:""}</div>
+  ${r.body?`<p>${esc(r.body)}</p>`:""}${r.reply?`<div class="rv-r"><b>${esc(t("tReply"))}</b> <span>${esc(r.reply)}</span></div>`:""}${canReply?`<button type="button" class="btn alt sm" data-rrep="${esc(r.id)}">💬 ${esc(t(r.reply?"editReply":"replyL"))}</button>`:""}</div>`).join("")}
+function openReview(tid){const tu=S.tutors.find(x=>x.id===tid);const mine=(S.myRevs||{})[tid];let r=mine?.rating||0;
+  sheetOpen(`<h3 style="margin-top:0">⭐ ${esc(t(mine?"editReview":"rateH").replace("{t}",tu?.name||""))}</h3><p class="tag">${esc(t("rateHint"))}</p>
+    <fieldset class="starpick" id="spk"><legend class="tag">${esc(t("ratingL"))}</legend>${[1,2,3,4,5].map(i=>`<button type="button" data-st="${i}" aria-label="${i} / 5 — ${esc(t("st"+i))}" aria-pressed="false">★</button>`).join("")}<span id="spkL"></span></fieldset>
+    <div><label for="rvT">${esc(t("rvText"))} <small>(${esc(t("optional"))})</small></label><textarea id="rvT" maxlength="1000" placeholder="${esc(t("rvPh"))}"></textarea></div>
+    <div class="row"><button type="button" class="btn alt" id="rvNo">${esc(t("close"))}</button><button type="button" class="btn acc" id="rvGo" disabled>${esc(t(mine?"saveReview":"postReview"))}</button></div>`);
+  $("#rvT").value=mine?.body||"";
+  const paint=()=>{$("#spk").querySelectorAll("[data-st]").forEach(b=>{b.classList.toggle("on",+b.dataset.st<=r);b.setAttribute("aria-pressed",String(+b.dataset.st===r))});$("#spkL").textContent=r?t("st"+r):"";$("#rvGo").disabled=!r};paint();
+  $("#spk").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{r=+b.dataset.st;paint()});
+  $("#rvNo").onclick=closeM;
+  $("#rvGo").onclick=async e=>{e.target.disabled=true;try{await q(sb.rpc("submit_review",{p_tutor:tid,p_rating:r,p_text:$("#rvT").value.trim()}));afterAction(t("reviewThanks"))}catch(err){fail(err);e.target.disabled=false}}}
+function wireReplies(root,after){root.querySelectorAll("[data-rrep]").forEach(btn=>btn.onclick=()=>{const id=btn.dataset.rrep;const cur=btn.closest(".rev")?.querySelector(".rv-r span")?.textContent||"";
+  sheetOpen(`<h3 style="margin-top:0">💬 ${esc(t("replyL"))}</h3><p class="tag">${esc(t("replyHint"))}</p><textarea id="rrT" maxlength="1000" aria-label="${esc(t("replyL"))}"></textarea><div class="row"><button type="button" class="btn alt" id="rrNo">${esc(t("close"))}</button><button type="button" class="btn acc" id="rrGo">${esc(t("send"))}</button></div>`);
+  $("#rrT").value=cur;$("#rrNo").onclick=closeM;
+  $("#rrGo").onclick=async e=>{e.target.disabled=true;try{await q(sb.rpc("reply_review",{p_id:id,p_text:$("#rrT").value.trim()}));closeM();toast(t("saved"));after&&after()}catch(err){fail(err);e.target.disabled=false}}})}
+// ---------- Notifications (bell) ----------
+function notifInfo(n){const d=n.data||{};const at=d.at?when(d.at):"";const other=isTutor()?(d.student||""):(d.tutor||"");
+  const R={booked:["📅","nBooked",{n:d.student,at},"#bookings"],cancelled:["✕","nCancelled",{n:other,at},"#bookings"],moved:["🔁","nMoved",{n:other,at},"#bookings"],
+    resched_ask:["📅","nReschedAsk",{n:d.tutor,at,to:d.new_at?when(d.new_at):""},"#bookings"],problem:["⚠️","nProblem",{n:d.student,at},"#bookings"],
+    review_ask:["⭐","nReviewAsk",{n:d.tutor},"#bookings"],remind24:["⏰","nRemind24",{n:other,at},"#bookings"],remind1:["⏰","nRemind1",{n:other,at},"#bookings"],
+    topup_ok:["💰","nTopOk",{x:money(d.amount)},"#wallet"],topup_no:["💰","nTopNo",{x:money(d.amount)},"#wallet"],wd_paid:["💸","nWdPaid",{x:money(d.amount)},"#wallet"],wd_no:["💸","nWdNo",{x:money(d.amount)},"#wallet"],
+    approved:["🎉","nApproved",{},"#teach"],upd_ok:["✅","nUpdOk",{},"#teach"],upd_no:["✏️","nUpdNo",{},"#teach"],review:["⭐","nReview",{n:d.student,r:d.rating},"#insights"]}[n.kind]||["🔔","nOther",{},"#"+home()];
+  let s=t(R[1]);Object.entries(R[2]).forEach(([k,v])=>{s=s.split("{"+k+"}").join(v==null?"":String(v))});if(n.kind==="booked"&&d.trial)s+=" · 🎁 "+t("trialL");
+  return {ic:R[0],txt:s,href:R[3]}}
+async function openNotifs(){const list=S.notifs||[];
+  sheetOpen(`<div class="row" style="margin:0 0 6px"><h3 style="margin:0">🔔 ${esc(t("notifsH"))}</h3><button type="button" class="btn alt sm" id="nfClose">${esc(t("close"))}</button></div>
+    <div class="nlist">${list.length?list.map(n=>{const i=notifInfo(n);return `<a class="nitem${n.read_at?"":" unread"}" href="${esc(i.href)}" data-k="${esc(n.kind)}" data-tid="${esc(n.data?.tutor_id||"")}"><span class="ni" aria-hidden="true">${i.ic}</span><span class="nb"><span>${esc(i.txt)}</span><small>${esc(when(n.created_at))}</small></span>${n.read_at?"":`<span class="ndot" title="${esc(t("unreadW"))}"></span>`}</a>`}).join(""):`<div class="empty" style="padding:18px">${esc(t("noNotifs"))}</div>`}</div>
+    <p class="tag">${esc(t("notifsEmailHint"))} <a href="#account" id="nfAcc">${esc(t("account"))}</a></p>`);
+  $("#nfClose").onclick=closeM;$("#nfAcc").onclick=closeM;
+  $("#sheet").querySelectorAll(".nitem").forEach(a=>a.onclick=e=>{if(a.dataset.k==="review_ask"&&a.dataset.tid&&isStudent()){e.preventDefault();openReview(a.dataset.tid);return}if(a.getAttribute("href")===location.hash)closeM()});
+  if(list.some(n=>!n.read_at)){try{await sb.rpc("mark_notifications_read");const now=new Date().toISOString();list.forEach(n=>{if(!n.read_at)n.read_at=now});chrome()}catch(e){}}}
+let nfCh=null,nfChFor=null;
+function notifSubscribe(){const me=uid();if(nfChFor===me)return;try{if(nfCh)sb.removeChannel(nfCh)}catch(e){}nfCh=null;nfChFor=me;if(!me)return;
+  try{nfCh=sb.channel("notif-"+me).on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:"user_id=eq."+me},p=>onNotif(p.new)).subscribe()}catch(e){nfCh=null}}
+function onNotif(row){if(!row||row.user_id!==uid()||(S.notifs||[]).some(n=>n.id===row.id))return;S.notifs=[row,...(S.notifs||[])].slice(0,40);chrome();const i=notifInfo(row);toast(i.ic+" "+i.txt)}
+async function pollNotifs(){if(!uid()||document.hidden)return;
+  try{const l=await q(sb.from("notifications").select("id,kind,data,read_at,created_at").eq("user_id",uid()).order("created_at",{ascending:false}).limit(40));
+    const had=new Set((S.notifs||[]).map(n=>n.id));const fresh=l.filter(n=>!had.has(n.id)&&!n.read_at);S.notifs=l;chrome();if(fresh.length){const i=notifInfo(fresh[0]);toast(i.ic+" "+i.txt)}}catch(e){}}
+
 // week-by-week calendar of a teacher's free start times, in the viewer's time zone
 async function weekCal(box,x,dur,onPick){let busy=[];
   try{const {data}=await sb.rpc("tutor_busy",{p_tutor:x.id});busy=(data||[]).map(r=>[Date.parse(r.starts),Date.parse(r.starts)+((+r.mins||50)+10)*60000])}catch(e){}
@@ -333,6 +491,8 @@ function lessonActions(b,asTutor){const now=Date.now(),at=Date.parse(b.lesson_at
     acts.push(`<button class="btn alt sm" data-cx="${esc(b.id)}">✕ ${esc(t("cxBtn"))}</button>`)}
   return {acts,notes}}
 const trialTag=b=>b.kind==="trial"?`<span class="trialtag">🎁 ${esc(t("trialL"))} · ${esc(nf(b.duration_min||25))} ${esc(t("minShort"))}</span>`:"";
+const lessonEnded=b=>(b.status==="paid"||b.status==="completed")&&b.lesson_at&&Date.parse(b.lesson_at)+(+b.duration_min||50)*60000<=Date.now();
+const latestEnded=b=>!(S.bookings||[]).some(o=>o!==b&&o.student_id===b.student_id&&o.tutor_id===b.tutor_id&&lessonEnded(o)&&Date.parse(o.lesson_at)>Date.parse(b.lesson_at));
 function bookingItem(b,asTutor){
   const other=asTutor?(t("student")+": "+(b.student_name||"")):(t("with")+" "+(b.tutors?.name||""));
   const acts=[];
@@ -344,11 +504,13 @@ function bookingItem(b,asTutor){
     else if(w&&w.phase==="closed"&&b.status==="paid")winNote=t("winClosed")}
   if((isStudent()||isTutor())&&b.status!=="cancelled")acts.push(`<a class="btn alt sm" style="text-decoration:none;display:inline-flex;align-items:center" href="#messages/${esc(asTutor?b.student_id:b.tutor_id)}">💬 ${esc(t(asTutor?"msgStudent":"msgTeacher"))}</a>`);
   const la=lessonActions(b,asTutor);acts.push(...la.acts);
+  if(!asTutor&&isStudent()&&lessonEnded(b)&&latestEnded(b))acts.push(`<button class="btn alt sm" data-rev="${esc(b.tutor_id)}">${S.myRevs[b.tutor_id]?"✏️ "+esc(t("editReviewB")):"⭐ "+esc(t("rateB"))}</button>`);
   if(b.status==="paid"&&https(b.meet_link))acts.push(`<a class="btn alt sm" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(b.meet_link)}" target="_blank" rel="noopener">${esc(t("meetL"))}</a>`);
   return `<div class="item"><div class="row" style="margin:0"><b>${b.lesson_at?esc(when(b.lesson_at)):esc(slotName(b.slot))} · ${esc(other)}</b>${pill(b.status)}</div>
   ${b.note?`<div class="tag">${esc(b.note)}</div>`:""}${b.amount_egp?`<div class="tag">${esc(money(b.amount_egp))}</div>`:""}${winNote?`<div class="tag">⏱ ${esc(winNote)}</div>`:""}
   ${b.status==="cancelled"&&b.cancelled_by?`<div class="tag">${esc(t("cxBy_"+b.cancelled_by))}${b.refund_pct!=null?" · "+esc(t("refunded"))+" "+esc(nf(b.refund_pct))+"%":""}${b.cancel_reason?" — "+esc(b.cancel_reason):""}</div>`:""}
   ${b.problem_status&&b.problem_status!=="open"?`<div class="tag">⚖️ ${esc(t("pbDone_"+b.problem_status))}${b.problem_note?" — "+esc(b.problem_note):""}</div>`:""}
+  ${b.package_id?`<div><span class="trialtag pkgtag">📦 ${esc(t("pkgLesson"))}</span></div>`:""}
   ${b.kind==="trial"?`<div>${trialTag(b)}${asTutor?` <span class="tag">${esc(t("trialTutorNote"))}</span>`:""}</div>`:""}
   ${la.notes.join("")}
   ${acts.length?`<div class="row" style="justify-content:flex-start">${acts.join("")}</div>`:""}</div>`;
@@ -369,7 +531,7 @@ function wireLessonActions(root){
     const hrs=(Date.parse(b.lesson_at)-Date.now())/3600e3;const full=asT||hrs>=24||(b.resched_at&&b.resched_by===b.tutor_id);
     const back=Number(b.amount_egp||0)*(full?1:.5);
     sheetOpen(`<h3 style="margin-top:0">${esc(t("cxH"))}</h3><p>${esc(when(b.lesson_at))} · ${esc(asT?b.student_name||"":b.tutors?.name||"")}</p>
-      <div class="notice ${full?"ok":"wait"}">${asT?esc(t("cxTutor")):full?esc(t("cxFull").replace("{x}",money(back))):esc(t("cxHalf").replace("{x}",money(back)))}</div>
+      <div class="notice ${full?"ok":"wait"}">${asT?esc(t(b.package_id?"cxTutorPkg":"cxTutor")):full?esc(b.package_id?t("cxPkg"):t("cxFull").replace("{x}",money(back))):esc(t("cxHalf").replace("{x}",money(back)))}</div>
       <div><label for="cxR">${esc(t("cxReason"))}</label><textarea id="cxR" maxlength="300"></textarea></div>
       <div class="row"><button type="button" class="btn alt" id="cxNo">${esc(t("keepL"))}</button><button type="button" class="btn acc" id="cxYes">${esc(t("cxConfirm"))}</button></div><p class="tag"><a href="#refunds" id="cxPol">${esc(t("seePolicy"))}</a></p>`);
     $("#cxNo").onclick=closeM;$("#cxPol").onclick=closeM;
@@ -378,6 +540,7 @@ function wireLessonActions(root){
     sheetOpen(`<h3 style="margin-top:0">${esc(title)}</h3><p class="tag">${esc(hint)}</p><div id="pkBox"></div><div class="row"><button type="button" class="btn alt" id="pkNo">${esc(t("close"))}</button><button type="button" class="btn acc" id="pkYes" disabled>${esc(t("confirmL"))}</button></div>`);
     let sl=null,dt=null;$("#pkBox").appendChild(slotPicker(tu?.slots||[],minAhead,(a,c)=>{sl=a;dt=c;$("#pkYes").disabled=!(a&&c)}));
     $("#pkNo").onclick=closeM;$("#pkYes").onclick=async e=>{e.target.disabled=true;try{await q(sb.rpc(rpc,{p_id:b.id,p_slot:sl,p_date:dt}));afterAction(okMsg)}catch(err){fail(err);e.target.disabled=false}}};
+  root.querySelectorAll("[data-rev]").forEach(btn=>btn.onclick=()=>openReview(btn.dataset.rev));
   root.querySelectorAll("[data-rs]").forEach(btn=>btn.onclick=()=>{const b=bkById(btn.dataset.rs);if(b)pickDlg(b,t("rsH"),t("rsHint"),"reschedule_booking",t("rsDone"),2*3600e3)});
   root.querySelectorAll("[data-rsp]").forEach(btn=>btn.onclick=()=>{const b=bkById(btn.dataset.rsp);if(b)pickDlg(b,t("rsPropose"),t("rsProposeHint"),"propose_reschedule",t("rsSent"),2*3600e3)});
   const respond=(sel,acc,msg)=>root.querySelectorAll(sel).forEach(btn=>btn.onclick=async()=>{btn.disabled=true;try{await q(sb.rpc("respond_reschedule",{p_id:btn.getAttribute(sel.slice(1,-1)),p_accept:acc}));toast(t(msg));await refresh()}catch(err){fail(err);btn.disabled=false}});
@@ -473,6 +636,7 @@ function renderWallet(){
   if(isStudent()){
     $("#app").innerHTML=`<section class="band"><div class="wrap">
     <div class="stats" style="grid-template-columns:1fr"><div class="stat"><b>${esc(money(S.balance))}</b>${esc(t("bal"))}</div></div>
+    ${(()=>{const pk=(S.packages||[]).filter(p=>p.student_id===uid());return `<h2>📦 ${esc(t("myPkgs"))}</h2><div class="list" style="margin-bottom:26px">${pk.length?pk.map(pkgItem).join(""):`<div class="empty" style="padding:16px">${esc(t("noPkgs"))}</div>`}</div>`})()}
     <h2>${esc(t("topH"))}</h2>
     <form class="f" id="topf">
       <ol class="steps"><li>${esc(t("step1"))}</li><li>${esc(t("step2"))}</li><li>${esc(t("step3"))}</li></ol>
@@ -490,6 +654,7 @@ function renderWallet(){
       box.querySelectorAll("[data-cp]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(c.vals[+b.dataset.cp]);toast(t("copied"))}catch(e){}})};
     showTo();
     $("#pms").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{m=b.dataset.m;$("#pms").querySelectorAll("[data-m]").forEach(o=>o.classList.toggle("on",o===b));showTo()});
+    $("#app").querySelectorAll("[data-pkx]").forEach(b=>b.onclick=async()=>{if(!confirmTap(b))return;b.disabled=true;try{const r=await q(sb.rpc("cancel_package",{p_id:b.dataset.pkx}));toast(t("pkgCancelled").replace("{x}",money(r)));await refresh()}catch(err){fail(err);b.disabled=false}});
     $("#topf").onsubmit=async e=>{e.preventDefault();if(!m)return;const btn=$("#tsend");btn.disabled=true;
       try{await q(sb.rpc("request_topup",{p_amount:+$("#tamt").value,p_method:m,p_reference:$("#tref").value.trim()}));toast(t("reqSent"));await refresh()}
       catch(err){fail(err);btn.disabled=false}};
@@ -895,6 +1060,7 @@ function renderAdmin(){
   ${S.aUpd.length?`<h3>${esc(t("updH"))} <span class="badge">${S.aUpd.length}</span></h3><div class="list" style="margin-bottom:24px">${S.aUpd.map(updItem).join("")}</div>`:""}
   <h3>${esc(t("pendH"))}</h3><div class="list" style="margin-bottom:24px">${S.pending.length?S.pending.map(x=>`<div class="item"><div class="who">${avatarHtml(x.photo_url,x.name,x.id)}<span class="tag">${okPub(x.photo_url)?"":esc(t("noPhoto"))} ${okPub(x.video_url)?"":esc(t("noVideo"))}</span></div>${okPub(x.video_url)?`<video class="intro sm" controls preload="metadata" playsinline src="${esc(x.video_url)}"></video>`:""}<div class="row" style="margin:0"><b>${esc(x.name)} · ${esc(x.country)} · ${esc(money(x.price))}</b><div style="display:flex;gap:6px"><button class="btn sm" data-ts="live" data-id="${esc(x.id)}">${esc(t("approve"))}</button><button class="btn alt sm" data-ts="rejected" data-id="${esc(x.id)}">${esc(t("reject"))}</button></div></div><div>${esc(x.headline)}</div><div class="tag">${x.subjects.map(subName).map(esc).join(" · ")} — ${x.slots.map(slotName).map(esc).join(", ")}</div><div class="tag" style="white-space:pre-line">${esc(x.bio)}</div></div>`).join(""):`<div class="empty">${esc(t("noPend"))}</div>`}</div>
 
+  <h3>⭐ ${esc(t("revAdminH"))}</h3><div class="list" style="margin-bottom:24px">${(S.aRevs||[]).length?S.aRevs.slice(0,20).map(r=>`<div class="item rev"><div class="row" style="margin:0"><div class="rv-h">${starRow(r.rating)}<b>${esc((S.tutors.find(x=>x.id===r.tutor_id)||{}).name||"")}</b><small>← ${esc(r.student_name||"")} · ${esc(day(new Date(r.created_at)))}</small>${r.hidden?`<span class="pill p-no">${esc(t("hiddenL"))}</span>`:""}</div><button class="btn alt sm" data-rvh="${esc(r.id)}" data-h="${r.hidden?0:1}">${esc(t(r.hidden?"showRev":"hideRev"))}</button></div>${r.body?`<p>${esc(r.body)}</p>`:""}${r.reply?`<div class="rv-r"><b>${esc(t("tReply"))}</b> <span>${esc(r.reply)}</span></div>`:""}</div>`).join(""):`<div class="empty">${esc(t("noReviews"))}</div>`}</div>
   <h3>${esc(t("teachersH"))}</h3><div class="list" style="margin-bottom:24px">${S.tutors.length?[...S.tutors].sort((a,b)=>doneN(b.id)-doneN(a.id)).map(x=>`<div class="item"><div class="row" style="margin:0"><div class="who">${avatarHtml(x.photo_url,x.name,x.id)}<div><b>${esc(x.name)}</b><span>${esc(x.country)} · ${esc(money(x.price))}</span></div></div><div class="stat mini"><b>${esc(String(doneN(x.id)))}</b>${esc(t("lessonsDone"))}</div></div></div>`).join(""):`<div class="empty">${esc(t("noTeachers"))}</div>`}</div>
   <h3>${esc(t("allBk"))}</h3><div class="list" style="margin-bottom:24px">${S.bookings.length?S.bookings.map(b=>`<div class="item"><div class="row" style="margin:0"><b>${b.lesson_at?esc(when(b.lesson_at)):esc(slotName(b.slot))} · ${esc(b.tutors?.name||"")} · ${esc(nm(b.student_id)||b.student_name)}</b>${pill(b.status)}</div>
   <div class="tag">${b.amount_egp?esc(money(b.amount_egp))+" · ":""}WhatsApp: <span dir="ltr">${esc(wa(b.student_id))}</span>${b.note?" — "+esc(b.note):""}</div>
@@ -908,6 +1074,7 @@ function renderAdmin(){
   $("#app").querySelectorAll("[data-att]").forEach(btn=>btn.onclick=async()=>{btn.disabled=true;try{await fnCall("attendance",{booking_id:btn.dataset.att});await refresh()}catch(e){fail(e);btn.disabled=false}});
   $("#app").querySelectorAll("[data-upd]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;const id=+btn.dataset.upd;const note=(document.querySelector(`[data-unote="${id}"]`)?.value||"").trim();
     adminRun(btn,()=>q(sb.rpc("admin_review_tutor_update",{p_id:id,p_approve:btn.dataset.ok==="1",p_note:note})))});
+  $("#app").querySelectorAll("[data-rvh]").forEach(btn=>btn.onclick=()=>adminRun(btn,()=>q(sb.rpc("admin_hide_review",{p_id:btn.dataset.rvh,p_hidden:btn.dataset.h==="1"}))));
   $("#app").querySelectorAll("[data-ts]").forEach(btn=>btn.onclick=()=>adminRun(btn,()=>q(sb.from("tutors").update({status:btn.dataset.ts}).eq("id",btn.dataset.id))));
   $("#app").querySelectorAll("[data-save]").forEach(btn=>btn.onclick=()=>{const id=btn.dataset.save;const meet=document.querySelector(`[data-f=meet][data-b="${CSS.escape(id)}"]`).value.trim();
     if(meet&&!https(meet))return toast(t("badLink"));adminRun(btn,()=>q(sb.from("bookings").update({meet_link:meet||null}).eq("id",id)))});
@@ -917,7 +1084,7 @@ function renderMoney(){
   const st=S.settings||{},m=S.summary||{};
   const box=(v,l)=>`<div class="stat"><b>${esc(money(v))}</b>${esc(t(l))}</div>`;
   $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("moneyH"))}</h2>
-  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">${box(m.commission_earned,"mComm")}${box(m.held_upcoming,"mHeld")}${box(m.student_balances,"mStu")}${box(m.teacher_balances,"mTea")}${box(m.topups_total,"mTop")}${box(m.withdrawals_paid,"mWd")}</div>
+  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">${box(m.commission_earned,"mComm")}${box(m.held_upcoming,"mHeld")}${box(m.student_balances,"mStu")}${box(m.teacher_balances,"mTea")}${box(m.topups_total,"mTop")}${box(m.withdrawals_paid,"mWd")}${box(m.packages_held,"mPkg")}</div>
 
   <h3>${esc(t("topReqH"))}</h3><div class="list" style="margin-bottom:24px">${S.aTop.length?S.aTop.map(x=>`<div class="item"><div class="row" style="margin:0"><b>${esc(money(x.amount))} · ${esc(mName(x.method))} · ${esc(nm(x.user_id))}</b><div style="display:flex;gap:6px"><button class="btn sm" data-top="${esc(x.id)}" data-ok="1">${esc(t("approve"))}</button><button class="btn alt sm" data-top="${esc(x.id)}" data-ok="0">${esc(t("reject"))}</button></div></div><div class="tag">${esc(t("ref"))}: <b dir="ltr">${esc(x.reference)}</b> · ${esc(when(x.created_at))} · WhatsApp: <span dir="ltr">${esc(wa(x.user_id))}</span></div><div class="tag">${esc(t("checkFirst"))}</div></div>`).join(""):`<div class="empty">${esc(t("noPend"))}</div>`}</div>
 
@@ -931,13 +1098,15 @@ function renderMoney(){
   <label class="agree notice wait" style="margin:0"><input type="checkbox" id="s_test"> <span><b>${esc(t("testJoinL"))}</b>${esc(t("testJoinHelp"))}</span></label>
   <div><label for="s_hold">${esc(t("holdL"))}</label><input id="s_hold" type="number" min="1" max="168" step="1" dir="ltr" style="max-width:140px"><div class="tag">${esc(t("holdHelp"))}</div></div>
   <div><label for="scomm">${esc(t("comm"))}</label><input id="scomm" type="number" min="0" max="99" step="1" dir="ltr" style="max-width:140px"></div>
+  <div class="two"><div><label for="s_p5">${esc(t("pkg5L"))}</label><input id="s_p5" type="number" min="0" max="50" step="1" dir="ltr" style="max-width:140px"></div><div><label for="s_p10">${esc(t("pkg10L"))}</label><input id="s_p10" type="number" min="0" max="50" step="1" dir="ltr" style="max-width:140px"></div></div>
+  <div class="tag" style="margin-top:-6px">${esc(t("pkgSetHelp"))}</div>
   <div><button class="btn sm" id="ssave">${esc(t("saveSet"))}</button></div></form></div></section>`;
   const pi0=payInfo();const KEYS=[...PAYF.instapay,...PAYF.wallet,...PAYF.bank].map(x=>x[0]).concat(["pay_note"]);
-  KEYS.forEach(k=>{const el=$("#s_"+k);if(el)el.value=pi0[k]||""});$("#scomm").value=st.commission_pct??0;$("#s_email").value=st.contact_email||"";$("#s_cwa").value=st.contact_whatsapp||"";$("#s_hold").value=st.payout_hold_hours??24;$("#s_test").checked=!!st.test_join_anytime;
+  KEYS.forEach(k=>{const el=$("#s_"+k);if(el)el.value=pi0[k]||""});$("#scomm").value=st.commission_pct??0;$("#s_email").value=st.contact_email||"";$("#s_cwa").value=st.contact_whatsapp||"";$("#s_hold").value=st.payout_hold_hours??24;$("#s_test").checked=!!st.test_join_anytime;$("#s_p5").value=st.pkg5_pct??5;$("#s_p10").value=st.pkg10_pct??10;
   $("#sf").onsubmit=e=>{e.preventDefault();const c=Math.min(99,Math.max(0,+$("#scomm").value||0));
     const pi={};KEYS.forEach(k=>{const v=($("#s_"+k)?.value||"").trim();if(v)pi[k]=v});
     const legacyBank=PAYF.bank.filter(([k])=>pi[k]).map(([k,l])=>t(l)+": "+pi[k]).join("\n");
-    adminRun($("#ssave"),()=>q(sb.from("settings").update({pay_info:pi,contact_email:$("#s_email").value.trim(),contact_whatsapp:$("#s_cwa").value.trim(),test_join_anytime:$("#s_test").checked,payout_hold_hours:Math.min(168,Math.max(1,Math.round(+$("#s_hold").value||24))),instapay_address:pi.instapay_handle||pi.instapay_phone||"",bank_details:legacyBank,commission_pct:c}).eq("id",1)))};
+    adminRun($("#ssave"),()=>q(sb.from("settings").update({pay_info:pi,contact_email:$("#s_email").value.trim(),contact_whatsapp:$("#s_cwa").value.trim(),test_join_anytime:$("#s_test").checked,pkg5_pct:Math.min(50,Math.max(0,Math.round(+$("#s_p5").value||0))),pkg10_pct:Math.min(50,Math.max(0,Math.round(+$("#s_p10").value||0))),payout_hold_hours:Math.min(168,Math.max(1,Math.round(+$("#s_hold").value||24))),instapay_address:pi.instapay_handle||pi.instapay_phone||"",bank_details:legacyBank,commission_pct:c}).eq("id",1)))};
   $("#app").querySelectorAll("[data-top]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_review_topup",{p_id:btn.dataset.top,p_approve:btn.dataset.ok==="1"})))});
   $("#app").querySelectorAll("[data-wd]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_review_withdrawal",{p_id:btn.dataset.wd,p_paid:btn.dataset.ok==="1"})))});
 }
@@ -1073,6 +1242,10 @@ async function renderInsights(){
   if(view()!=="insights")return;
   drawInsights();
 }
+async function fillInsReviews(){const box=$("#insRev");if(!box)return;
+  try{const l=await q(sb.from("reviews").select("*").eq("tutor_id",uid()).order("created_at",{ascending:false}).limit(100));if(box!==$("#insRev"))return;
+    box.innerHTML=`<div class="ic-h"><div><h3>⭐ ${esc(t("reviewsH"))}</h3><p>${esc(t("revInsSub"))}</p></div></div>`+(l.length?revSummary(l.filter(r=>!r.hidden))+`<div class="revlist">${revsHtml(l,true)}</div>`:`<div class="empty" style="padding:16px">${esc(t("noReviewsT"))}</div>`);
+    wireReplies(box,fillInsReviews)}catch(e){box.querySelector(".spin")?.remove()}}
 function drawInsights(){
   const me=uid(),now=Date.now(),comm=Number(S.settings?.commission_pct||0);
   const bk=(S.bookings||[]).filter(b=>b.tutor_id===me);
@@ -1213,6 +1386,7 @@ function drawInsights(){
 
     <div class="icard span4 nextl">${nxt?`<div class="ic-h"><div><h3>${esc(t("nextH"))}</h3><p>${esc(when(nxt.lesson_at))}</p></div></div><div class="nl-b"><div class="nl-c" id="nlCount">—</div><div>${esc(t("student"))}: <b>${esc(nxt.student_name||"")}</b></div></div><div class="row" style="justify-content:flex-start"><a class="btn sm" href="#bookings" style="text-decoration:none">${esc(t("tLessons"))}</a><a class="btn alt sm" href="#messages/${esc(nxt.student_id)}" style="text-decoration:none">💬 ${esc(t("msgStudent"))}</a></div>`
       :`<div class="ic-h"><div><h3>${esc(t("nextH"))}</h3><p>${esc(t("noNext"))}</p></div></div><p class="tag">${esc(t("noNextTip"))}</p>`}</div>
+    <div class="icard span12" id="insRev"><div class="ic-h"><div><h3>⭐ ${esc(t("reviewsH"))}</h3><p>${esc(t("revInsSub"))}</p></div></div><div class="spin">${esc(t("loading"))}</div></div>
   </div>
   <p class="tag ins-foot">ℹ️ ${esc(t("insNote"))}</p>
   </div></section>`;
@@ -1222,6 +1396,7 @@ function drawInsights(){
     barChart($("#chViews"),viewRows,{int:true,fmt:v=>nf(v),name:t("kViews"),title:t("viewsH"),h:190})};
   draw();
   if(window.__insRO)window.__insRO.disconnect();window.__insRO=new ResizeObserver(()=>{clearTimeout(window.__insRT);window.__insRT=setTimeout(draw,120)});window.__insRO.observe($(".ins-grid"));
+  fillInsReviews();
   $(".ins-range").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{insRange=b.dataset.r;try{localStorage.setItem("darsak-insr",insRange)}catch(e){}drawInsights()});
   $("#goalF").onsubmit=e=>{e.preventDefault();const v=Math.max(0,+$("#goalIn").value||0);try{localStorage.setItem(gKey,String(v))}catch(_){}toast(t("saved"));drawInsights()};
   $(".heat").querySelectorAll("[data-tip]").forEach(c=>{const [nm,n,off]=c.dataset.tip.split("|");const h2=e=>vizTip(`<b>${esc(nm)}</b><div class="tv"><i class="sw1"></i>${esc(t("hBooked"))}<b>${esc(nf(+n))}</b></div><div class="tx">${esc(t(+off?"hIsOffered":"hNotOffered"))}</div>`,e.clientX,e.clientY);
@@ -1281,7 +1456,7 @@ async function renderMessages(){
 }
 // new messages: realtime push + a light check every 20s as a backup
 let msgCh=null,msgChFor=null;
-function msgSubscribe(){const me=uid();if(msgChFor===me)return;
+function msgSubscribe(){notifSubscribe();const me=uid();if(msgChFor===me)return;
   try{if(msgCh)sb.removeChannel(msgCh)}catch(e){}msgCh=null;msgChFor=me;
   if(!me||!(isStudent()||isTutor()))return;
   try{msgCh=sb.channel("inbox-"+me).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"recipient_id=eq."+me},p=>onIncoming(p.new)).subscribe()}catch(e){msgCh=null}}
@@ -1343,14 +1518,16 @@ function renderAccount(){
   const p=S.profile||{};
   const passForm=`<h3 style="margin-top:28px">${esc(t("chPass"))}</h3><form class="f" id="pwf"><div class="two"><div><label for="pw1">${esc(t("newPass"))}</label><input id="pw1" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div>
     <div><label for="pw2">${esc(t("newPass2"))}</label><input id="pw2" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div></div><div><button class="btn sm" id="pws">${esc(t("savePass"))}</button></div></form>`;
+  const notifForm=`<h3 style="margin-top:28px">🔔 ${esc(t("notifsH"))}</h3><label class="agree"><input type="checkbox" id="acNotify"> <span><b>${esc(t("emailNotifyL"))}</b> — ${esc(t("emailNotifyHelp"))}</span></label>`;
+  const wireNotif=()=>{const c=$("#acNotify");c.checked=S.profile?.email_notify!==false;c.onchange=async()=>{c.disabled=true;try{await q(sb.from("profiles").update({email_notify:c.checked}).eq("id",uid()));S.profile.email_notify=c.checked;toast(t("saved"))}catch(err){fail(err);c.checked=!c.checked}c.disabled=false}};
   const wirePass=()=>{$("#pwf").onsubmit=async e=>{e.preventDefault();const a=$("#pw1").value,b=$("#pw2").value;if(a.length<8)return toast(t("passShort"));if(a!==b)return toast(t("passMismatch"));
     const btn=$("#pws");btn.disabled=true;try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;$("#pwf").reset();toast(t("passOk"))}catch(err){fail(err)}btn.disabled=false}};
-  if(isTutor()){$("#app").innerHTML=`<section class="band"><div class="wrap auth"><h2>${esc(t("accH"))}</h2><p class="tag">${esc(t("tutorAcc"))} <a href="#teach">${esc(t("profile"))}</a></p>${passForm}</div></section>`;wirePass();return}
+  if(isTutor()){$("#app").innerHTML=`<section class="band"><div class="wrap auth"><h2>${esc(t("accH"))}</h2><p class="tag">${esc(t("tutorAcc"))} <a href="#teach">${esc(t("profile"))}</a></p>${notifForm}${passForm}</div></section>`;wirePass();wireNotif();return}
   $("#app").innerHTML=`<section class="band"><div class="wrap auth"><h2>${esc(t("accH"))}</h2>
   <form class="f" id="acf"><div><label>${esc(t("photo"))}</label><div class="who"><span id="aPhotoBox"></span><label class="btn alt sm" style="cursor:pointer">${esc(t("changePhoto"))}<input type="file" id="aPhoto" accept="image/*" hidden></label></div></div>
   <div><label for="acn">${esc(t("fullName"))}</label><input id="acn" required maxlength="80"></div>
   <div><label for="acw">${esc(t("wa"))}</label><input id="acw" type="tel" dir="ltr" maxlength="30"></div>
-  <div><button class="btn acc" id="acs">${esc(t("save"))}</button></div></form>${passForm}</div></section>`;wirePass();
+  <div><button class="btn acc" id="acs">${esc(t("save"))}</button></div></form>${notifForm}${passForm}</div></section>`;wirePass();wireNotif();
   $("#acn").value=p.full_name||"";$("#acw").value=p.whatsapp||"";
   const show=()=>{$("#aPhotoBox").innerHTML=avatarHtml(S.profile?.avatar_url,S.profile?.full_name,uid(),"av lg")};show();
   $("#aPhoto").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;toast(t("uploading"));
@@ -1405,6 +1582,7 @@ $("#authBtn").onclick=async()=>{if(uid()){await sb.auth.signOut()}else{location.
 setInterval(()=>{if((view()==="bookings"||view()==="admin")&&uid()&&!$("#modal").classList.contains("on")&&!document.hidden)refresh().catch(()=>{})},60000);
 setInterval(()=>{if(view()==="bookings"&&uid()&&!$("#modal").classList.contains("on"))renderBookings()},30000);
 setInterval(()=>{pollMsgs().catch(()=>{})},20000);
+setInterval(()=>{pollNotifs().catch(()=>{})},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pollMsgs().catch(()=>{})});
 window.addEventListener("hashchange",async()=>{window.scrollTo(0,0);closeM();if(["wallet","bookings","admin","money"].includes(view())&&uid()){await loadAll()}render()});
 
