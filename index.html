@@ -6,7 +6,7 @@
 <title>Darsak | درسك</title>
 <meta name="description" content="Online one-to-one tutoring for any subject, in Arabic and English.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#7a1f2b">
+<meta name="theme-color" content="#a33446">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 <header class="top">
@@ -23,11 +23,12 @@
   <nav id="nav"></nav>
   <div class="who-me"><span id="meName"></span><button class="btn alt sm" id="langBtn">English</button><button class="btn alt sm" id="authBtn" hidden></button></div>
 </header>
-<main id="app"><div class="spin">…</div></main>
+<div id="loadbar" aria-hidden="true"></div>
+<main id="app"><div class="spin"><span class="spinner"></span></div></main>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="app.js?v=31"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>
