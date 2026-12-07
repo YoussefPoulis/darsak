@@ -40,7 +40,7 @@ const page = ({ title, desc, canon, body, ld, img }) => `<!doctype html><html la
 <style>${CSS}</style></head><body><header><a class="logo" href="${SITE}"><i>د</i>Darsak · درسك</a><a href="${SITE}teacher/">All teachers</a></header><main>${body}</main><footer>© ${new Date().getFullYear()} Darsak · <a href="${SITE}">${esc(SITE.replace(/^https?:\/\//, ""))}</a></footer></body></html>`;
 const run = async () => {
   if (!URL_ || !KEY) throw new Error("config.js has no Supabase URL/key");
-  const tutors = await get("tutors?status=eq.live&select=id,name,headline,bio,subjects,languages,price,country,photo_url,video_url,verified,created_at&order=created_at.desc");
+  const tutors = await get("tutors?status=eq.live&is_demo=is.false&select=id,name,headline,bio,subjects,languages,price,country,photo_url,video_url,verified,created_at&order=created_at.desc");
   const ratings = {}; (await rpc("tutor_ratings")).forEach(r => ratings[r.tutor_id] = { avg: +r.avg_rating, n: +r.n });
   const outDir = path.join(ROOT, "teacher");
   fs.rmSync(outDir, { recursive: true, force: true }); fs.mkdirSync(outDir, { recursive: true });
