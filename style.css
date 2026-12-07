@@ -986,3 +986,8 @@ details.acc .acc-b>.list:first-child,details.acc .acc-b>p:first-child{margin-top
 .avpre .chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .avpre .chip .ic,.avpre .chip svg{width:15px;height:15px}
 .avpre .agree{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.iconbtn.off{opacity:.45;cursor:not-allowed}
+.phonef{display:flex;gap:6px;align-items:stretch}
+.phonef .cc{flex:0 0 auto;width:132px;min-width:0;padding-inline:8px;text-overflow:ellipsis}
+.phonef input{flex:1;min-width:0}
+.reason{color:var(--bad);font-weight:600}
