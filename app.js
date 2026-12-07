@@ -195,7 +195,7 @@ const colorOf=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>
 const https=u=>/^https:\/\/\S+$/.test(u||"");
 const money=n=>(Math.round(Number(n||0)*100)/100).toLocaleString(LOC[lang])+" "+t("cur");
 const FXC=["EGP","SAR","AED","USD"];
-const autoCur=()=>{const c=S.profile?.country;return c==="Saudi Arabia"?"SAR":c==="UAE"?"AED":"EGP"};
+const autoCur=()=>{const c=S.profile?.country;return c==="Saudi Arabia"?"SAR":c==="UAE"?"AED":["Kuwait","Qatar","Bahrain","Oman"].includes(c)?"USD":"EGP"};
 const dispCur=()=>{let c=null;try{c=localStorage.getItem("darsak-cur")}catch(e){}return FXC.includes(c)?c:autoCur()};
 const fxRate=c=>{const L=S.fxLive&&S.fxLive[c];if(L>0)return L;const a=(S.pub?.fx||{})[c];return +a>0?+a:null}; // EGP for 1 unit
 const approx=n=>{const c=dispCur();if(c==="EGP")return"";const r=fxRate(c);if(!r||!(+n>0))return"";
