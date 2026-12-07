@@ -79,18 +79,18 @@ const ctryName=n=>{const c=ctryOf(n);if(!c)return n||"";if(lang==="ar"&&c[2])ret
 const ctrySorted=()=>{const co=(()=>{try{return new Intl.Collator(LOC[lang]||"en")}catch(e){return null}})();return CTRY.filter(c=>c[1]).map(c=>[c,ctryName(c[0])]).sort((a,b)=>co?co.compare(a[1],b[1]):a[1].localeCompare(b[1])).map(x=>x[0])};
 const ctryOptions=(sel,withOther)=>ctrySorted().map(c=>`<option value="${esc(c[0])}"${c[0]===sel?" selected":""}>${esc(ctryName(c[0]))}</option>`).join("")+(withOther?`<option value="Other"${sel==="Other"?" selected":""}>${esc(ctryName("Other"))}</option>`:"");
 const flagImg=(n,cls="flag")=>{const c=ctryOf(n);return c&&c[1]?`<img class="${cls}" src="https://flagcdn.com/w40/${c[1]}.png" srcset="https://flagcdn.com/w80/${c[1]}.png 2x" width="20" height="15" alt="" title="${esc(ctryName(n))}" loading="lazy">`:""};
-const COLORS=["#a33446","#c2410c","#7c3aed","#0369a1","#b45309","#be123c","#15803d","#4338ca"];
+const COLORS=["#b5475b","#c2410c","#7c3aed","#0369a1","#b45309","#be123c","#15803d","#4338ca"];
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LANGLIST=[["ar","العربية","Arabic"],["en","English","English"],["fr","Français","French"],["de","Deutsch","German"],["tr","Türkçe","Turkish"],["es","Español","Spanish"],["pt","Português","Portuguese"],["ru","Русский","Russian"],["zh","中文","Chinese"],["ja","日本語","Japanese"],["hi","हिन्दी","Hindi"],["bn","বাংলা","Bengali"],["ur","اردو","Urdu"],["fa","فارسی","Persian"],["id","Bahasa Indonesia","Indonesian"]];
 // only languages whose pack is published are offered
-const LANGS_READY=["ar","en","fr","de","tr"];{const all=LANGLIST.splice(0);LANGLIST.push(...all.filter(x=>LANGS_READY.includes(x[0])))}
+const LANGS_READY=["ar","en","fr","de","tr","es"];{const all=LANGLIST.splice(0);LANGLIST.push(...all.filter(x=>LANGS_READY.includes(x[0])))}
 const RTL=["ar","ur","fa"];const isRTL=l=>RTL.includes(l||lang);
 const LOC={ar:"ar-EG",en:"en-GB",fr:"fr-FR",de:"de-DE",tr:"tr-TR",es:"es-ES",pt:"pt-BR",ru:"ru-RU",zh:"zh-CN",ja:"ja-JP",hi:"hi-IN",bn:"bn-BD",ur:"ur-PK",fa:"fa-IR",id:"id-ID"};
 let lang="ar";try{lang=localStorage.getItem("darsak-lang")||"ar"}catch(e){}if(!LANGLIST.some(x=>x[0]===lang))lang="ar";
 const XL=()=>(window.DARSAK_I18N||{})[lang]||null;
-const LANG_V="32";
+const LANG_V="33";
 function langReady(l){return l==="ar"||l==="en"||!!(window.DARSAK_I18N||{})[l]}
 function loadLang(l){return new Promise(res=>{if(langReady(l))return res(true);const sc=document.createElement("script");sc.src="i18n/"+l+".js?v="+LANG_V;sc.onload=()=>res(true);sc.onerror=()=>res(false);document.head.appendChild(sc)})}
 function applyLangPack(l){const P=(window.DARSAK_I18N||{})[l];if(!P)return;T[l]=Object.assign({},T.en,P.t||{});if(P.days)DAYS[l]=P.days}
@@ -218,7 +218,7 @@ const approx=n=>{const c=dispCur();if(c==="EGP")return"";const r=fxRate(c);if(!r
   let v;try{const x=+n/r;v=new Intl.NumberFormat(LOC[lang],{style:"currency",currency:c,minimumFractionDigits:0,maximumFractionDigits:x<10?2:x<100?1:0}).format(x)}catch(e){v=(+n/r).toFixed(1)+" "+c}return"≈ "+v};
 const moneyX=n=>{const a=approx(n);return money(n)+(a?" ("+a+")":"")};
 async function loadFx(){try{const c=JSON.parse(localStorage.getItem("darsak-fx")||"null");if(c&&Date.now()-c.t<12*3600e3){S.fxLive=c.r;return}}catch(e){}
-  try{const r=await fetch("https://open.er-api.com/v6/latest/EGP").then(x=>x.json());if(r&&r.rates){const o={};FXC.forEach(k=>{if(k!=="EGP"&&r.rates[k]>0)o[k]=1/r.rates[k]});S.fxLive=o;try{localStorage.setItem("darsak-fx",JSON.stringify({t:Date.now(),r:o}))}catch(e){}if(dispCur()!=="EGP")render()}}catch(e){}}
+  try{const r=await ldWrap(fetch("https://open.er-api.com/v6/latest/EGP").then(x=>x.json()));if(r&&r.rates){const o={};FXC.forEach(k=>{if(k!=="EGP"&&r.rates[k]>0)o[k]=1/r.rates[k]});S.fxLive=o;try{localStorage.setItem("darsak-fx",JSON.stringify({t:Date.now(),r:o}))}catch(e){}if(dispCur()!=="EGP")render()}}catch(e){}}
 const when=iso=>{try{return new Date(iso).toLocaleString(LOC[lang],{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",...(sameTZ()?{}:{timeZoneName:"short"})})}catch(e){return iso}};
 const tzNote=()=>`<div class="tznote">${ii("globe")}${esc(sameTZ()?t("tzEgypt"):t("tzYours").replace("{z}",tzLabel()))}</div>`;
 const day=iso=>{try{return new Date(iso).toLocaleDateString(LOC[lang],{day:"numeric",month:"short",year:"numeric"})}catch(e){return iso}};
@@ -254,13 +254,20 @@ let sb=null;
 // loading: a thin bar at the top while anything loads, and a spinner on the button you pressed
 const LD={n:0,t:null,btn:null,at:0};
 document.addEventListener("click",e=>{const b=e.target.closest("button,.btn");if(b){LD.btn=b;LD.at=Date.now()}},true);
-document.addEventListener("submit",e=>{const b=e.submitter||e.target.querySelector("button[type=submit],button:not([type])");if(b){LD.btn=b;LD.at=Date.now()}},true);
-function ldStart(){LD.n++;if(LD.n===1){clearTimeout(LD.t);LD.t=setTimeout(()=>{if(LD.n>0)document.body.classList.add("loading")},180);
+// sending any form (log in, sign up, top-up, profile…): spinner on its button and the top bar right away
+function ldBusyNow(b){if(!b||!b.isConnected)return;b.classList.add("busy");b.setAttribute("aria-busy","true");LD.cur=b;document.body.classList.add("loading");
+  clearTimeout(LD.k);const chk=()=>{if(LD.n>0){LD.k=setTimeout(chk,300);return}document.body.classList.remove("loading");b.classList.remove("busy");b.removeAttribute("aria-busy");if(LD.cur===b)LD.cur=null};LD.k=setTimeout(chk,700)}
+document.addEventListener("submit",e=>{const b=e.submitter||e.target.querySelector("button[type=submit],button:not([type])");if(b){LD.btn=b;LD.at=Date.now();setTimeout(()=>{if(!e.target.isConnected)return;ldBusyNow(b)},0)}},true);
+function ldStart(){LD.n++;if(LD.n===1){clearTimeout(LD.t);LD.t=setTimeout(()=>{if(LD.n>0){document.body.classList.add("loading");LD.shown=Date.now()}},120);
     const b=LD.btn;if(b&&Date.now()-LD.at<700&&b.isConnected&&!b.closest(".ddm,header,#bview,.pager,.chips,.seg2")){b.classList.add("busy");b.setAttribute("aria-busy","true");LD.cur=b}}}
-function ldEnd(){LD.n=Math.max(0,LD.n-1);if(!LD.n){clearTimeout(LD.t);document.body.classList.remove("loading");if(LD.cur){LD.cur.classList.remove("busy");LD.cur.removeAttribute("aria-busy");LD.cur=null}}}
-window.addEventListener("hashchange",()=>{LD.at=Date.now();LD.btn=null},true);
+function ldEnd(){LD.n=Math.max(0,LD.n-1);if(!LD.n&&document.body.classList.contains("loading")&&Date.now()-(LD.shown||0)<400){LD.n++;setTimeout(ldEnd,400-(Date.now()-(LD.shown||0)));return}if(!LD.n){clearTimeout(LD.t);document.body.classList.remove("loading");if(LD.cur){LD.cur.classList.remove("busy");LD.cur.removeAttribute("aria-busy");LD.cur=null}}}
+window.addEventListener("hashchange",()=>{LD.at=Date.now();LD.btn=null;ldPulse()},true);
+function ldPulse(ms=450){ldStart();setTimeout(ldEnd,ms)}
 // only what the person started shows the bar (first load, a click, a page change) — not background checks
-const ldFetch=(...a)=>{let first=true;try{first=!S.loaded}catch(e){}const live=first||Date.now()-LD.at<1500;if(!live)return fetch(...a);ldStart();return fetch(...a).finally(ldEnd)};
+// every request counts; the bar only appears if something takes longer than a quarter of a second, so quick checks don't flicker
+const ldFetch=(...a)=>{ldStart();return fetch(...a).finally(ldEnd)};
+// also for things that don't go through Supabase (exchange rates, the help assistant, pictures in chat)
+const ldWrap=p=>{ldStart();return Promise.resolve(p).finally(ldEnd)};
 try{if(cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("YOUR-PROJECT"))sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{global:{fetch:ldFetch},...(cfg.PER_TAB_LOGIN&&!(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)&&navigator.standalone!==true?{auth:{storage:window.sessionStorage,storageKey:"darsak-auth-tab"}}:{})})}catch(e){console.error(e)}
 
 const PUB=(cfg.SUPABASE_URL||"")+"/storage/v1/object/public/";
@@ -514,7 +521,7 @@ function chrome(){
   $("#nav").innerHTML=items.map(x=>x.g?`<div class="dd"><button type="button" class="ddb${x.items.some(y=>y.k===v)?" on":""}" aria-haspopup="true" aria-expanded="false">${esc(t(x.g))}${grpBadge(x)}${ic("chevDown","ddc")}</button><div class="ddm" role="menu">${x.items.map(link).join("")}</div></div>`:link(x)).join("");
   {let mb=$("#menuBtn");if(!mb){mb=document.createElement("button");mb.id="menuBtn";mb.type="button";mb.className="iconbtn hb menub";mb.onclick=e=>{e.stopPropagation();const o=!$("header.top").classList.contains("navopen");ddClose();$("header.top").classList.toggle("navopen",o);mb.setAttribute("aria-expanded",o)};$("#nav").before(mb)}
     mb.innerHTML=ic("menu");mb.setAttribute("aria-label",t("menuL"));mb.setAttribute("aria-expanded",$("header.top").classList.contains("navopen"))}
-  if(!$("#setBtn")){const a=document.createElement("a");a.id="setBtn";a.className="iconbtn hb";a.href="#settings";a.innerHTML=ic("gear");$("#langBtn").before(a)}$("#setBtn").title=t("settingsH");$("#setBtn").setAttribute("aria-label",t("settingsH"));$("#setBtn").classList.toggle("on",v==="settings");
+  if(!$("#setBtn")){const a=document.createElement("a");a.id="setBtn";a.className="iconbtn hb";a.href="#settings";a.innerHTML=ic("gear");$("#langBtn").before(a)}$("#setBtn").hidden=!!uid(); /* logged in: Settings is in the account menu */$("#setBtn").title=t("settingsH");$("#setBtn").setAttribute("aria-label",t("settingsH"));$("#setBtn").classList.toggle("on",v==="settings");
   supBtn();
   document.title=(role()?t("role_"+role())+" · ":"")+t("brand");
   const ab=$("#authBtn");ab.hidden=!sb||!!uid();ab.textContent=t("login");
@@ -571,7 +578,7 @@ function wireLangCards(root){root.querySelectorAll("[data-setlang]").forEach(b=>
 function openLangSheet(){sheetOpen(`<h3 style="margin-top:0">${ii("globe")}${esc(t("languageL"))}</h3>${langCards()}<p class="tag" style="margin:12px 0 0">${esc(t("langNote"))}</p>`);wireLangCards($("#sheet"))}
 let theme="auto";try{theme=localStorage.getItem("darsak-theme")||"auto"}catch(e){}
 function applyTheme(){const r=document.documentElement;if(theme==="light"||theme==="dark")r.dataset.theme=theme;else delete r.dataset.theme;
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=(theme==="dark"||(theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))?"#211819":"#a33446"}
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=(theme==="dark"||(theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))?"#262022":"#b5475b"}
 applyTheme();
 function renderSettings(){
   $("#app").innerHTML=`<section class="band"><div class="wrap" style="max-width:860px"><h2>${esc(t("settingsH"))}</h2>
