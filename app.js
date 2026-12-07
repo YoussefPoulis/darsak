@@ -84,7 +84,7 @@ const LANGLIST=[["ar","العربية","Arabic"],["en","English","English"],["fr
 const LOC={ar:"ar-EG",en:"en-GB",fr:"fr-FR",de:"de-DE",tr:"tr-TR"};
 let lang="ar";try{lang=localStorage.getItem("darsak-lang")||"ar"}catch(e){}if(!LANGLIST.some(x=>x[0]===lang))lang="ar";
 const XL=()=>(window.DARSAK_I18N||{})[lang]||null;
-const LANG_V="29";
+const LANG_V="30";
 function langReady(l){return l==="ar"||l==="en"||!!(window.DARSAK_I18N||{})[l]}
 function loadLang(l){return new Promise(res=>{if(langReady(l))return res(true);const sc=document.createElement("script");sc.src="i18n/"+l+".js?v="+LANG_V;sc.onload=()=>res(true);sc.onerror=()=>res(false);document.head.appendChild(sc)})}
 function applyLangPack(l){const P=(window.DARSAK_I18N||{})[l];if(!P)return;T[l]=Object.assign({},T.en,P.t||{});if(P.days)DAYS[l]=P.days}
@@ -154,6 +154,9 @@ Object.assign(T.en,{"freeL": "Free", "freeTrialL": "Free trial", "freeTrialCard"
 Object.assign(T.ar,{"freeL": "مجانًا", "freeTrialL": "درس تجريبي مجاني", "freeTrialCard": "أول درس تجريبي مجانًا · 25 دقيقة", "freeTrialSub": "أول درس تجريبي لك على درسك مجاني: {m} دقيقة مع هذا المدرّس. بعده، الدرس التجريبي مع أي مدرّس آخر بنصف السعر ({p}).", "freeTrialTutorNote": "درس تجريبي مجاني: أول درس للطالب على درسك (بدون رسوم).", "heroFree": "أول درس تجريبي لك على درسك مدته 25 دقيقة", "trustFree": "أول درس تجريبي مجانًا", "how2F": "اختر الوقت المناسب لك، حتى 4:30. أول درس تجريبي لك مجاني.", "freeTrialAdminL": "أول درس تجريبي مجاني لكل طالب", "freeTrialAdminHelp": "كل حساب طالب يحصل على درس تجريبي واحد مجاني مدته 25 دقيقة؛ الدروس التجريبية بعده (مع مدرّسين آخرين) بنصف السعر", "myCountryL": "دولتك", "ctryNone": "أفضّل عدم الذكر", "showCountryL": "أظهر دولتي وعلمها لمدرّسيّ", "gS3D": "أول درس تجريبي لك على درسك مجاني (25 دقيقة). بعد ذلك، أول درس مع كل مدرّس جديد هو درس تجريبي مدته 25 دقيقة بنصف السعر. اختر وقتًا متاحًا في التقويم (يمكن بدء الدروس كل 30 دقيقة، مثل 4:30) ثم أكّد.", "faq_q5a": "أول درس مع كل مدرّس هو درس تجريبي مدته 25 دقيقة لتتعرف على المدرّس قبل حجز دروس كاملة مدتها 50 دقيقة. أول درس تجريبي لك على درسك مجاني، والدروس التجريبية بعده مع مدرّسين آخرين بنصف السعر.", "faq_q12a": "رسوم الدروس التجريبية تذهب إلى درسك مقابل جلب الطلاب إليك؛ وأول درس تجريبي للطالب على درسك مجاني فلا يدفع أحد مقابله. كل درس بعد التجريبي تحصل على أجره كالمعتاد."});
 Object.assign(T.en,{"pjReady": "Ready to join?", "pjWith": "Lesson with {n}", "pjHint": "Check your camera and microphone, then join. You can turn them on or off any time during the lesson.", "micOn": "Microphone on", "micOffL": "Microphone off", "camOn": "Camera on", "camOffL": "Camera off", "pjNoCam": "Camera not available", "pjCamOff": "Camera is off", "pjDevErr": "We couldn't open your camera. Allow camera and microphone in your browser, or join without them.", "retryL": "Try again"});
 Object.assign(T.ar,{"pjReady": "جاهز للدخول؟", "pjWith": "درس مع {n}", "pjHint": "تأكد من الكاميرا والميكروفون ثم ادخل. يمكنك تشغيلهما أو إيقافهما في أي وقت أثناء الدرس.", "micOn": "الميكروفون يعمل", "micOffL": "الميكروفون مغلق", "camOn": "الكاميرا تعمل", "camOffL": "الكاميرا مغلقة", "pjNoCam": "الكاميرا غير متاحة", "pjCamOff": "الكاميرا مغلقة", "pjDevErr": "لم نتمكن من فتح الكاميرا. اسمح بالكاميرا والميكروفون في المتصفح، أو ادخل بدونهما.", "retryL": "حاول مرة أخرى"});
+Object.assign(T.en,{"phoneForFree": "Your phone number (needed for the free trial)", "phoneForFreeHelp": "One free trial per phone number. Teachers never see your number.", "phoneBad": "Please enter a valid phone number.", "phoneUsedT": "This phone number already had a free trial, so this trial is half price.", "promoApplies": "Code {c}: {p}% off this lesson (−{x}) is applied when you book.", "shareL": "Share this teacher", "linkCopied": "Link copied", "favAdd": "Add to my teachers", "favRemove": "Remove from my teachers", "favAdded": "Saved to My teachers", "favRemoved": "Removed from My teachers", "myTeachersNav": "My teachers", "favH": "Favourites", "favNone": "No favourites yet. Tap the heart on a teacher's card to save them here.", "pastTeachersH": "Teachers you've had lessons with", "offH": "Days off", "offSub": "Block single dates (holidays, travel). Your weekly hours stay the same; students can't book on these days.", "offPick": "Pick a date", "offAddB": "Add day off", "offClash": "{n} lesson(s) already booked — cancel or move them", "offNone": "No days off.", "offSave": "Save days off", "offSaved": "Days off saved.", "dashNav": "Dashboard", "dStudents": "Students", "dTeachers": "Teachers", "dPending": "{n} waiting for approval", "dLessons": "Lessons done", "dUpcoming": "Upcoming lessons", "dIncome": "Darsak income", "dPromo": "Promo codes cost", "dSignups": "Sign-ups", "dPerWeek": "per week", "dPerDay": "per day", "dBookings": "Bookings", "dBooked": "booked", "dTrials": "trials", "dCancelled": "cancelled", "dIncomeSub": "Commission and trial fees from completed lessons, minus promo discounts.", "dIncomeK": "Income", "dTop": "Top teachers", "dRevenue": "Lesson value", "dNoLessons": "No completed lessons in this period.", "promoH": "Promo code", "promoSub": "Have a code? Enter it to get balance or a discount on your next lesson.", "promoPh": "e.g. WELCOME50", "promoApply": "Apply", "promoWaiting": "Code {c}: {p}% off your next paid lesson (max {m}) — applied automatically when you book.", "promoCredited": "{x} added to your balance", "promoUsed": "discount used (−{x})", "promoOkCredit": "{x} added to your balance", "promoOkDisc": "{p}% off your next lesson — it's applied when you book", "promoAdminH": "Promo codes", "promoAdminSub": "Create codes that add balance or give a discount on the student's next paid lesson. Darsak pays the discount; teachers are paid as usual.", "promoCodeL": "Code", "promoTypeL": "Type", "promoTCredit": "Add balance", "promoTDisc": "Discount on next lesson", "promoAmtL": "Amount (EGP)", "promoPctL": "Discount (%)", "promoMaxL": "Max discount (EGP)", "promoUsesL": "Max number of uses", "promoExpL": "Valid until", "promoNoteL": "Note (only you see it)", "promoCreate": "Create code", "promoOn": "Active", "promoOff": "Stopped", "promoUsedN": "used {n} / {m}", "promoUntil": "until", "promoStop": "Stop", "promoStart": "Turn on", "promoNone": "No promo codes yet.", "promoCreated": "Promo code created", "promoKCredit": "adds {x}", "promoKDisc": "{p}% off next lesson (max {m})", "fxAdminL": "Exchange rates for showing prices", "fxAdminHelp": "Used only if the live rate can't be loaded. Students still pay in EGP.", "curL": "Show prices in", "curNote": "Prices are shown approximately in this currency. You always pay in EGP.", "attachFile": "Send a photo or file", "emojiL": "Emoji", "fileType2": "You can send photos, PDF, Word, PowerPoint, Excel or text files.", "fileBig": "This file is larger than 10 MB.", "vcWaiting": "Waiting for {n} to join…", "vcOther": "the other person", "vcNet": "Connection", "vcStopShare": "Stop sharing", "vcShare": "Share screen", "vcConnecting": "Connecting…", "vcCamOffOther": "{n}'s camera is off", "vcJoined": "{n} joined", "vcLeft": "{n} left the lesson", "vcNetLow": "Your connection is weak. Turning your camera off can help.", "vcNoShare": "Screen sharing isn't supported on this device.", "k_promo_credit": "Promo code", "k_promo_discount": "Promo discount", "k_promo_reversal": "Promo discount returned"});
+Object.assign(T.ar,{"phoneForFree": "رقم هاتفك (مطلوب للدرس التجريبي المجاني)", "phoneForFreeHelp": "درس تجريبي مجاني واحد لكل رقم هاتف. المدرّسون لا يرون رقمك أبدًا.", "phoneBad": "اكتب رقم هاتف صحيح.", "phoneUsedT": "هذا الرقم حصل على درس تجريبي مجاني من قبل، لذلك هذا الدرس التجريبي بنصف السعر.", "promoApplies": "الكود {c}: خصم {p}% على هذا الدرس (−{x}) يُطبق عند الحجز.", "shareL": "مشاركة هذا المدرّس", "linkCopied": "تم نسخ الرابط", "favAdd": "أضف إلى مدرّسيّ", "favRemove": "إزالة من مدرّسيّ", "favAdded": "تم الحفظ في «مدرّسيّ»", "favRemoved": "تمت الإزالة من «مدرّسيّ»", "myTeachersNav": "مدرّسيّ", "favH": "المفضلون", "favNone": "لا يوجد مفضلون بعد. اضغط على القلب في بطاقة المدرّس لحفظه هنا.", "pastTeachersH": "مدرّسون أخذت معهم دروسًا", "offH": "أيام الإجازة", "offSub": "اقفل تواريخ معينة (إجازة أو سفر). تبقى مواعيدك الأسبوعية كما هي، ولا يمكن للطلاب الحجز في هذه الأيام.", "offPick": "اختر تاريخًا", "offAddB": "أضف يوم إجازة", "offClash": "يوجد {n} درس محجوز — ألغِه أو انقله", "offNone": "لا توجد أيام إجازة.", "offSave": "حفظ أيام الإجازة", "offSaved": "تم حفظ أيام الإجازة.", "dashNav": "لوحة المتابعة", "dStudents": "الطلاب", "dTeachers": "المدرّسون", "dPending": "{n} بانتظار الموافقة", "dLessons": "الدروس المكتملة", "dUpcoming": "الدروس القادمة", "dIncome": "دخل درسك", "dPromo": "تكلفة أكواد الخصم", "dSignups": "التسجيلات", "dPerWeek": "أسبوعيًا", "dPerDay": "يوميًا", "dBookings": "الحجوزات", "dBooked": "محجوز", "dTrials": "تجريبي", "dCancelled": "ملغي", "dIncomeSub": "العمولة ورسوم الدروس التجريبية من الدروس المكتملة، بعد خصم أكواد الخصم.", "dIncomeK": "الدخل", "dTop": "أفضل المدرّسين", "dRevenue": "قيمة الدروس", "dNoLessons": "لا توجد دروس مكتملة في هذه الفترة.", "promoH": "كود خصم", "promoSub": "عندك كود؟ اكتبه لتحصل على رصيد أو خصم على درسك القادم.", "promoPh": "مثال: WELCOME50", "promoApply": "تطبيق", "promoWaiting": "الكود {c}: خصم {p}% على درسك المدفوع القادم (حتى {m}) — يُطبق تلقائيًا عند الحجز.", "promoCredited": "أُضيف {x} إلى رصيدك", "promoUsed": "تم استخدام الخصم (−{x})", "promoOkCredit": "أُضيف {x} إلى رصيدك", "promoOkDisc": "خصم {p}% على درسك القادم — يُطبق عند الحجز", "promoAdminH": "أكواد الخصم", "promoAdminSub": "أنشئ أكوادًا تضيف رصيدًا أو تعطي خصمًا على الدرس المدفوع القادم للطالب. درسك يتحمل الخصم، والمدرّس يأخذ أجره كاملًا.", "promoCodeL": "الكود", "promoTypeL": "النوع", "promoTCredit": "إضافة رصيد", "promoTDisc": "خصم على الدرس القادم", "promoAmtL": "المبلغ (ج.م)", "promoPctL": "الخصم (%)", "promoMaxL": "أقصى خصم (ج.م)", "promoUsesL": "أقصى عدد استخدامات", "promoExpL": "صالح حتى", "promoNoteL": "ملاحظة (تظهر لك فقط)", "promoCreate": "إنشاء الكود", "promoOn": "مفعّل", "promoOff": "متوقف", "promoUsedN": "استُخدم {n} / {m}", "promoUntil": "حتى", "promoStop": "إيقاف", "promoStart": "تشغيل", "promoNone": "لا توجد أكواد بعد.", "promoCreated": "تم إنشاء الكود", "promoKCredit": "يضيف {x}", "promoKDisc": "خصم {p}% على الدرس القادم (حتى {m})", "fxAdminL": "أسعار الصرف لعرض الأسعار", "fxAdminHelp": "تُستخدم فقط إذا تعذّر تحميل السعر المباشر. يدفع الطلاب دائمًا بالجنيه.", "curL": "عرض الأسعار بـ", "curNote": "تُعرض الأسعار تقريبيًا بهذه العملة، والدفع دائمًا بالجنيه المصري.", "attachFile": "إرسال صورة أو ملف", "emojiL": "إيموجي", "fileType2": "يمكنك إرسال صور أو ملفات PDF أو Word أو PowerPoint أو Excel أو نصية.", "fileBig": "الملف أكبر من 10 ميجابايت.", "vcWaiting": "بانتظار دخول {n}…", "vcOther": "الطرف الآخر", "vcNet": "الاتصال", "vcStopShare": "إيقاف المشاركة", "vcShare": "مشاركة الشاشة", "vcConnecting": "جارٍ الاتصال…", "vcCamOffOther": "كاميرا {n} مغلقة", "vcJoined": "دخل {n}", "vcLeft": "خرج {n} من الدرس", "vcNetLow": "اتصالك ضعيف. إغلاق الكاميرا قد يساعد.", "vcNoShare": "مشاركة الشاشة غير مدعومة على هذا الجهاز.", "k_promo_credit": "كود خصم", "k_promo_discount": "خصم بكود", "k_promo_reversal": "استرجاع خصم الكود"});
+Object.assign(T.en,{uploadingFile:"Sending file\u2026"});Object.assign(T.ar,{uploadingFile:"جارٍ إرسال الملف…"});
 const t=k=>(T[lang]||T.en)[k]||T.en[k]||k;
 const L=()=>lang==="ar"?2:1;
 const DNr=(type)=>{try{return new Intl.DisplayNames([LOC[lang]||"en"],{type})}catch(e){return null}};
@@ -171,14 +174,14 @@ const cairoAt=(ymdS,hhmm)=>{const [y,m,d]=ymdS.split("-").map(Number),[h,mi]=Str
 const cairoYmd=ms=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:CAIRO,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms))}catch(e){return new Date(ms).toISOString().slice(0,10)}};
 const tzLabel=()=>{try{const n=new Intl.DateTimeFormat(LOC[lang],{timeZoneName:"long"}).formatToParts(new Date()).find(x=>x.type==="timeZoneName");return n?n.value:myTZ}catch(e){return myTZ}};
 // next Cairo dates for a weekly slot: [{date:"YYYY-MM-DD", at:ms}]
-function slotDates(slot,n=4,minAhead=0){const [dI,hm0]=String(slot).split("-");const out=[];const today=cairoYmd(Date.now());const [y,m,d]=today.split("-").map(Number);
-  for(let i=0;i<28&&out.length<n;i++){const dt=new Date(Date.UTC(y,m-1,d+i));if((dt.getUTCDay()+1)%7!==+dI)continue;const ds=dt.toISOString().slice(0,10);const at=cairoAt(ds,hm0);if(at>Date.now()+minAhead)out.push({date:ds,at})}return out}
+function slotDates(slot,n=4,minAhead=0,off){const [dI,hm0]=String(slot).split("-");const out=[];const today=cairoYmd(Date.now());const [y,m,d]=today.split("-").map(Number);
+  for(let i=0;i<28&&out.length<n;i++){const dt=new Date(Date.UTC(y,m-1,d+i));if((dt.getUTCDay()+1)%7!==+dI)continue;const ds=dt.toISOString().slice(0,10);if(off&&off.includes(ds))continue;const at=cairoAt(ds,hm0);if(at>Date.now()+minAhead)out.push({date:ds,at})}return out}
 const localSlot=s=>{const nx=slotDates(s,1)[0];if(!nx||sameTZ())return slotName(s);const d=new Date(nx.at);
   return d.toLocaleDateString(LOC[lang],{weekday:"short"})+" "+d.toLocaleTimeString(LOC[lang],{hour:"2-digit",minute:"2-digit"})};
 const TRIAL_MIN=25;
 const trialPrice=p=>Math.round(+p/2*100)/100;
 const freeTrialOn=()=>(S.settings?.free_first_trial??S.pub?.free_first_trial)!==false;
-const freeTrialLeft=()=>freeTrialOn()&&(!uid()||(isStudent()&&!(S.bookings||[]).some(b=>b.student_id===uid()&&b.kind==="trial"&&b.status!=="cancelled")));
+const freeTrialLeft=()=>freeTrialOn()&&(!uid()||(isStudent()&&(S.ft?(S.ft==="available"||S.ft==="need_phone"):!(S.bookings||[]).some(b=>b.student_id===uid()&&b.kind==="trial"&&b.status!=="cancelled"))));
 const trialCost=p=>freeTrialLeft()?0:trialPrice(p);
 const trialCardTxt=p=>freeTrialLeft()?t("freeTrialCard"):t("trialCard").replace("{p}",money(trialPrice(p)));
 const isTrialFor=tid=>isStudent()&&!(S.bookings||[]).some(b=>b.tutor_id===tid&&b.student_id===uid()&&b.status!=="cancelled");
@@ -191,6 +194,15 @@ const ini=n=>String(n||"?").trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("")
 const colorOf=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
 const https=u=>/^https:\/\/\S+$/.test(u||"");
 const money=n=>(Math.round(Number(n||0)*100)/100).toLocaleString(LOC[lang])+" "+t("cur");
+const FXC=["EGP","SAR","AED","USD"];
+const autoCur=()=>{const c=S.profile?.country;return c==="Saudi Arabia"?"SAR":c==="UAE"?"AED":"EGP"};
+const dispCur=()=>{let c=null;try{c=localStorage.getItem("darsak-cur")}catch(e){}return FXC.includes(c)?c:autoCur()};
+const fxRate=c=>{const L=S.fxLive&&S.fxLive[c];if(L>0)return L;const a=(S.pub?.fx||{})[c];return +a>0?+a:null}; // EGP for 1 unit
+const approx=n=>{const c=dispCur();if(c==="EGP")return"";const r=fxRate(c);if(!r||!(+n>0))return"";
+  let v;try{v=new Intl.NumberFormat(LOC[lang],{style:"currency",currency:c,maximumFractionDigits:+n/r<20?1:0}).format(+n/r)}catch(e){v=(+n/r).toFixed(1)+" "+c}return"≈ "+v};
+const moneyX=n=>{const a=approx(n);return money(n)+(a?" ("+a+")":"")};
+async function loadFx(){try{const c=JSON.parse(localStorage.getItem("darsak-fx")||"null");if(c&&Date.now()-c.t<12*3600e3){S.fxLive=c.r;return}}catch(e){}
+  try{const r=await fetch("https://open.er-api.com/v6/latest/EGP").then(x=>x.json());if(r&&r.rates){const o={};FXC.forEach(k=>{if(k!=="EGP"&&r.rates[k]>0)o[k]=1/r.rates[k]});S.fxLive=o;try{localStorage.setItem("darsak-fx",JSON.stringify({t:Date.now(),r:o}))}catch(e){}if(dispCur()!=="EGP")render()}}catch(e){}}
 const when=iso=>{try{return new Date(iso).toLocaleString(LOC[lang],{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",...(sameTZ()?{}:{timeZoneName:"short"})})}catch(e){return iso}};
 const tzNote=()=>`<div class="tznote">${ii("globe")}${esc(sameTZ()?t("tzEgypt"):t("tzYours").replace("{z}",tzLabel()))}</div>`;
 const day=iso=>{try{return new Date(iso).toLocaleDateString(LOC[lang],{day:"numeric",month:"short",year:"numeric"})}catch(e){return iso}};
@@ -274,6 +286,13 @@ const pkgPct=n=>{const s=(S.settings&&S.settings.pkg5_pct!=null)?S.settings:(S.p
 const pkgOffers=x=>[5,10].map(n=>{const pct=pkgPct(n),unit=Math.round(+x.price*(100-pct))/100,total=Math.round(unit*n*100)/100;return {n,pct,unit,total,save:Math.round((+x.price*n-total)*100)/100}});
 // ---------- One matching icon set (line icons, follow the text colour) ----------
 const ICONS={
+  share:"M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.6 13.5l6.8 4M15.4 6.5l-6.8 4",
+  plus:"M12 5v14M5 12h14",
+  file:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 13h8M8 17h5",
+  smile:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01",
+  screen:"M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 21h8M12 17v4M12 7v6M9 10l3-3 3 3",
+  screenOff:"M2 2l20 20M10 3h10a2 2 0 0 1 2 2v10M18 17H4a2 2 0 0 1-2-2V5M8 21h8M12 17v4",
+  coins:"M8 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM18.1 10.4A6 6 0 1 1 10.3 18M7 6h1v4M16.7 13.9l.7.7-2.8 2.8",
   mic:"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3ZM19 10v2a7 7 0 0 1-14 0v-2M12 19v3",
   micOff:"M2 2l20 20M18.9 13.4A7 7 0 0 0 19 12v-2M5 10v2a7 7 0 0 0 12 5M15 9.3V5a3 3 0 0 0-5.7-1.3M9 9v3a3 3 0 0 0 5.1 2.1M12 19v3",
   videoOff:"M2 2l20 20M10.7 6H14a2 2 0 0 1 2 2v3.3l1 1L22 8v8M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2",
@@ -405,6 +424,9 @@ async function loadAll(){
       if(S.profile?.disabled){toast(t("accRemoved"));await sb.auth.signOut();return}
       if(isStudent()||isTutor()){try{const {data}=await sb.rpc("my_threads");S.threads=data||[]}catch(e){S.threads=[]}}
       try{S.packages=await q(sb.from("packages").select("*").order("created_at",{ascending:false}))}catch(e){S.packages=[]}
+      if(S.profile?.role==="student"){try{S.ft=await q(sb.rpc("free_trial_status"))}catch(e){S.ft=null}
+        try{S.favs=new Set((await q(sb.from("favorites").select("tutor_id"))||[]).map(r=>r.tutor_id))}catch(e){S.favs=new Set()}
+        try{S.promos=await q(sb.from("promo_redemptions").select("*,promo_codes(code)").order("created_at",{ascending:false}))}catch(e){S.promos=[]}}
       try{S.notifs=await q(sb.from("notifications").select("id,kind,data,read_at,created_at").eq("user_id",uid()).order("created_at",{ascending:false}).limit(40))}catch(e){S.notifs=[]}
       S.myRevs={};if(isStudent()){try{(await q(sb.from("reviews").select("*").eq("student_id",uid()))).forEach(r=>{S.myRevs[r.tutor_id]=r})}catch(e){}}
       if(isAdmin()){try{S.aRevs=await q(sb.from("reviews").select("*").order("created_at",{ascending:false}).limit(40))}catch(e){S.aRevs=[]}}
@@ -418,21 +440,21 @@ async function loadAll(){
         try{S.summary=await q(sb.rpc("admin_money_summary"))}catch(e){S.summary={}}
         S.names={};if(ids.length){(await q(sb.from("profiles").select("id,full_name,whatsapp").in("id",ids))).forEach(p=>S.names[p.id]=p)}
       }
-    }else{S.profile=null;S.me=null;S.bookings=[];S.pending=[];S.balance=0;S.tx=[];S.topups=[];S.wds=[];S.threads=[];S.myUpd=null;S.aUpd=[];S.packages=[];S.notifs=[];S.myRevs={};S.aRevs=[]}
+    }else{S.profile=null;S.me=null;S.bookings=[];S.pending=[];S.balance=0;S.tx=[];S.topups=[];S.wds=[];S.threads=[];S.myUpd=null;S.aUpd=[];S.packages=[];S.notifs=[];S.myRevs={};S.aRevs=[];S.ft=null;S.favs=new Set();S.promos=[]}
   }catch(e){fail(e)}
   S.loaded=true;clearTimeout(slow);
 }
 
 // ---------- Routing ----------
-const VIEWS=["settings","faq","find","bookings","teach","admin","login","wallet","money","account","messages","students","insights","terms","privacy","refunds","contact","support"];
-function view(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("class/"))return"class";if(h.startsWith("messages/"))return"messages";if(h.startsWith("support/"))return"support";return VIEWS.includes(h)?h:home()}
+const VIEWS=["favorites","dashboard","settings","faq","find","bookings","teach","admin","login","wallet","money","account","messages","students","insights","terms","privacy","refunds","contact","support"];
+function view(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("t/"))return"find";if(h.startsWith("class/"))return"class";if(h.startsWith("messages/"))return"messages";if(h.startsWith("support/"))return"support";return VIEWS.includes(h)?h:home()}
 const unreadN=()=>(S.threads||[]).reduce((a,x)=>a+(+x.unread||0),0);
 function chrome(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   $("#brand").textContent=t("brand");$("#langBtn").innerHTML=ic("globe")+`<span>${esc((LANGLIST.find(x=>x[0]===lang)||[])[1]||"")}</span>`;$("#langBtn").setAttribute("aria-label",t("languageL"));
   if(!$("#setBtn")){const a=document.createElement("a");a.id="setBtn";a.className="iconbtn hb";a.href="#settings";a.innerHTML=ic("gear");$("#langBtn").before(a)}$("#setBtn").title=t("settingsH");$("#setBtn").setAttribute("aria-label",t("settingsH"));$("#setBtn").classList.toggle("on",view()==="settings");
   const v=view();
-  const items=isAdmin()?[["admin","admin"],["support","supportNav"],["students","studentsNav"],["money","moneyNav"],["find","find"],["account","account"]]:isTutor()?[["bookings","tLessons"],["insights","insightsNav"],["messages","messagesNav"],["wallet","earnings"],["teach","profile"]]:isStudent()?[["find","find"],["bookings","bookings"],["messages","messagesNav"],["wallet","wallet"],["account","account"]]:[["find","find"],["teach","teach"]];
+  const items=isAdmin()?[["dashboard","dashNav"],["admin","admin"],["support","supportNav"],["students","studentsNav"],["money","moneyNav"],["find","find"],["account","account"]]:isTutor()?[["bookings","tLessons"],["insights","insightsNav"],["messages","messagesNav"],["wallet","earnings"],["teach","profile"]]:isStudent()?[["find","find"],["bookings","bookings"],["favorites","myTeachersNav"],["messages","messagesNav"],["wallet","wallet"],["account","account"]]:[["find","find"],["teach","teach"]];
   const un=unreadN();
   $("#nav").innerHTML=items.map(([k,l])=>`<a href="#${k}" class="${k===v?"on":""}">${esc(t(l))}${k==="messages"&&un?`<span class="badge" aria-label="${esc(t("unreadL"))}">${un>99?"99+":un}</span>`:""}${k==="support"&&supAdminN?`<span class="badge" aria-label="${esc(t("unreadL"))}">${supAdminN}</span>`:""}</a>`).join("");
   supBtn();
@@ -459,7 +481,8 @@ function render(){
   if(v!=="class"&&document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(e){}}
   if(S.loaded)maybeGuide();
   if(v!=="find")$("#app").innerHTML="";
-  ({terms:()=>renderLegal("terms"),privacy:()=>renderLegal("privacy"),refunds:()=>renderLegal("refunds"),insights:renderInsights,messages:renderMessages,students:renderStudents,find:renderFind,bookings:renderBookings,teach:renderTeach,admin:renderAdmin,login:renderLogin,class:renderClass,wallet:renderWallet,money:renderMoney,account:renderAccount,contact:renderContact,support:renderSupport,settings:renderSettings,faq:renderFaq})[v]();
+  {const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("t/")){const tid=h.slice(2);setTimeout(()=>{if((S.tutors||[]).some(z=>z.id===tid))openTutor(tid)},60)}}
+  ({terms:()=>renderLegal("terms"),privacy:()=>renderLegal("privacy"),refunds:()=>renderLegal("refunds"),insights:renderInsights,messages:renderMessages,students:renderStudents,find:renderFind,bookings:renderBookings,teach:renderTeach,admin:renderAdmin,login:renderLogin,class:renderClass,wallet:renderWallet,money:renderMoney,account:renderAccount,contact:renderContact,support:renderSupport,settings:renderSettings,faq:renderFaq,favorites:renderFavorites,dashboard:renderDashboard})[v]();
 }
 async function refresh(){await loadAll();msgSubscribe();render()}
 
@@ -475,6 +498,7 @@ applyTheme();
 function renderSettings(){
   $("#app").innerHTML=`<section class="band"><div class="wrap" style="max-width:860px"><h2>${esc(t("settingsH"))}</h2>
    <div class="setc"><h3>${ii("globe")}${esc(t("languageL"))}</h3><p class="tag">${esc(t("langNote"))}</p>${langCards()}</div>
+   <div class="setc"><h3>${ii("coins")}${esc(t("curL"))}</h3><p class="tag">${esc(t("curNote"))}</p><div class="seg2" role="radiogroup" aria-label="${esc(t("curL"))}">${FXC.map(c=>`<button type="button" role="radio" aria-checked="${dispCur()===c}" class="${dispCur()===c?"on":""}" data-cur-set="${c}">${esc(c)}</button>`).join("")}</div></div>
    <div class="setc"><h3>${ii("palette")}${esc(t("themeL"))}</h3><div class="seg2" role="radiogroup" aria-label="${esc(t("themeL"))}">${[["auto","themeAuto"],["light","themeLight"],["dark","themeDark"]].map(([k,l])=>`<button type="button" role="radio" aria-checked="${theme===k}" class="${theme===k?"on":""}" data-theme-set="${k}">${ii(k==="dark"?"moon":k==="light"?"sun":"phone")}${esc(t(l))}</button>`).join("")}</div></div>
    ${uid()?`<div class="setc"><h3>${ii("bell")}${esc(t("notifsH"))}</h3>${pushBoxHtml()}<p class="tag" style="margin:8px 0 0"><a href="#account">${esc(t("emailNotifyL"))} ›</a></p></div>`:""}
    <div class="setc"><h3>${ii("help")}${esc(t("helpH"))}</h3><div class="setlinks">
@@ -487,6 +511,7 @@ function renderSettings(){
   wireLangCards($("#app"));
   $("#app").querySelectorAll("[data-theme-set]").forEach(b=>b.onclick=()=>{theme=b.dataset.themeSet;try{localStorage.setItem("darsak-theme",theme)}catch(e){}applyTheme();renderSettings()});
   $("#stGuide").onclick=()=>openGuide(true);
+  $("#app").querySelectorAll("[data-cur-set]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("darsak-cur",b.dataset.curSet)}catch(e){}if(b.dataset.curSet!=="EGP"&&!S.fxLive)loadFx();renderSettings();toast(t("saved"))});
   if(uid())fillPushBox();
 }
 // first-time guide
@@ -525,17 +550,117 @@ S.sc=S.sc||{};
 async function loadStuCountries(ids){ids=[...new Set(ids.filter(x=>x&&!(x in S.sc)))];if(!ids.length||!uid()||isStudent())return false;
   ids.forEach(i=>S.sc[i]=null);try{(await q(sb.rpc("student_countries",{p_ids:ids}))||[]).forEach(r=>S.sc[r.id]=r.country)}catch(_){}return true}
 const stuFlag=id=>{const c=S.sc&&S.sc[id];return c?` <span class="ctry stuctry">${flagImg(c)}${esc(ctryName(c))}</span>`:""};
+
+// ---------- Promo codes (student side) ----------
+const pendingPromo=()=>(S.promos||[]).find(r=>r.status==="pending")||null;
+const promoLine=(r,cost)=>{const d=Math.min(Math.round(cost*r.pct)/100,r.max_discount?+r.max_discount:Infinity,cost);return t("promoApplies").replace("{c}",r.promo_codes?.code||"").replace("{p}",nf(r.pct)).replace("{x}",money(d))};
+function promoBoxHtml(){const pend=pendingPromo();
+  return `<div class="paycard promobox"><div class="pc-h">${ic("gift")}<b>${esc(t("promoH"))}</b></div><p class="tag">${esc(t("promoSub"))}</p>
+   <form class="promof" id="promoF"><input id="promoC" maxlength="30" dir="ltr" autocomplete="off" placeholder="${esc(t("promoPh"))}" aria-label="${esc(t("promoH"))}"><button class="btn sm" id="promoGo">${esc(t("promoApply"))}</button></form>
+   ${pend?`<div class="notice ok" style="margin-top:10px">${ii("gift")}${esc(t("promoWaiting").replace("{c}",pend.promo_codes?.code||"").replace("{p}",nf(pend.pct)).replace("{m}",pend.max_discount?money(pend.max_discount):"—"))}</div>`:""}
+   ${(S.promos||[]).filter(r=>r.status!=="pending").slice(0,5).map(r=>`<div class="tag">${esc(r.promo_codes?.code||"")} · ${esc(r.kind==="credit"?t("promoCredited").replace("{x}",money(r.amount)):t("promoUsed").replace("{x}",money(r.used_amount||0)))}</div>`).join("")}</div>`}
+function wirePromoBox(){const f=$("#promoF");if(!f)return;f.onsubmit=async e=>{e.preventDefault();const c=$("#promoC").value.trim().toUpperCase();if(!c)return;const b=$("#promoGo");b.disabled=true;
+  try{const r=await q(sb.rpc("redeem_promo",{p_code:c}));toast(r.kind==="credit"?t("promoOkCredit").replace("{x}",money(r.amount)):t("promoOkDisc").replace("{p}",nf(r.pct)));await refresh()}catch(err){fail(err);b.disabled=false}}}
+// ---------- Favourite teachers ----------
+const isFav=id=>!!(S.favs&&S.favs.has(id));
+const favBtn=(id,cls="")=>`<button type="button" class="favb ${cls}${isFav(id)?" on":""}" data-fav="${esc(id)}" aria-pressed="${isFav(id)}" title="${esc(t(isFav(id)?"favRemove":"favAdd"))}" aria-label="${esc(t(isFav(id)?"favRemove":"favAdd"))}">${ic("heart",isFav(id)?"fill":"")}</button>`;
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-fav]");if(!b)return;e.preventDefault();e.stopPropagation();if(!isStudent())return;const id=b.dataset.fav;const on=!isFav(id);
+  S.favs=S.favs||new Set();on?S.favs.add(id):S.favs.delete(id);document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(x=>{x.outerHTML=favBtn(id,x.classList.contains("tc-fav")?"tc-fav":"")});
+  try{if(on)await q(sb.from("favorites").insert({tutor_id:id}));else await q(sb.from("favorites").delete().eq("tutor_id",id).eq("student_id",uid()));toast(t(on?"favAdded":"favRemoved"));if(view()==="favorites")renderFavorites()}
+  catch(err){on?S.favs.delete(id):S.favs.add(id);fail(err)}},true);
+function renderFavorites(){if(!uid()){location.hash="login";return}if(!isStudent()){location.hash=home();return}
+  const tu=S.tutors||[];const favs=tu.filter(x=>isFav(x.id));
+  const past=[...new Set((S.bookings||[]).filter(b=>b.student_id===uid()&&b.status!=="cancelled").map(b=>b.tutor_id))].filter(id=>!isFav(id)).map(id=>tu.find(x=>x.id===id)).filter(Boolean);
+  $("#app").innerHTML=`<section class="band"><div class="wrap"><h2>${esc(t("myTeachersNav"))}</h2>
+   <h3>${ii("heart","fill favh")}${esc(t("favH"))}</h3>${favs.length?`<div class="tlist">${favs.map(card).join("")}</div>`:`<div class="empty" style="padding:22px">${esc(t("favNone"))}<div style="margin-top:10px"><a class="btn sm" href="#find" style="text-decoration:none">${esc(t("find"))}</a></div></div>`}
+   ${past.length?`<h3 style="margin-top:28px">${ii("cap")}${esc(t("pastTeachersH"))}</h3><div class="tlist">${past.map(card).join("")}</div>`:""}</div></section>`}
+// ---------- Share a teacher (public page that Google can find) ----------
+const tSlug=x=>{const b=String(x.name||"").normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40);return (b||"teacher")+"-"+String(x.id).slice(0,8)};
+const tPageUrl=x=>location.origin+location.pathname.replace(/[^/]*$/,"")+"teacher/"+tSlug(x)+"/";
+async function shareTutor(x){const url=tPageUrl(x);const title=x.name+" · "+t("brand");
+  try{if(navigator.share){await navigator.share({title,text:x.headline||"",url});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(url);toast(t("linkCopied"))}catch(e){prompt(t("shareL"),url)}}
+// ---------- Teacher days off ----------
+let offEdit=null;
+function drawDaysOff(box){if(!box)return;if(!S.me){box.innerHTML="";box.hidden=true;return}box.hidden=false;
+  const today=cairoYmd(Date.now());if(!offEdit)offEdit=[...(S.me.days_off||[])].filter(d=>d>=today).sort();
+  const fmt=d=>new Date(d+"T12:00:00Z").toLocaleDateString(LOC[lang],{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  const clash=d=>(S.bookings||[]).filter(b=>b.tutor_id===uid()&&b.status==="paid"&&b.lesson_at&&cairoYmd(Date.parse(b.lesson_at))===d).length;
+  box.innerHTML=`<div class="pc-h" style="margin:0">${ic("calendar")}<b>${esc(t("offH"))}</b></div><p class="tag" style="margin:4px 0 10px">${esc(t("offSub"))}</p>
+   <div class="offadd"><input type="date" id="offD" min="${today}" aria-label="${esc(t("offPick"))}"><button type="button" class="btn alt sm" id="offAdd">${ii("plus")}${esc(t("offAddB"))}</button></div>
+   <div class="offlist">${offEdit.length?offEdit.map(d=>`<span class="offchip">${esc(fmt(d))}${clash(d)?` <b class="err">· ${esc(t("offClash").replace("{n}",nf(clash(d))))}</b>`:""}<button type="button" data-offdel="${d}" aria-label="${esc(t("removeL"))}">${ic("x")}</button></span>`).join(""):`<span class="tag">${esc(t("offNone"))}</span>`}</div>
+   <div class="row" style="justify-content:flex-start;margin-top:10px"><button type="button" class="btn acc" id="offSave">${esc(t("offSave"))}</button><span class="tag">${esc(t("hoursNoApproval"))}</span></div>`;
+  $("#offAdd").onclick=()=>{const d=$("#offD").value;if(!d||d<today)return;if(!offEdit.includes(d))offEdit.push(d);offEdit.sort();drawDaysOff(box)};
+  box.querySelectorAll("[data-offdel]").forEach(b=>b.onclick=()=>{offEdit=offEdit.filter(d=>d!==b.dataset.offdel);drawDaysOff(box)});
+  $("#offSave").onclick=async e=>{e.target.disabled=true;try{await q(sb.rpc("set_days_off",{p_dates:offEdit}));offEdit=null;toast(t("offSaved"));await refresh()}catch(err){fail(err);e.target.disabled=false}}}
+// ---------- Admin dashboard ----------
+let dashDays=90;
+const CH={s1:"var(--c1)",s2:"var(--c2)",s3:"var(--c3)"};
+function bucketize(rows,keyFn,days,from){ // daily → weekly when the range is long
+  const wk=days>60;const map=new Map();const start=new Date(from+"T00:00:00Z");
+  const keyOf=d=>{if(!wk)return d;const dt=new Date(d+"T00:00:00Z");const i=Math.floor((dt-start)/864e5/7);return new Date(start.getTime()+i*7*864e5).toISOString().slice(0,10)};
+  const n=wk?Math.ceil(days/7):days;for(let i=0;i<n;i++){const k=new Date(start.getTime()+i*(wk?7:1)*864e5).toISOString().slice(0,10);map.set(k,keyFn(null))}
+  rows.forEach(r=>{const k=keyOf(r.d);if(!map.has(k))return;const cur=map.get(k);const add=keyFn(r);for(const z in add)cur[z]=(cur[z]||0)+add[z]});
+  return {wk,list:[...map.entries()].map(([d,v])=>({d,...v}))}}
+function dashBars(id,data,series,{money:isMoney=false,stacked=false}={}){
+  const W=640,H=220,P={l:44,r:10,t:10,b:26};const iw=W-P.l-P.r,ih=H-P.t-P.b;
+  const tot=r=>stacked?series.reduce((a,s2)=>a+(+r[s2.k]||0),0):Math.max(...series.map(s2=>+r[s2.k]||0));
+  const max=Math.max(1,...data.map(tot));const nice=(()=>{const p=Math.pow(10,Math.floor(Math.log10(max)));const m=[1,2,2.5,5,10].find(x=>x*p>=max);return m*p})();
+  const bw=iw/data.length;const gap=Math.min(2,bw*0.2);const fmt=v=>isMoney?nf(Math.round(v)):nf(v);
+  let g=`<svg viewBox="0 0 ${W} ${H}" class="dchart" role="img" aria-labelledby="${id}t">`;
+  for(let i=0;i<=4;i++){const y=P.t+ih-ih*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" class="grid"/><text x="${P.l-6}" y="${y+4}" class="axis" text-anchor="end">${fmt(nice*i/4)}</text>`}
+  data.forEach((r,i)=>{let y0=P.t+ih;const x=P.l+i*bw+gap/2;const w=Math.max(1,bw-gap);
+    const tip=`${new Date(r.d+"T12:00:00Z").toLocaleDateString(LOC[lang],{day:"numeric",month:"short",timeZone:"UTC"})}: `+series.map(s2=>`${t(s2.l)} ${isMoney?money(+r[s2.k]||0):nf(+r[s2.k]||0)}`).join(" · ");
+    if(stacked){series.forEach((s2,j)=>{const v=+r[s2.k]||0;if(!v)return;const h=ih*v/nice;g+=`<rect x="${x}" y="${y0-h}" width="${w}" height="${Math.max(0,h-(j<series.length-1?1:0))}" rx="${j===series.length-1?Math.min(3,w/2):0}" fill="${s2.c}"/>`;y0-=h})}
+    else{const sw=w/series.length;series.forEach((s2,j)=>{const v=+r[s2.k]||0;const h=ih*v/nice;if(v)g+=`<rect x="${x+j*sw}" y="${P.t+ih-h}" width="${Math.max(1,sw-1)}" height="${h}" rx="${Math.min(3,sw/2)}" fill="${s2.c}"/>`})}
+    g+=`<rect x="${P.l+i*bw}" y="${P.t}" width="${bw}" height="${ih}" fill="transparent" class="hit"><title>${esc(tip)}</title></rect>`;
+    if(i%Math.ceil(data.length/6)===0)g+=`<text x="${x+w/2}" y="${H-8}" class="axis" text-anchor="middle">${esc(new Date(r.d+"T12:00:00Z").toLocaleDateString(LOC[lang],{day:"numeric",month:"short",timeZone:"UTC"}))}</text>`});
+  return g+`</svg><div class="dlegend">${series.map(s2=>`<span><i style="background:${s2.c}"></i>${esc(t(s2.l))}</span>`).join("")}</div>`}
+async function renderDashboard(){if(!isAdmin()){location.hash=home();return}
+  $("#app").innerHTML=`<section class="band"><div class="wrap"><div class="dhead"><h2>${esc(t("dashNav"))}</h2><div class="seg2" role="radiogroup">${[30,90,365].map(d=>`<button type="button" role="radio" aria-checked="${dashDays===d}" class="${dashDays===d?"on":""}" data-dd="${d}">${esc(t(d===30?"r30":d===90?"r90":"r365"))}</button>`).join("")}</div></div><div id="dash"><div class="spin">${esc(t("loading"))}</div></div></div></section>`;
+  $("#app").querySelectorAll("[data-dd]").forEach(b=>b.onclick=()=>{dashDays=+b.dataset.dd;renderDashboard()});
+  let st;try{st=await q(sb.rpc("admin_stats",{p_days:dashDays}))}catch(e){$("#dash").innerHTML=`<p class="err"></p>`;$("#dash p").textContent=e.message||e;return}
+  if(view()!=="dashboard")return;const T0=st.totals||{};
+  const su=bucketize(st.signups||[],r=>r?{s:+r.s,t:+r.t}:{s:0,t:0},dashDays,st.from);
+  const bk=bucketize(st.bookings||[],r=>r?{n:+r.n,c:+r.c,tr:+r.tr}:{n:0,c:0,tr:0},dashDays,st.from);
+  const inc=bucketize(st.income||[],r=>r?{v:+r.v,g:+r.g}:{v:0,g:0},dashDays,st.from);
+  const sum=(l,k)=>l.reduce((a,r)=>a+(+r[k]||0),0);
+  const kp=(v,l,sub)=>`<div class="kpi2"><b>${esc(v)}</b><span>${esc(t(l))}</span>${sub?`<small>${esc(sub)}</small>`:""}</div>`;
+  $("#dash").innerHTML=`<div class="kpis2">${kp(nf(T0.students||0),"dStudents")}${kp(nf(T0.teachers||0),"dTeachers",T0.pending_teachers?t("dPending").replace("{n}",nf(T0.pending_teachers)):"")}${kp(nf(T0.lessons_done||0),"dLessons")}${kp(nf(T0.upcoming||0),"dUpcoming")}${kp(money(sum(inc.list,"v")),"dIncome",t(dashDays===30?"rWord30":dashDays===90?"rWord90":"rWord365"))}${kp(money(T0.promo_cost||0),"dPromo")}</div>
+   <div class="dgrid"><div class="dcard"><h3>${esc(t("dSignups"))}</h3><p class="tag">${esc(t(su.wk?"dPerWeek":"dPerDay"))} · ${esc(nf(sum(su.list,"s")))} ${esc(t("dStudents").toLowerCase())}, ${esc(nf(sum(su.list,"t")))} ${esc(t("dTeachers").toLowerCase())}</p>${dashBars("c1",su.list,[{k:"s",l:"dStudents",c:CH.s1},{k:"t",l:"dTeachers",c:CH.s2}],{stacked:true})}</div>
+   <div class="dcard"><h3>${esc(t("dBookings"))}</h3><p class="tag">${esc(nf(sum(bk.list,"n")))} ${esc(t("dBooked"))} · ${esc(nf(sum(bk.list,"tr")))} ${esc(t("dTrials"))} · ${esc(nf(sum(bk.list,"c")))} ${esc(t("dCancelled"))}</p>${dashBars("c2",bk.list,[{k:"n",l:"dBooked",c:CH.s1},{k:"c",l:"dCancelled",c:CH.s3}],{stacked:true})}</div>
+   <div class="dcard"><h3>${esc(t("dIncome"))}</h3><p class="tag">${esc(t("dIncomeSub"))}</p>${dashBars("c3",inc.list,[{k:"v",l:"dIncomeK",c:CH.s1}],{money:true})}</div>
+   <div class="dcard"><h3>${esc(t("dTop"))}</h3>${(st.top||[]).length?`<table class="dtable"><thead><tr><th>${esc(t("teachersH"))}</th><th>${esc(t("lessonsWord"))}</th><th>${esc(t("dStudents"))}</th><th>${esc(t("dRevenue"))}</th></tr></thead><tbody>${st.top.map((r,i)=>`<tr><td><b>${i+1}.</b> ${esc(r.name)}</td><td>${esc(nf(r.n))}</td><td>${esc(nf(r.st))}</td><td>${esc(money(r.g))}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">${esc(t("dNoLessons"))}</p>`}</div></div>`}
+// ---------- Admin: promo codes ----------
+async function drawPromoAdmin(box){if(!box)return;let list=[];try{list=await q(sb.from("promo_codes").select("*").order("created_at",{ascending:false}))}catch(e){box.innerHTML=`<p class="err"></p>`;box.firstChild.textContent=e.message;return}
+  const desc=c=>c.kind==="credit"?t("promoKCredit").replace("{x}",money(c.amount)):t("promoKDisc").replace("{p}",nf(c.pct)).replace("{m}",c.max_discount?money(c.max_discount):"—");
+  box.innerHTML=`<h3>${ii("gift")}${esc(t("promoAdminH"))}</h3><p class="tag">${esc(t("promoAdminSub"))}</p>
+   <form class="f promoadm" id="pcF"><div class="two"><div><label for="pcC">${esc(t("promoCodeL"))}</label><input id="pcC" required maxlength="30" dir="ltr" pattern="[A-Za-z0-9_-]{3,30}" placeholder="WELCOME50"></div>
+     <div><label for="pcK">${esc(t("promoTypeL"))}</label><select id="pcK"><option value="credit">${esc(t("promoTCredit"))}</option><option value="discount">${esc(t("promoTDisc"))}</option></select></div></div>
+     <div class="two"><div id="pcAmtW"><label for="pcA">${esc(t("promoAmtL"))}</label><input id="pcA" type="number" min="1" max="100000" step="1"></div><div id="pcPctW" hidden><label for="pcP">${esc(t("promoPctL"))}</label><input id="pcP" type="number" min="1" max="100" step="1"></div>
+     <div id="pcMaxW" hidden><label for="pcM">${esc(t("promoMaxL"))} <small class="tag">(${esc(t("optional"))})</small></label><input id="pcM" type="number" min="1" step="1"></div></div>
+     <div class="two"><div><label for="pcU">${esc(t("promoUsesL"))} <small class="tag">(${esc(t("optional"))})</small></label><input id="pcU" type="number" min="1" step="1"></div><div><label for="pcE">${esc(t("promoExpL"))} <small class="tag">(${esc(t("optional"))})</small></label><input id="pcE" type="date"></div></div>
+     <div><label for="pcN">${esc(t("promoNoteL"))} <small class="tag">(${esc(t("optional"))})</small></label><input id="pcN" maxlength="120"></div>
+     <div><button class="btn sm" id="pcGo">${ii("plus")}${esc(t("promoCreate"))}</button></div></form>
+   <div class="list" style="margin-top:14px">${list.length?list.map(c=>`<div class="item"><div class="row" style="margin:0"><b dir="ltr">${esc(c.code)}</b><span class="pill ${c.active?"st_paid":"st_cancelled"}">${esc(t(c.active?"promoOn":"promoOff"))}</span></div>
+     <div class="tag">${esc(desc(c))} · ${esc(t("promoUsedN").replace("{n}",nf(c.uses)).replace("{m}",c.max_uses?nf(c.max_uses):"∞"))}${c.expires_at?" · "+esc(t("promoUntil"))+" "+esc(day(new Date(c.expires_at))):""}${c.note?" · "+esc(c.note):""}</div>
+     <div class="row" style="justify-content:flex-start;margin:6px 0 0"><button type="button" class="btn alt sm" data-pcact="${esc(c.id)}" data-on="${c.active?0:1}">${esc(t(c.active?"promoStop":"promoStart"))}</button></div></div>`).join(""):`<div class="empty" style="padding:14px">${esc(t("promoNone"))}</div>`}</div>`;
+  const sw=()=>{const d=$("#pcK").value==="discount";$("#pcAmtW").hidden=d;$("#pcPctW").hidden=!d;$("#pcMaxW").hidden=!d;$("#pcA").required=!d;$("#pcP").required=d};$("#pcK").onchange=sw;sw();
+  $("#pcF").onsubmit=async e=>{e.preventDefault();const d=$("#pcK").value==="discount";const row={code:$("#pcC").value.trim().toUpperCase(),kind:d?"discount":"credit",amount:d?null:+$("#pcA").value,pct:d?+$("#pcP").value:null,
+      max_discount:d&&$("#pcM").value?+$("#pcM").value:null,max_uses:$("#pcU").value?+$("#pcU").value:null,expires_at:$("#pcE").value?new Date($("#pcE").value+"T23:59:59+02:00").toISOString():null,note:$("#pcN").value.trim()};
+    const b=$("#pcGo");b.disabled=true;try{await q(sb.from("promo_codes").insert(row));toast(t("promoCreated"));drawPromoAdmin(box)}catch(err){fail(err);b.disabled=false}};
+  box.querySelectorAll("[data-pcact]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await q(sb.from("promo_codes").update({active:b.dataset.on==="1"}).eq("id",b.dataset.pcact));drawPromoAdmin(box)}catch(err){fail(err);b.disabled=false}})}
 // ---------- Find ----------
 let F={q:"",sub:"",max:5000,lg:"",ct:"",days:[],tod:"",sort:"rec",r4:false,vid:false,ver:false};
 function card(x){const r=ratingOf(x.id),n=doneN(x.id),tri=!uid()||isTrialFor(x.id);
-  return `<article class="tcard"><button type="button" class="tc-av" data-prof="${esc(x.id)}" aria-label="${esc(x.name)}">${avatarHtml(x.photo_url,x.name,x.id,"av sq")}${okPub(x.video_url)?`<span class="tc-play">${ic("play","fill")}</span>`:""}</button>
+  return `<article class="tcard">${isStudent()?favBtn(x.id,"tc-fav"):""}<button type="button" class="tc-av" data-prof="${esc(x.id)}" aria-label="${esc(x.name)}">${avatarHtml(x.photo_url,x.name,x.id,"av sq")}${okPub(x.video_url)?`<span class="tc-play">${ic("play","fill")}</span>`:""}</button>
   <div class="tc-main"><div class="tc-name"><b>${esc(x.name)}</b>${flagImg(x.country)}${vTag(x)}</div>
     <div class="tc-sub">${(x.subjects||[]).slice(0,3).map(subName).map(esc).join(" · ")}${x.country?` · ${esc(ctryName(x.country))}`:""}</div>
     <div class="tc-head">${esc(x.headline)}</div>
     <p class="tc-bio">${esc(x.bio)}</p>
     <div class="tc-meta">${n?`<span>${ii("book")}${esc(nf(n))} ${esc(t(n===1?"lessonDone1":"lessonsDone"))}</span>`:""}<span>${ii("globe")}${(x.languages||[]).map(lgName).map(esc).join(" · ")}</span>${okPub(x.video_url)?`<span>${ii("play")}${esc(t("hasVideo"))}</span>`:""}</div></div>
   <div class="tc-side"><div class="tc-nums"><div>${r&&r.n?`<b>${ic("star","fill rs")}${esc(nf(r.avg,{maximumFractionDigits:1,minimumFractionDigits:1}))}</b><small>${esc(nf(r.n))} ${esc(t(r.n===1?"review1":"reviewsW"))}</small>`:`<b class="new">${ic("spark")}${esc(t("newBadge"))}</b><small>${esc(t("newTeacher"))}</small>`}</div>
-    <div><b>${esc(money(x.price))}</b><small>${esc(t("lesson50"))}</small></div></div>
+    <div><b>${esc(money(x.price))}</b><small>${approx(x.price)?esc(approx(x.price))+" · ":""}${esc(t("lesson50"))}</small></div></div>
     ${tri?`<div class="tc-trial${freeTrialLeft()?" free":""}">${ii("gift")}${esc(trialCardTxt(x.price))}</div>`:""}
     <div class="tc-btns"><button class="btn" data-prof="${esc(x.id)}">${esc(t(tri?"bookTrial":"book"))}</button><button class="btn ghost" data-prof="${esc(x.id)}">${esc(t("view"))}</button></div></div></article>`;
 }
@@ -618,7 +743,7 @@ function openTutor(id){
   const x=S.tutors.find(z=>z.id===id);if(!x)return;pick=null;pickDate=null;if(x.id!==uid())logEvents("view",[x.id]);
   const trial=isTrialFor(x.id)||!uid();const myPkg=isStudent()&&!trial?activePkg(x.id):null;
   const cost=trial?trialCost(x.price):myPkg?+myPkg.unit_price:+x.price;const enough=!!myPkg||S.balance>=cost;
-  $("#sheet").innerHTML=`<div class="who">${avatarHtml(x.photo_url,x.name,x.id,"av lg")}<div><b>${esc(x.name)}</b>${vTag(x)}<span class="ctry">${flagImg(x.country)}${esc(ctryName(x.country))} · ${esc(money(x.price))} ${esc(t("hr"))}</span>${rateTag(x.id)}${doneTag(x.id)}</div></div>
+  $("#sheet").innerHTML=`<div class="prof-acts">${isStudent()?favBtn(x.id):""}<button type="button" class="iconbtn" id="shareT" title="${esc(t("shareL"))}" aria-label="${esc(t("shareL"))}">${ic("share")}</button></div><div class="who">${avatarHtml(x.photo_url,x.name,x.id,"av lg")}<div><b>${esc(x.name)}</b>${vTag(x)}<span class="ctry">${flagImg(x.country)}${esc(ctryName(x.country))} · ${esc(moneyX(x.price))} ${esc(t("hr"))}</span>${rateTag(x.id)}${doneTag(x.id)}</div></div>
   ${okPub(x.video_url)?`<video class="intro" controls preload="metadata" playsinline src="${esc(x.video_url)}"></video>`:""}
   <h3 style="margin:14px 0 6px">${esc(x.headline)}</h3><p style="margin:0 0 10px;white-space:pre-line">${esc(x.bio)}</p>
   <div class="chips" style="margin-bottom:8px">${x.subjects.map(s=>`<span class="chip">${esc(subName(s))}</span>`).join("")}</div>
@@ -627,10 +752,12 @@ function openTutor(id){
   ${trial?`<div class="trialbox">${ic("gift")}<div><b>${esc(t(uid()?"trialYours":"trialH"))}</b><span>${esc((freeTrialLeft()?t("freeTrialSub"):t("trialSub")).replace("{p}",money(trialPrice(x.price))).replace("{m}",TRIAL_MIN))}</span></div></div>`:""}
   <form class="f" id="bf"><div><label>${esc(t("pickTime"))}</label>${tzNote()}<div id="wkCal" class="wkcal"><div class="spin">${esc(t("loading"))}</div></div></div>
   <div id="pickSum"></div>
+  ${isStudent()&&trial&&S.ft==="need_phone"?`<div class="notice"><label for="bph"><b>${esc(t("phoneForFree"))}</b></label><input id="bph" type="tel" dir="ltr" required maxlength="30" placeholder="01xxxxxxxxx" autocomplete="tel"><div class="tag">${esc(t("phoneForFreeHelp"))}</div></div>`:""}
+  ${isStudent()&&!myPkg&&cost>0&&pendingPromo()?`<div class="tag promoline">${ii("gift")}${esc(promoLine(pendingPromo(),cost))}</div>`:""}
   <div><label for="bm">${esc(t("msg"))}</label><textarea id="bm" maxlength="600"></textarea></div>
   ${!uid()?`<p class="err">${esc(t("needLogin"))}</p>`:!isStudent()?`<p class="err">${esc(t("studentsOnly"))}</p>`:
    myPkg?`<div class="item">${ii("pkg")}<b>${esc(t("fromPkg"))}</b> · ${esc(t("pkgLeftN").replace("{l}",nf(myPkg.lessons_left)).replace("{n}",nf(myPkg.lessons_total)))}</div>`:
-   `<div class="item"><div>${esc(t(trial?"trialPriceL":"price"))}: <b>${esc(cost===0?t("freeL"):money(cost))}</b>${trial?` <s class="tag">${esc(money(x.price))}</s>`:""} · ${esc(t("yourBal"))}: <b>${esc(money(S.balance))}</b></div>${enough?"":`<div class="err">${esc(t("notEnough"))} <a href="#wallet" id="gotop">${esc(t("topUpNow"))}</a></div>`}</div>`}
+   `<div class="item"><div>${esc(t(trial?"trialPriceL":"price"))}: <b>${esc(cost===0?t("freeL"):moneyX(cost))}</b>${trial?` <s class="tag">${esc(money(x.price))}</s>`:""} · ${esc(t("yourBal"))}: <b>${esc(money(S.balance))}</b></div>${enough?"":`<div class="err">${esc(t("notEnough"))} <a href="#wallet" id="gotop">${esc(t("topUpNow"))}</a></div>`}</div>`}
   <div class="row"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn alt" id="mclose">${esc(t("close"))}</button>${isStudent()?`<a class="btn alt" id="msgT" href="#messages/${esc(x.id)}" style="text-decoration:none;display:inline-flex;align-items:center">${ii("chat")}${esc(t("msgTeacher"))}</a>`:""}</div>${isStudent()?`<button class="btn acc" id="bsend" ${enough?"":"disabled"}>${esc(t("bookPay"))}</button>`:uid()?"":`<a class="btn acc" href="#login" id="golog" style="text-decoration:none;display:inline-flex;align-items:center">${esc(t("login"))}</a>`}</div></form>
   <h3 style="margin:22px 0 8px">${ii("star")}${esc(t("reviewsH"))}</h3><div id="revList"><div class="spin">${esc(t("loading"))}</div></div>`;
   $("#modal").classList.add("on");
@@ -638,12 +765,16 @@ function openTutor(id){
   weekCal($("#wkCal"),x,trial?TRIAL_MIN:LESSON_MIN,(sl,dt,at)=>{pick=sl;pickDate=dt;
     $("#pickSum").innerHTML=sl?`<div class="picksum">${ii("calCheck")}<b>${esc(new Date(at).toLocaleString(LOC[lang],{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))}</b> · ${esc(nf(trial?TRIAL_MIN:LESSON_MIN))} ${esc(t("minShort"))}${trial?" · "+esc(t("trialL")):""}</div>`:""});
   $("#mclose").onclick=closeM;["#golog","#gotop","#msgT"].forEach(s=>{if($(s))$(s).onclick=closeM});
+  $("#shareT").onclick=()=>shareTutor(x);
   wirePkgBox(x);
   (async()=>{const box=$("#revList");try{const l=(await q(sb.from("reviews").select("*").eq("tutor_id",x.id).order("created_at",{ascending:false}).limit(100))).filter(r=>!r.hidden);
     if(box!==$("#revList"))return;box.innerHTML=l.length?revSummary(l)+`<div class="revlist">${revsHtml(l.slice(0,30),false)}</div>`:`<div class="empty" style="padding:14px">${esc(t("noReviews"))}</div>`}catch(e){if(box)box.innerHTML=""}})();
   $("#bf").onsubmit=async e=>{e.preventDefault();if(!isStudent())return;
     if(!pick||!pickDate)return toast(t("pickSlot"));
     const btn=$("#bsend");btn.disabled=true;
+    if($("#bph")){const ph=$("#bph").value.trim();if(ph.replace(/[^0-9٠-٩]/g,"").length<9){btn.disabled=false;return toast(t("phoneBad"))}
+      try{await q(sb.from("profiles").update({whatsapp:ph}).eq("id",uid()));S.profile.whatsapp=ph;S.ft=await q(sb.rpc("free_trial_status"))}catch(err){btn.disabled=false;return fail(err)}
+      if(S.ft!=="available"){btn.disabled=false;toast(t("phoneUsedT"));return openTutor(x.id)}}
     try{await q(sb.rpc("book_lesson",{p_tutor:x.id,p_slot:pick,p_date:pickDate,p_note:$("#bm").value.trim()}));
       closeM();toast(t("booked"));await loadAll();location.hash="bookings";render()}
     catch(err){fail(err);btn.disabled=false}};
@@ -896,7 +1027,7 @@ async function pollNotifs(){if(!uid()||document.hidden)return;
 async function weekCal(box,x,dur,onPick){let busy=[];
   try{const {data}=await sb.rpc("tutor_busy",{p_tutor:x.id});busy=(data||[]).map(r=>[Date.parse(r.starts),Date.parse(r.starts)+((+r.mins||50)+10)*60000])}catch(e){}
   const loc=LOC[lang];const now=Date.now();
-  const all=[];(x.slots||[]).forEach(sl=>slotDates(sl,5,3600e3).forEach(o=>{const a=o.at,b=a+(dur+10)*60000;if(!busy.some(([s2,e])=>a<e&&b>s2))all.push({sl,date:o.date,at:a})}));
+  const all=[];(x.slots||[]).forEach(sl=>slotDates(sl,5,3600e3,x.days_off||[]).forEach(o=>{const a=o.at,b=a+(dur+10)*60000;if(!busy.some(([s2,e])=>a<e&&b>s2))all.push({sl,date:o.date,at:a})}));
   all.sort((a,b)=>a.at-b.at);
   const dayKey=ms=>ymdL(new Date(ms));let wk=0,sel=null;
   const start0=new Date();start0.setHours(0,0,0,0);
@@ -1078,7 +1209,8 @@ function renderWallet(){
   const st=S.settings||{};
   if(isStudent()){
     $("#app").innerHTML=`<section class="band"><div class="wrap">
-    <div class="stats" style="grid-template-columns:1fr"><div class="stat"><b>${esc(money(S.balance))}</b>${esc(t("bal"))}</div></div>
+    <div class="stats" style="grid-template-columns:1fr"><div class="stat"><b>${esc(money(S.balance))}</b>${esc(t("bal"))}${approx(S.balance)?`<small class="tag" style="display:block">${esc(approx(S.balance))}</small>`:""}</div></div>
+    ${promoBoxHtml()}
     ${(()=>{const pk=(S.packages||[]).filter(p=>p.student_id===uid());return `<h2>${esc(t("myPkgs"))}</h2><div class="list" style="margin-bottom:26px">${pk.length?pk.map(pkgItem).join(""):`<div class="empty" style="padding:16px">${esc(t("noPkgs"))}</div>`}</div>`})()}
     <h2>${esc(t("topH"))}</h2>
     <form class="f" id="topf">
@@ -1090,6 +1222,7 @@ function renderWallet(){
       <div><button class="btn acc" id="tsend">${esc(t("sendReq"))}</button></div></form>
     <h3 style="margin-top:28px">${esc(t("myReqs"))}</h3><div class="list">${S.topups.length?S.topups.map(x=>`<div class="item"><div class="row" style="margin:0"><b>${esc(money(x.amount))} · ${esc(mName(x.method))}</b><span class="pill ${x.status==="approved"?"p-ok":x.status==="pending"?"p-wait":"p-no"}">${esc(t("ts_"+x.status))}</span></div><div class="tag">${esc(when(x.created_at))} · ${esc(x.reference)}</div></div>`).join(""):`<div class="empty">${esc(t("noHist"))}</div>`}</div>
     <h3 style="margin-top:28px">${esc(t("history"))}</h3><div>${txList()}</div></div></section>`;
+    wirePromoBox();
     const pi=payInfo();const ms=["instapay","wallet","bank"].filter(x=>hasPay(pi,x));let m=ms[0]||null;
     $("#pms").innerHTML=ms.map(x=>`<button type="button" class="chip${x===m?" on":""}" data-m="${x}">${PAYICON[x]} ${esc(mName(x))}</button>`).join("");
     const showTo=()=>{const box=$("#payto");if(!m){box.innerHTML=`<div class="item err">${esc(t("noPayInfo"))}</div>`;$("#tsend").disabled=true;return}
@@ -1232,12 +1365,44 @@ async function startVideo(id,otherName){
   $("#pjGo").onclick=async()=>{const b=$("#pjGo");b.disabled=true;$("#pjMsg").textContent=t("loadingClass");
     try{PJ&&PJ.getTracks().forEach(x=>x.stop())}catch(e){}PJ=null;
     const box=$("#room");
-    try{const D=await loadDaily();box.innerHTML="";
-      CALL=D.createFrame(box,{iframeStyle:{width:"100%",height:"100%",border:"0",borderRadius:"12px"},showLeaveButton:false,showFullscreenButton:true,lang:["ar","en","fr","de","tr"].includes(lang)?lang:"en",
-        theme:{colors:{accent:"#7a1f2b",accentText:"#ffffff",background:"#1a1213",backgroundAccent:"#2a1b1d",baseText:"#f4ebe4",border:"#3d2a2d",mainAreaBg:"#120c0d",mainAreaBgAccent:"#2a1b1d",mainAreaText:"#ffffff",supportiveText:"#c9b8b0"}}});
-      CALL.on("left-meeting",()=>{if(view()==="class")startVideo(id,otherName)});
-      await CALL.join({url:tok.url,token:tok.token,startVideoOff:!cam,startAudioOff:!mic})}
-    catch(e){ // fallback: plain Daily page in a frame
+    try{const D=await loadDaily();if(!D.createCallObject)throw new Error("no call object");
+      box.innerHTML=`<div class="vcall" id="vcall"><div class="vc-main"><video id="vcR" autoplay playsinline></video><div class="vc-wait" id="vcWait">${ic("user")}<span>${esc(t("vcWaiting").replace("{n}",otherName||t("vcOther")))}</span></div>
+        <span class="vc-tag" id="vcRName"></span><span class="vc-muted" id="vcRMute" hidden>${ic("micOff")}</span></div>
+        <div class="vc-self" id="vcSelf"><video id="vcL" autoplay muted playsinline></video><div class="vc-off" id="vcLOff">${ic("videoOff")}</div><span class="vc-tag">${esc(t("you"))}</span></div>
+        <audio id="vcA" autoplay></audio><audio id="vcAs" autoplay></audio>
+        <div class="vc-bar"><button type="button" class="vcb" id="vcMic"></button><button type="button" class="vcb" id="vcCam"></button><button type="button" class="vcb" id="vcScr"></button><span class="vc-net" id="vcNet" title="${esc(t("vcNet"))}"><i></i><i></i><i></i></span></div>
+        <div class="vc-note" id="vcNote" role="status" hidden></div></div>`;
+      const call=D.createCallObject({subscribeToTracksAutomatically:true});CALL=call;
+      const setSrc=(el,tracks)=>{tracks=tracks.filter(Boolean);const ids=tracks.map(x=>x.id).join(",");if(el.dataset.ids===ids)return;el.dataset.ids=ids;el.srcObject=tracks.length?new MediaStream(tracks):null};
+      const playable=tr=>tr&&tr.state==="playable"&&tr.persistentTrack?tr.persistentTrack:null;
+      const note=(m,ms=3000)=>{const n=$("#vcNote");if(!n)return;n.textContent=m;n.hidden=!m;clearTimeout(note.t);if(m&&ms)note.t=setTimeout(()=>{n.hidden=true},ms)};
+      const paintBar=()=>{const L=call.participants().local;if(!L)return;const a=!!L.audio,v=!!L.video,sc=!!playable(L.tracks.screenVideo);
+        const bt=(id,on,i1,i2,l1,l2)=>{const b=$(id);if(!b)return;b.innerHTML=ic(on?i1:i2)+`<span>${esc(t(on?l1:l2))}</span>`;b.classList.toggle("off",!on);b.setAttribute("aria-pressed",String(on))};
+        bt("#vcMic",a,"mic","micOff","micOn","micOffL");bt("#vcCam",v,"video","videoOff","camOn","camOffL");
+        const sb2=$("#vcScr");if(sb2){sb2.innerHTML=ic(sc?"screenOff":"screen")+`<span>${esc(t(sc?"vcStopShare":"vcShare"))}</span>`;sb2.classList.toggle("on",sc)}
+        try{localStorage.setItem("darsak-mic",a?"1":"0");localStorage.setItem("darsak-cam",v?"1":"0")}catch(e){}};
+      const update=()=>{if(!$("#vcall"))return;const ps=call.participants();const L=ps.local;const R=Object.values(ps).find(p=>!p.local);
+        if(L){const lv=playable(L.tracks.video);setSrc($("#vcL"),[lv]);$("#vcLOff").hidden=!!lv}
+        if(R){const scr=playable(R.tracks.screenVideo),cam=playable(R.tracks.video);setSrc($("#vcR"),[scr||cam]);$("#vcall").classList.toggle("sharing",!!scr);
+          setSrc($("#vcA"),[playable(R.tracks.audio)]);setSrc($("#vcAs"),[playable(R.tracks.screenAudio)]);
+          $("#vcWait").hidden=!!(scr||cam);$("#vcWait").querySelector("span").textContent=scr||cam?"":t(R.video?"vcConnecting":"vcCamOffOther").replace("{n}",R.user_name||otherName);
+          $("#vcRName").textContent=R.user_name||otherName||"";$("#vcRMute").hidden=!!R.audio}
+        else{setSrc($("#vcR"),[]);setSrc($("#vcA"),[]);setSrc($("#vcAs"),[]);$("#vcWait").hidden=false;$("#vcWait").querySelector("span").textContent=t("vcWaiting").replace("{n}",otherName||t("vcOther"));$("#vcRName").textContent="";$("#vcRMute").hidden=true}
+        paintBar()};
+      ["joined-meeting","participant-joined","participant-updated","participant-left","track-started","track-stopped"].forEach(ev=>call.on(ev,update));
+      call.on("participant-joined",e=>{if(!e.participant.local)note(t("vcJoined").replace("{n}",e.participant.user_name||otherName))});
+      call.on("participant-left",e=>{if(!e.participant.local)note(t("vcLeft").replace("{n}",e.participant.user_name||otherName),5000)});
+      call.on("network-quality-change",e=>{const n=$("#vcNet");if(n)n.dataset.q=e.threshold||"good";if(e.threshold==="very-low")note(t("vcNetLow"),5000)});
+      call.on("camera-error",()=>note(t("pjDevErr"),6000));
+      call.on("error",e=>{note(t("errGeneric")+": "+(e?.errorMsg||""),0)});
+      call.on("left-meeting",()=>{if(view()==="class"&&CALL===call){CALL=null;try{call.destroy()}catch(_){}startVideo(id,otherName)}});
+      $("#vcMic").onclick=()=>{const L=call.participants().local;call.setLocalAudio(!L.audio);setTimeout(update,50)};
+      $("#vcCam").onclick=()=>{const L=call.participants().local;call.setLocalVideo(!L.video);setTimeout(update,50)};
+      $("#vcScr").onclick=async()=>{const L=call.participants().local;try{if(playable(L.tracks.screenVideo))await call.stopScreenShare();else{if(!navigator.mediaDevices?.getDisplayMedia)return note(t("vcNoShare"),5000);await call.startScreenShare()}}catch(e){}setTimeout(update,300)};
+      $("#vcSelf").onclick=()=>$("#vcall").classList.toggle("selfbig");
+      await call.join({url:tok.url,token:tok.token,startVideoOff:!cam,startAudioOff:!mic});update()}
+    catch(e){ // fallback: Daily's own screen in a frame
+      try{CALL&&CALL.destroy()}catch(_){}CALL=null;
       box.innerHTML="";const f=document.createElement("iframe");f.allow="camera; microphone; fullscreen; display-capture; autoplay";
       f.src=tok.url+"?t="+encodeURIComponent(tok.token);f.title=t("classH");box.appendChild(f)}};
 }
@@ -1416,6 +1581,7 @@ function renderTeach(){
   ${up&&up.status==="rejected"&&!pend?`<div class="notice no"><b>${esc(t("updRejH"))}</b>${up.note?`<div>${esc(t("adminNote"))}: ${esc(up.note)}</div>`:""}</div>`:""}
   ${up&&up.status==="approved"&&!pend&&Date.now()-Date.parse(up.reviewed_at||0)<7*864e5?`<div class="notice ok">${ii("checkCircle")}${esc(t("updOk"))}</div>`:""}
   <div class="paycard avail" id="availCard"></div>
+  <div class="paycard avail" id="offCard"></div>
   <div class="notice">${ii("gift")}${esc(t("trialTeachNote"))}</div>
   <form class="f" id="tf">
   <div class="media"><div><label>${esc(t("photoReq"))}</label><div class="who"><span id="tPhotoBox"></span><label class="btn alt sm" style="cursor:pointer">${esc(t("changePhoto"))}<input type="file" id="tPhoto" accept="image/*" hidden></label></div></div>
@@ -1429,7 +1595,7 @@ function renderTeach(){
   <div class="two"><div><label for="tp">${esc(t("priceL"))} <small>(${esc(t("priceMax"))})</small></label><input id="tp" type="number" min="1" max="5000" step="1" required dir="ltr"></div><div><label for="tw">${esc(t("wa"))}</label><input id="tw" type="tel" dir="ltr" required></div></div>
   <div><label for="tb">${esc(t("bio"))}</label><textarea id="tb" required maxlength="1500"></textarea><div class="tag">${esc(t("hiddenNums"))}</div></div>
   <div><button class="btn acc" id="tsave">${esc(t(live?(pend?"updResend":"updSend"):"submit"))}</button></div></form></div></section>`;
-  drawAvail($("#availCard"));
+  drawAvail($("#availCard"));drawDaysOff($("#offCard"));
   if($("#updW"))$("#updW").onclick=async e=>{const b=e.target;if(!confirmTap(b))return;b.disabled=true;try{await q(sb.rpc("withdraw_tutor_update"));tf=null;toast(t("saved"));await refresh()}catch(err){fail(err);b.disabled=false}};
   $("#tn").value=m?.name||S.profile?.full_name||"";$("#tc").value=ctryOf(m?.country)?m.country:"Egypt";{const fp=()=>{$("#tcFlag").innerHTML=flagImg($("#tc").value)+" "+esc(t("ctryShown"))};$("#tc").onchange=fp;fp()}$("#th").value=m?.headline||"";
   $("#tp").value=m?.price??200;$("#tw").value=S.profile?.whatsapp||"";$("#tb").value=m?.bio||"";
@@ -1609,13 +1775,16 @@ function renderMoney(){
   <div><label for="scomm">${esc(t("comm"))}</label><input id="scomm" type="number" min="0" max="99" step="1" dir="ltr" style="max-width:140px"></div>
   <div class="two"><div><label for="s_p5">${esc(t("pkg5L"))}</label><input id="s_p5" type="number" min="0" max="50" step="1" dir="ltr" style="max-width:140px"></div><div><label for="s_p10">${esc(t("pkg10L"))}</label><input id="s_p10" type="number" min="0" max="50" step="1" dir="ltr" style="max-width:140px"></div></div>
   <div class="tag" style="margin-top:-6px">${esc(t("pkgSetHelp"))}</div>
-  <div><button class="btn sm" id="ssave">${esc(t("saveSet"))}</button></div></form></div></section>`;
+  <div><label>${esc(t("fxAdminL"))}</label><div class="two">${["SAR","AED","USD"].map(c=>`<div><label for="fx_${c}" class="tag">1 ${c} = ? EGP</label><input id="fx_${c}" type="number" min="0.01" step="0.01"></div>`).join("")}</div><div class="tag">${esc(t("fxAdminHelp"))}</div></div>
+  <div><button class="btn sm" id="ssave">${esc(t("saveSet"))}</button></div></form>
+  <div class="paycard" id="promoAdm" style="margin-top:26px"></div></div></section>`;
+  drawPromoAdmin($("#promoAdm"));["SAR","AED","USD"].forEach(c=>{const el=$("#fx_"+c);if(el)el.value=(st.fx||{})[c]??""});
   const pi0=payInfo();const KEYS=[...PAYF.instapay,...PAYF.wallet,...PAYF.bank].map(x=>x[0]).concat(["pay_note"]);
   KEYS.forEach(k=>{const el=$("#s_"+k);if(el)el.value=pi0[k]||""});$("#scomm").value=st.commission_pct??0;$("#s_email").value=st.contact_email||"";$("#s_cwa").value=st.contact_whatsapp||"";$("#s_hold").value=st.payout_hold_hours??24;$("#s_test").checked=!!st.test_join_anytime;if($("#s_free"))$("#s_free").checked=st.free_first_trial!==false;$("#s_p5").value=st.pkg5_pct??5;$("#s_p10").value=st.pkg10_pct??10;
   $("#sf").onsubmit=e=>{e.preventDefault();const c=Math.min(99,Math.max(0,+$("#scomm").value||0));
     const pi={};KEYS.forEach(k=>{const v=($("#s_"+k)?.value||"").trim();if(v)pi[k]=v});
     const legacyBank=PAYF.bank.filter(([k])=>pi[k]).map(([k,l])=>t(l)+": "+pi[k]).join("\n");
-    adminRun($("#ssave"),()=>q(sb.from("settings").update({pay_info:pi,contact_email:$("#s_email").value.trim(),contact_whatsapp:$("#s_cwa").value.trim(),test_join_anytime:$("#s_test").checked,...($("#s_free")?{free_first_trial:$("#s_free").checked}:{}),pkg5_pct:Math.min(50,Math.max(0,Math.round(+$("#s_p5").value||0))),pkg10_pct:Math.min(50,Math.max(0,Math.round(+$("#s_p10").value||0))),payout_hold_hours:Math.min(168,Math.max(1,Math.round(+$("#s_hold").value||24))),instapay_address:pi.instapay_handle||pi.instapay_phone||"",bank_details:legacyBank,commission_pct:c}).eq("id",1)))};
+    adminRun($("#ssave"),()=>q(sb.from("settings").update({pay_info:pi,contact_email:$("#s_email").value.trim(),contact_whatsapp:$("#s_cwa").value.trim(),test_join_anytime:$("#s_test").checked,...($("#s_free")?{free_first_trial:$("#s_free").checked}:{}),fx:Object.fromEntries(["SAR","AED","USD"].map(c=>[c,+($("#fx_"+c)?.value||0)]).filter(([,v])=>v>0)),pkg5_pct:Math.min(50,Math.max(0,Math.round(+$("#s_p5").value||0))),pkg10_pct:Math.min(50,Math.max(0,Math.round(+$("#s_p10").value||0))),payout_hold_hours:Math.min(168,Math.max(1,Math.round(+$("#s_hold").value||24))),instapay_address:pi.instapay_handle||pi.instapay_phone||"",bank_details:legacyBank,commission_pct:c}).eq("id",1)))};
   $("#app").querySelectorAll("[data-top]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_review_topup",{p_id:btn.dataset.top,p_approve:btn.dataset.ok==="1"})))});
   $("#app").querySelectorAll("[data-wd]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_review_withdrawal",{p_id:btn.dataset.wd,p_paid:btn.dataset.ok==="1"})))});
 }
@@ -1928,7 +2097,7 @@ const bubbleTime=d=>hm(d);
 function msgHtml(list){let out="",lastDay="";
   list.forEach(m=>{const dd=new Date(m.created_at).toDateString();if(dd!==lastDay){lastDay=dd;out+=`<div class="dsep"><span>${esc(day(new Date(m.created_at)))}</span></div>`}
     const mine=m.sender_id===uid();
-    out+=`<div class="bub ${mine?"me":"them"}${m.image_path?" hasimg":""}">${m.image_path?`<button type="button" class="bimg" data-img="${esc(m.image_path)}" aria-label="${esc(t("openPhoto"))}"><img alt="" data-chatimg="${esc(m.image_path)}"></button>`:""}${m.body?`<div class="bt">${esc(m.body)}</div>`:""}<div class="bm">${esc(bubbleTime(m.created_at))}${mine?`<span class="tick${m.read_at?" read":""}" title="${esc(t(m.read_at?"seen":"sent"))}">${m.read_at?ic("checks"):ic("check")}</span>`:""}</div></div>`});
+    out+=`<div class="bub ${mine?"me":"them"}${m.image_path&&!m.file_name?" hasimg":""}">${m.image_path&&m.file_name?`<button type="button" class="bfile" data-file="${esc(m.image_path)}" data-fname="${esc(m.file_name)}"><span class="fileic">${ic("file")}</span><span class="bf-t"><b>${esc(m.file_name)}</b><small>${esc((m.file_name.split(".").pop()||"").toUpperCase())}${m.file_size?" · "+esc(fileSize(m.file_size)):""}</small></span>${ic("download")}</button>`:m.image_path?`<button type="button" class="bimg" data-img="${esc(m.image_path)}" aria-label="${esc(t("openPhoto"))}"><img alt="" data-chatimg="${esc(m.image_path)}"></button>`:""}${m.body?`<div class="bt">${esc(m.body)}</div>`:""}<div class="bm">${esc(bubbleTime(m.created_at))}${mine?`<span class="tick${m.read_at?" read":""}" title="${esc(t(m.read_at?"seen":"sent"))}">${m.read_at?ic("checks"):ic("check")}</span>`:""}</div></div>`});
   return out||`<div class="empty" style="padding:24px">${esc(t("noMsgsYet"))}</div>`}
 async function loadThreads(){try{const {data}=await sb.rpc("my_threads");S.threads=data||[]}catch(e){}}
 async function loadConv(other){const me=uid();
@@ -1938,7 +2107,7 @@ let msgTab="inbox";
 function threadsHtml(curId){const all=S.threads||[];const arch=all.filter(x=>x.archived),th=msgTab==="archived"?arch:all.filter(x=>!x.archived);
   const tabs=`<div class="thtabs" role="tablist"><button type="button" role="tab" data-mt="inbox" aria-selected="${msgTab!=="archived"}" class="${msgTab!=="archived"?"on":""}">${ii("inbox")}${esc(t("chatsTab"))}</button><button type="button" role="tab" data-mt="archived" aria-selected="${msgTab==="archived"}" class="${msgTab==="archived"?"on":""}">${ii("archive")}${esc(t("archivedTab"))}${arch.length?` <small>${arch.length}</small>`:""}</button></div>`;
   return tabs+(th.length?th.map(x=>`<a class="thr${x.other_id===curId?" on":""}" href="#messages/${esc(x.other_id)}">${avatarHtml(x.other_photo,x.other_name,x.other_id)}<div class="th-b"><div class="th-r"><b>${esc(x.other_name||"")}${x.other_role==="student"?stuFlag(x.other_id):""}</b><small>${esc(hm(x.last_at))}</small></div>
-    <div class="th-r"><span class="th-l">${x.last_mine?esc(t("you"))+": ":""}${x.last_image&&!x.last_body?ii("image")+esc(t("photoMsg")):esc(String(x.last_body||"").slice(0,80))}</span>${+x.unread?`<span class="badge">${+x.unread}</span>`:""}</div></div></a>`).join("")
+    <div class="th-r"><span class="th-l">${x.last_mine?esc(t("you"))+": ":""}${x.last_file&&!x.last_body?ii("clip")+esc(x.last_file):x.last_image&&!x.last_body?ii("image")+esc(t("photoMsg")):esc(String(x.last_body||"").slice(0,80))}</span>${+x.unread?`<span class="badge">${+x.unread}</span>`:""}</div></div></a>`).join("")
    :msgTab==="archived"?`<div class="empty" style="padding:22px">${esc(t("noArchived"))}</div>`:`<div class="empty" style="padding:22px">${esc(t(isStudent()?"noThreadsS":"noThreadsT"))}${isStudent()?`<div style="margin-top:10px"><a class="btn sm" href="#find" style="text-decoration:none">${esc(t("find"))}</a></div>`:""}</div>`)}
 function wireThreads(curId){const box=$("#thList");if(!box)return;box.innerHTML=threadsHtml(curId);
   if(isTutor()||isAdmin())loadStuCountries((S.threads||[]).filter(x=>x.other_role==="student").map(x=>x.other_id)).then(ch=>{if(ch&&$("#thList")&&Object.values(S.sc).some(Boolean)){$("#thList").innerHTML=threadsHtml(curId);$("#thList").querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{msgTab=b.dataset.mt;wireThreads(curId)})}});box.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{msgTab=b.dataset.mt;wireThreads(curId)})}
@@ -1952,6 +2121,9 @@ async function shrinkImage(file){const url=URL.createObjectURL(file);try{const i
   const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
   const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(r,"image/jpeg",0.85))}finally{URL.revokeObjectURL(url)}}
+const EMOJIS=["😀","😂","😊","😍","🥰","😉","😎","🤔","😅","😢","😮","🙏","👍","👎","👏","🙌","💪","👋","🤝","✌️","👌","❤️","💯","🔥","⭐","🎉","✅","❌","❓","📚","✏️","📝","📖","🧠","💡","⏰","📅","🎓","🏆","🎯","☕","🌙","😴","🤓","🥳","😇","🤩","🙂"];
+const FILE_TYPES={pdf:"application/pdf",doc:"application/msword",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",ppt:"application/vnd.ms-powerpoint",pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation",xls:"application/vnd.ms-excel",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",txt:"text/plain"};
+const fileSize=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
 const CONTACT_RX=/(@[A-Za-z0-9_.]{2,})|([A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,})|(instagram|insta|snapchat|tiktok|telegram|facebook|wa\.me|t\.me|انستا|انستجرام|سناب|تيك ?توك|فيس|واتس)|([0-9٠-٩][0-9٠-٩ \-]{8,})/i;
 async function renderMessages(){
   if(!uid()){location.hash="login";return}
@@ -1969,12 +2141,13 @@ async function renderMessages(){
    `<div class="chat-h"><a class="btn alt sm back" href="#messages" aria-label="${esc(t("backL"))}">${ic("prev","flip")}</a>${avatarHtml(cur.other_photo,cur.other_name,cur.other_id)}<div style="flex:1"><b>${esc(cur.other_name||"")}</b>${cur.other_role==="student"?stuFlag(cur.other_id):""}<span class="tag">${esc(t("role_"+(cur.other_role||"student")))}</span></div>${(S.threads||[]).some(x=>x.other_id===other)?`<button type="button" class="btn ghost sm" id="archBtn">${ii(cur.archived?"inbox":"archive")}<span>${esc(t(cur.archived?"unarchiveB":"archiveB"))}</span></button>`:""}</div>
     <div class="chat-l" id="msgList" aria-live="polite"><div class="spin">…</div></div>
     ${cur.other_role!=="admin"&&!isAdmin()?`<div class="tag chat-note">${esc(t("hiddenNums"))}</div>`:""}
-    <div class="attprev" id="attPrev" hidden></div><form class="chat-f" id="msgF"><label class="iconbtn" id="attB" title="${esc(t("attachPhoto"))}" aria-label="${esc(t("attachPhoto"))}">${ic("image")}<input type="file" id="attF" accept="image/*" hidden></label><textarea id="msgT" rows="1" maxlength="2000" placeholder="${esc(t("typeMsg"))}" aria-label="${esc(t("typeMsg"))}"></textarea><button class="btn acc" id="msgS" aria-label="${esc(t("send"))}">${ic("send","flip")}<span>${esc(t("send"))}</span></button></form>`}
+    <div class="attprev" id="attPrev" hidden></div><form class="chat-f" id="msgF"><label class="iconbtn" id="attB" title="${esc(t("attachFile"))}" aria-label="${esc(t("attachFile"))}">${ic("clip")}<input type="file" id="attF" accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt" hidden></label><div class="emo-w"><button type="button" class="iconbtn" id="emoB" title="${esc(t("emojiL"))}" aria-label="${esc(t("emojiL"))}" aria-expanded="false">${ic("smile")}</button><div class="emo-pop" id="emoP" hidden role="dialog" aria-label="${esc(t("emojiL"))}">${EMOJIS.map(e=>`<button type="button" data-emo="${e}">${e}</button>`).join("")}</div></div><textarea id="msgT" rows="1" maxlength="2000" placeholder="${esc(t("typeMsg"))}" aria-label="${esc(t("typeMsg"))}"></textarea><button class="btn acc" id="msgS" aria-label="${esc(t("send"))}">${ic("send","flip")}<span>${esc(t("send"))}</span></button></form>`}
    </div></div></div></section>`;
   if(cur&&cur.archived)msgTab="archived";wireThreads(other);
   if(!other||!cur){conv=null;return}
   const list=$("#msgList");
-  $("#app").onclick=e=>{const b=e.target.closest(".bimg");if(!b)return;const u=IMGURL.get(b.dataset.img);if(u)sheetOpen(`<img class="photoview" src="${esc(u)}" alt=""><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${ii("download")}${esc(t("openFull"))}</a><button type="button" class="btn sm" id="pvX">${esc(t("close"))}</button></div>`);$("#pvX").onclick=closeM};
+  $("#app").onclick=async e=>{const fb=e.target.closest(".bfile");if(fb){try{const {data,error}=await sb.storage.from("chat").createSignedUrl(fb.dataset.file,600,{download:fb.dataset.fname});if(error)throw error;const a=document.createElement("a");a.href=data.signedUrl;a.rel="noopener";a.target="_blank";document.body.appendChild(a);a.click();a.remove()}catch(err){fail(err)}return}
+    const b=e.target.closest(".bimg");if(!b)return;const u=IMGURL.get(b.dataset.img);if(u)sheetOpen(`<img class="photoview" src="${esc(u)}" alt=""><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${ii("download")}${esc(t("openFull"))}</a><button type="button" class="btn sm" id="pvX">${esc(t("close"))}</button></div>`);$("#pvX").onclick=closeM};
   if($("#archBtn"))$("#archBtn").onclick=async()=>{const on=!cur.archived;try{await q(sb.rpc("set_chat_archived",{p_other:other,p_on:on}));toast(t(on?"archivedT":"unarchivedT"));msgTab="inbox";
     if(on){await loadThreads();location.hash="messages";}else{await loadThreads();renderMessages()}}catch(e){fail(e)}};
   const draw=(stick=true)=>{const atBottom=list.scrollHeight-list.scrollTop-list.clientHeight<80;list.innerHTML=msgHtml(conv.list);list.dataset.stick=(stick||atBottom)?"1":"0";if(stick||atBottom)list.scrollTop=list.scrollHeight;fillChatImgs(list)};
@@ -1984,13 +2157,27 @@ async function renderMessages(){
   ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("#msgF").requestSubmit()}};
   if(matchMedia("(min-width:800px)").matches)ta.focus();
   let att=null;const prev=$("#attPrev");
-  const showAtt=()=>{if(!att){prev.hidden=true;prev.innerHTML="";return}prev.hidden=false;prev.innerHTML=`<img src="${att.url}" alt=""><span>${esc(t("photoReady"))}</span><button type="button" class="iconbtn" id="attX" aria-label="${esc(t("removeL"))}">${ic("x")}</button>`;$("#attX").onclick=()=>{URL.revokeObjectURL(att.url);att=null;showAtt()}};
-  $("#attF").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!/^image\//.test(f.type))return toast(t("photoOnly"));
-    try{const blob=await shrinkImage(f);if(!blob||blob.size>5*1048576)return toast(t("photoBig"));if(att)URL.revokeObjectURL(att.url);att={blob,url:URL.createObjectURL(blob)};showAtt();ta.focus()}catch(err){toast(t("photoOnly"))}};
+  const showAtt=()=>{if(!att){prev.hidden=true;prev.innerHTML="";return}prev.hidden=false;
+    prev.innerHTML=`${att.url?`<img src="${att.url}" alt="">`:`<span class="fileic">${ic("file")}</span>`}<span>${esc(att.name?att.name+" · "+fileSize(att.blob.size):t("photoReady"))}</span><button type="button" class="iconbtn" id="attX" aria-label="${esc(t("removeL"))}">${ic("x")}</button>`;
+    $("#attX").onclick=()=>{if(att.url)URL.revokeObjectURL(att.url);att=null;showAtt()}};
+  $("#attF").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+    if(/^image\/(jpeg|png|webp|gif|heic|heif)/.test(f.type)||/\.(jpe?g|png|webp|heic)$/i.test(f.name)){
+      try{const blob=await shrinkImage(f);if(!blob||blob.size>5*1048576)return toast(t("photoBig"));if(att&&att.url)URL.revokeObjectURL(att.url);att={blob,url:URL.createObjectURL(blob),ext:"jpg",type:"image/jpeg"};showAtt();ta.focus()}catch(err){toast(t("photoOnly"))}return}
+    const ext=(f.name.split(".").pop()||"").toLowerCase();const TY=FILE_TYPES[ext];
+    if(!TY)return toast(t("fileType2"));if(f.size>10*1048576)return toast(t("fileBig"));
+    if(att&&att.url)URL.revokeObjectURL(att.url);att={blob:f,url:null,ext,type:f.type||TY,name:f.name.slice(0,120)};showAtt();ta.focus()};
+  // emoji picker
+  const emoB=$("#emoB"),emoP=$("#emoP");
+  const emoClose=()=>{emoP.hidden=true;emoB.setAttribute("aria-expanded","false")};
+  emoB.onclick=()=>{emoP.hidden=!emoP.hidden;emoB.setAttribute("aria-expanded",String(!emoP.hidden))};
+  emoP.querySelectorAll("[data-emo]").forEach(b=>b.onclick=()=>{const e2=b.dataset.emo;const st=ta.selectionStart??ta.value.length,en=ta.selectionEnd??ta.value.length;
+    ta.value=ta.value.slice(0,st)+e2+ta.value.slice(en);const pos=st+e2.length;ta.focus();try{ta.setSelectionRange(pos,pos)}catch(_){}grow()});
+  document.addEventListener("click",ev=>{if(!ev.target.closest(".emo-w"))emoClose()});
+  ta.addEventListener("keydown",ev=>{if(ev.key==="Escape")emoClose()});
   $("#msgF").onsubmit=async e=>{e.preventDefault();const body=ta.value.trim();if(!body&&!att)return;const btn=$("#msgS");btn.disabled=true;
-    try{let path=null;if(att){path=uid()+"/"+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10))+".jpg";
-        const up=await sb.storage.from("chat").upload(path,att.blob,{contentType:"image/jpeg",upsert:false});if(up.error)throw up.error}
-      await q(sb.rpc("send_message",{p_to:other,p_body:body,p_image:path}));ta.value="";grow();if(att){URL.revokeObjectURL(att.url);att=null;showAtt()}
+    try{let path=null;if(att){path=uid()+"/"+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10))+"."+(att.ext||"jpg");
+        if(att.name)toast(t("uploadingFile"));const up=await sb.storage.from("chat").upload(path,att.blob,{contentType:att.type||"image/jpeg",upsert:false});if(up.error)throw up.error}
+      await q(sb.rpc("send_message",{p_to:other,p_body:body,p_image:path,p_name:att&&att.name?att.name:null,p_size:att&&att.name?att.blob.size:null}));ta.value="";grow();if(att){if(att.url)URL.revokeObjectURL(att.url);att=null;showAtt()}
       if(body&&CONTACT_RX.test(body)&&cur.other_role!=="admin")toast(t("contactHiddenT"));
       conv.list=await loadConv(other);draw(true);await loadThreads();wireThreads(other)}
     catch(err){fail(err)}btn.disabled=false;ta.focus()};
@@ -2133,7 +2320,7 @@ window.addEventListener("hashchange",async()=>{window.scrollTo(0,0);closeM();if(
 (async()=>{
   if(!sb){render();return}
   const {data}=await sb.auth.getSession();S.session=data.session;
-  await loadAll();msgSubscribe();render();
+  await loadAll();msgSubscribe();render();if(dispCur()!=="EGP")loadFx();
   let last=uid();
   sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")setTimeout(showNewPassword,300)});
   sb.auth.onAuthStateChange(async(_ev,session)=>{S.session=session;if(uid()===last)return;last=uid();
