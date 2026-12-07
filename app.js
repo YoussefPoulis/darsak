@@ -74,13 +74,22 @@ const HOURS=["10:00","14:00","17:00","19:00","21:00"];
 const CTRY=[["Egypt","eg","مصر"],["Saudi Arabia","sa","السعودية"],["UAE","ae","الإمارات"],["Kuwait","kw","الكويت"],["Qatar","qa","قطر"],["Bahrain","bh","البحرين"],["Oman","om","عُمان"],["Jordan","jo","الأردن"],["Lebanon","lb","لبنان"],["Palestine","ps","فلسطين"],["Syria","sy","سوريا"],["Iraq","iq","العراق"],["Yemen","ye","اليمن"],["Sudan","sd","السودان"],["Libya","ly","ليبيا"],["Tunisia","tn","تونس"],["Algeria","dz","الجزائر"],["Morocco","ma","المغرب"],["Mauritania","mr","موريتانيا"],["Somalia","so","الصومال"],["Turkey","tr","تركيا"],["United Kingdom","gb","المملكة المتحدة"],["United States","us","الولايات المتحدة"],["Canada","ca","كندا"],["Ireland","ie","أيرلندا"],["Australia","au","أستراليا"],["New Zealand","nz","نيوزيلندا"],["South Africa","za","جنوب أفريقيا"],["Germany","de","ألمانيا"],["France","fr","فرنسا"],["Spain","es","إسبانيا"],["Italy","it","إيطاليا"],["Netherlands","nl","هولندا"],["Belgium","be","بلجيكا"],["Switzerland","ch","سويسرا"],["Austria","at","النمسا"],["Sweden","se","السويد"],["Russia","ru","روسيا"],["India","in","الهند"],["Pakistan","pk","باكستان"],["Nigeria","ng","نيجيريا"],["Kenya","ke","كينيا"],["Philippines","ph","الفلبين"],["Malaysia","my","ماليزيا"],["Indonesia","id","إندونيسيا"],["China","cn","الصين"],["Japan","jp","اليابان"],["South Korea","kr","كوريا الجنوبية"],["Brazil","br","البرازيل"],["Mexico","mx","المكسيك"],["Other","","أخرى"]];
 const COUNTRIES=CTRY.map(c=>c[0]);
 const ctryOf=n=>CTRY.find(c=>c[0]===n)||null;
-const ctryName=n=>{const c=ctryOf(n);return c?(lang==="ar"?c[2]:c[0]):(n||"")};
+const ctryName=n=>{const c=ctryOf(n);if(!c)return n||"";if(lang==="ar")return c[2];if(lang!=="en"&&c[1]){const d=DNr("region");const v=d&&d.of(c[1].toUpperCase());if(v)return v}return c[0]};
 const flagImg=(n,cls="flag")=>{const c=ctryOf(n);return c&&c[1]?`<img class="${cls}" src="https://flagcdn.com/w40/${c[1]}.png" srcset="https://flagcdn.com/w80/${c[1]}.png 2x" width="20" height="15" alt="" title="${esc(ctryName(n))}" loading="lazy">`:""};
 const COLORS=["#7a1f2b","#c2410c","#7c3aed","#0369a1","#b45309","#be123c","#15803d","#4338ca"];
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let lang="ar";try{lang=localStorage.getItem("darsak-lang")||"ar"}catch(e){}
+const LANGLIST=[["ar","العربية","Arabic"],["en","English","English"],["fr","Français","French"],["de","Deutsch","German"],["tr","Türkçe","Turkish"]];
+const LOC={ar:"ar-EG",en:"en-GB",fr:"fr-FR",de:"de-DE",tr:"tr-TR"};
+let lang="ar";try{lang=localStorage.getItem("darsak-lang")||"ar"}catch(e){}if(!LANGLIST.some(x=>x[0]===lang))lang="ar";
+const XL=()=>(window.DARSAK_I18N||{})[lang]||null;
+const LANG_V="29";
+function langReady(l){return l==="ar"||l==="en"||!!(window.DARSAK_I18N||{})[l]}
+function loadLang(l){return new Promise(res=>{if(langReady(l))return res(true);const sc=document.createElement("script");sc.src="i18n/"+l+".js?v="+LANG_V;sc.onload=()=>res(true);sc.onerror=()=>res(false);document.head.appendChild(sc)})}
+function applyLangPack(l){const P=(window.DARSAK_I18N||{})[l];if(!P)return;T[l]=Object.assign({},T.en,P.t||{});if(P.days)DAYS[l]=P.days}
+async function setLang(l){if(!LANGLIST.some(x=>x[0]===l))return;if(!langReady(l)){toast("…");const ok=await loadLang(l);if(!ok){toast("Could not load this language. Check your connection.");return}}
+  applyLangPack(l);lang=l;try{localStorage.setItem("darsak-lang",l)}catch(e){}closeM();$("#app").innerHTML="";render()}
 Object.assign(T.en,{ratingL:"Rating",review1:"review",reviewsW:"reviews",newTeacher:"New teacher",unreadW:"unread",notifsH:"Notifications",
 fDays:"Days",fTime:"Time of day",fMore:"More",tod_morning:"Morning",tod_afternoon:"Afternoon",tod_evening:"Evening",tod_night:"Night",r4plus:"4 stars & up",clearF:"Clear filters",sortBy:"Sort by",
 sort_rec:"Recommended",sort_rating:"Top rated",sort_priceLo:"Lowest price",sort_priceHi:"Highest price",sort_lessons:"Most lessons",tzShown:"days and times in your time zone",
@@ -101,7 +110,7 @@ nBooked:"{n} booked a lesson on {at}",nCancelled:"The lesson on {at} with {n} wa
 nProblem:"{n} reported a problem with the lesson on {at}",nReviewAsk:"How was your lesson with {n}? Tap to rate",nRemind24:"Reminder: lesson with {n} tomorrow, {at}",nRemind1:"Your lesson with {n} starts in 1 hour ({at})",
 nTopOk:"Top-up of {x} approved",nTopNo:"Top-up of {x} was not approved",nWdPaid:"We sent you {x}",nWdNo:"Withdrawal of {x} rejected — the money is back in your balance",
 nApproved:"Your teacher profile is live",nUpdOk:"Your profile changes were approved",nUpdNo:"Your profile changes were not approved",nReview:"{n} rated you {r}/5",nOther:"Update",
-k_package_purchase:"Package bought",k_package_use:"Lesson from package",k_package_refund:"Package refund",discL:"discount",supBtn:"Help",supOpen:"Open help chat",supTitle:"Darsak help",supBotMode:"Assistant · answers in seconds",supHumanMode:"Darsak team · we reply as soon as we can",supBotName:"Darsak assistant",supTeam:"Darsak team",supYou:"You (Darsak)",supHello:"Hi! I'm Darsak's assistant. Ask me anything about lessons, booking, payments or teaching on Darsak — or tap “Talk to a person”.",supTyping:"typing",supQ1:"How do I book a lesson?",supQ2:"How do I pay / top up?",supQ3:"What is the trial lesson?",supQ4:"How do cancellations and refunds work?",supQ5:"How can I teach on Darsak?",supTalkHuman:"Talk to a person",supWaiting:"Our team will also see this conversation and can reply here — the assistant keeps helping meanwhile.",supAnswered:"Our team replied. You can keep writing here.",supPh:"Type your question…",supGuestHint:"Leave your name and email so we can reach you if you leave the page.",supSentTeam:"Sent to the Darsak team",nameL:"Name",contactH:"Contact us",contactSub:"Questions, problems or suggestions — we're happy to help. Our assistant answers right away, and our team reads every message.",contactChat:"Chat with us",contactChatSub:"Instant answers + our team",contactMail:"Email us",contactFormH:"Send a message to our team",contactMsg:"Your message",contactMsgPh:"Write your question or problem in detail (for a lesson or payment, add the date).",contactReplyHint:"We reply in the chat on this site (and by notification if you're logged in), usually within one working day.",contactSent:"Message sent — we'll reply in the chat.",supInboxH:"Support inbox",supFOpen:"Open",supFAll:"All",supPick:"Choose a conversation.",supNone:"No conversations yet.",supGuest:"Guest",supSt_bot:"Assistant",supSt_waiting:"Needs reply",supSt_answered:"Answered",supSt_closed:"Closed",supEmailBtn:"Email",supClose:"Close",supReopen:"Reopen",supBackBot:"Hand back to assistant",supReplyPh:"Write your reply…",supReplyUser:"They'll see your reply in the chat and get a notification.",supReplyGuest:"Guest: they see your reply when they open the chat on the same device. To be sure, also reply by email.",supReplied:"Reply sent",supportNav:"Support",nSupport:"New support message from {n}: {p}",nSupportReply:"Darsak team replied: {p}",recFailH:"The recording didn't save",recCamStopped:"The camera stopped during the recording (another app may have taken it, or the camera was disconnected).",recStall:"The camera isn't sending video. Close other apps that use the camera (Zoom, Teams, WhatsApp…), then stop and record again.",recTip1:"Close other apps or browser tabs that use the camera.",recTip2:"Keep this page open and in front while recording.",recTip3:"Or record the video with your phone camera and upload the file — this always works.",recUploadInstead:"Upload a video file instead",recFailed:"The recording didn't save properly (only {s} seconds were captured). Please record again — or record with your phone camera and upload the file.",recChecking:"Checking your recording…",instBtn:"Install the app",instNow:"Install now",instH:"Install the Darsak app",instSub:"Free · no app store needed · updates by itself",instIos1:"Tap the Share button at the bottom of Safari.",instIos2:"Scroll down and tap “Add to Home Screen”, then “Add”.",instIos3:"Open Darsak from the new د icon on your home screen, then turn on notifications in “My account”.",instIosSafari:"Open this page in Safari (iPhone only allows installing from Safari).",instAnd1:"Tap the ⋮ menu at the top right of Chrome.",instAnd2:"Tap “Install app” or “Add to Home screen”, then “Install”.",instAnd3:"Open Darsak from the new د icon on your home screen.",instPc1:"Click the install icon at the right end of the address bar (a small screen with a down arrow), or the ⋮ / ⋯ menu → “Install Darsak”.",instPc2:"Darsak opens in its own window and appears in your Start menu / Dock.",instAfter:"The app opens full screen, keeps you logged in and shows lesson reminders as phone notifications.",instShare:"Send this link to students and teachers:",copyL:"Copy",copiedT:"Link copied",installedT:"Darsak was installed",pushH:"Notifications on this phone / computer",pushOnTxt:"On — you get lesson reminders (24 hours and 1 hour before), bookings, cancellations and payments here, even when Darsak is closed.",pushOffTxt:"Get lesson reminders and updates as notifications on this device. Free, and you can turn them off any time.",pushBlocked:"Notifications are blocked for Darsak in this browser. Open the browser's site settings (the lock icon next to the address), allow Notifications, then reload.",pushIos:"On iPhone: tap Share then “Add to Home Screen”, open Darsak from the new icon, then turn notifications on here.",pushUnsupported:"This browser can't show notifications. Try Chrome, Edge, Firefox or Safari (on iPhone: add Darsak to the Home Screen first).",pushIosFirst:"On iPhone, add Darsak to the Home Screen first (Share → Add to Home Screen).",pushTest:"Send a test",pushTurnOff:"Turn off on this device",pushTurnOn:"Turn on notifications",pushOnToast:"Notifications are on",pushTestSent:"Test sent — it should pop up in a few seconds",pushDenied:"You didn't allow notifications. You can allow them later from the browser's site settings.",pushNagTxt:"Never miss a lesson: get reminders on this device 1 hour before each lesson.",notNow:"Not now",nTest:"Notifications work",verifiedL:"Verified",verifiedHelp:"Darsak checked this teacher's ID or certificates",verifiedOnly:"Verified teachers",verifyB:"Mark verified",unverifyB:"Remove badge",verifiedOn:"Verified on",nVerified:"Your profile is now verified — the badge shows on your card",hiddenNums:"Phone numbers and WhatsApp links are hidden. Please keep lessons and payments on Darsak — it protects you if something goes wrong.",mTrial:"Trial lessons income (100% Darsak)",mTrialN:"{n} trial lessons taught · teachers get nothing for trials",mTrialUp:"Upcoming trial lessons (paid, not yet taught)",mTotal:"Darsak total income (commission + trials)"});
+k_package_purchase:"Package bought",k_package_use:"Lesson from package",k_package_refund:"Package refund",discL:"discount",supBtn:"Help",supOpen:"Open help chat",supTitle:"Darsak help",supBotMode:"Assistant · answers in seconds",supHumanMode:"Darsak team · we reply as soon as we can",supBotName:"Darsak assistant",supTeam:"Darsak team",supYou:"You (Darsak)",supHello:"Hi! I'm Darsak's assistant. Ask me anything about lessons, booking, payments or teaching on Darsak — or tap “Talk to a person”.",supTyping:"typing",supQ1:"How do I book a lesson?",supQ2:"How do I pay / top up?",supQ3:"What is the trial lesson?",supQ4:"How do cancellations and refunds work?",supQ5:"How can I teach on Darsak?",supTalkHuman:"Talk to a person",supWaiting:"Our team will also see this conversation and can reply here — the assistant keeps helping meanwhile.",supAnswered:"Our team replied. You can keep writing here.",supPh:"Type your question…",supGuestHint:"Leave your name and email so we can reach you if you leave the page.",supSentTeam:"Sent to the Darsak team",nameL:"Name",contactH:"Contact us",contactSub:"Questions, problems or suggestions — we're happy to help. Our assistant answers right away, and our team reads every message.",contactChat:"Chat with us",contactChatSub:"Instant answers + our team",contactMail:"Email us",contactFormH:"Send a message to our team",contactMsg:"Your message",contactMsgPh:"Write your question or problem in detail (for a lesson or payment, add the date).",contactReplyHint:"We reply in the chat on this site (and by notification if you're logged in), usually within one working day.",contactSent:"Message sent — we'll reply in the chat.",supInboxH:"Support inbox",supFOpen:"Open",supFAll:"All",supPick:"Choose a conversation.",supNone:"No conversations yet.",supGuest:"Guest",supSt_bot:"Assistant",supSt_waiting:"Needs reply",supSt_answered:"Answered",supSt_closed:"Closed",supEmailBtn:"Email",supClose:"Close",supReopen:"Reopen",supBackBot:"Hand back to assistant",supReplyPh:"Write your reply…",supReplyUser:"They'll see your reply in the chat and get a notification.",supReplyGuest:"Guest: they see your reply when they open the chat on the same device. To be sure, also reply by email.",supReplied:"Reply sent",supportNav:"Support",nSupport:"New support message from {n}: {p}",nSupportReply:"Darsak team replied: {p}",recFailH:"The recording didn't save",recCamStopped:"The camera stopped during the recording (another app may have taken it, or the camera was disconnected).",recStall:"The camera isn't sending video. Close other apps that use the camera (Zoom, Teams, WhatsApp…), then stop and record again.",recTip1:"Close other apps or browser tabs that use the camera.",recTip2:"Keep this page open and in front while recording.",recTip3:"Or record the video with your phone camera and upload the file — this always works.",recUploadInstead:"Upload a video file instead",recFailed:"The recording didn't save properly (only {s} seconds were captured). Please record again — or record with your phone camera and upload the file.",recChecking:"Checking your recording…",instBtn:"Install the app",instNow:"Install now",instH:"Install the Darsak app",instSub:"Free · no app store needed · updates by itself",instIos1:"Tap the Share button at the bottom of Safari.",instIos2:"Scroll down and tap “Add to Home Screen”, then “Add”.",instIos3:"Open Darsak from the new د icon on your home screen, then turn on notifications in “My account”.",instIosSafari:"Open this page in Safari (iPhone only allows installing from Safari).",instAnd1:"Tap the ⋮ menu at the top right of Chrome.",instAnd2:"Tap “Install app” or “Add to Home screen”, then “Install”.",instAnd3:"Open Darsak from the new د icon on your home screen.",instPc1:"Click the install icon at the right end of the address bar (a small screen with a down arrow), or the ⋮ / ⋯ menu → “Install Darsak”.",instPc2:"Darsak opens in its own window and appears in your Start menu / Dock.",instAfter:"The app opens full screen, keeps you logged in and shows lesson reminders as phone notifications.",instShare:"Send this link to students and teachers:",copyL:"Copy",copiedT:"Link copied",installedT:"Darsak was installed",pushH:"Notifications on this phone / computer",pushOnTxt:"On — you get lesson reminders (24 hours and 1 hour before), bookings, cancellations and payments here, even when Darsak is closed.",pushOffTxt:"Get lesson reminders and updates as notifications on this device. Free, and you can turn them off any time.",pushBlocked:"Notifications are blocked for Darsak in this browser. Open the browser's site settings (the lock icon next to the address), allow Notifications, then reload.",pushIos:"On iPhone: tap Share then “Add to Home Screen”, open Darsak from the new icon, then turn notifications on here.",pushUnsupported:"This browser can't show notifications. Try Chrome, Edge, Firefox or Safari (on iPhone: add Darsak to the Home Screen first).",pushIosFirst:"On iPhone, add Darsak to the Home Screen first (Share → Add to Home Screen).",pushTest:"Send a test",pushTurnOff:"Turn off on this device",pushTurnOn:"Turn on notifications",pushOnToast:"Notifications are on",pushTestSent:"Test sent — it should pop up in a few seconds",pushDenied:"You didn't allow notifications. You can allow them later from the browser's site settings.",pushNagTxt:"Never miss a lesson: get reminders on this device 1 hour before each lesson.",notNow:"Not now",nTest:"Notifications work",verifiedL:"Verified",verifiedHelp:"Darsak checked this teacher's ID or certificates",verifiedOnly:"Verified teachers",verifyB:"Mark verified",unverifyB:"Remove badge",verifiedOn:"Verified on",nVerified:"Your profile is now verified — the badge shows on your card",hiddenNums:"Phone numbers, e-mails, Instagram and other social accounts are hidden automatically. Keep lessons and payments on Darsak — it protects you if something goes wrong.",mTrial:"Trial lessons income (100% Darsak)",mTrialN:"{n} trial lessons taught · teachers get nothing for trials",mTrialUp:"Upcoming trial lessons (paid, not yet taught)",mTotal:"Darsak total income (commission + trials)"});
 Object.assign(T.ar,{ratingL:"التقييم",review1:"تقييم",reviewsW:"تقييمات",newTeacher:"مدرّس جديد",unreadW:"غير مقروءة",notifsH:"الإشعارات",
 fDays:"الأيام",fTime:"وقت الدرس",fMore:"المزيد",tod_morning:"صباحًا",tod_afternoon:"ظهرًا",tod_evening:"مساءً",tod_night:"ليلًا",r4plus:"4 نجوم فأكثر",clearF:"مسح الفلاتر",sortBy:"ترتيب حسب",
 sort_rec:"الأنسب",sort_rating:"الأعلى تقييمًا",sort_priceLo:"الأقل سعرًا",sort_priceHi:"الأعلى سعرًا",sort_lessons:"الأكثر دروسًا",tzShown:"الأيام والأوقات بتوقيتك",
@@ -122,8 +131,8 @@ nBooked:"حجز {n} درسًا يوم {at}",nCancelled:"تم إلغاء درس {
 nProblem:"أبلغ {n} عن مشكلة في درس {at}",nReviewAsk:"كيف كان درسك مع {n}؟ اضغط للتقييم",nRemind24:"تذكير: درس مع {n} غدًا، {at}",nRemind1:"درسك مع {n} يبدأ خلال ساعة ({at})",
 nTopOk:"تمت الموافقة على شحن {x}",nTopNo:"لم تتم الموافقة على شحن {x}",nWdPaid:"أرسلنا لك {x}",nWdNo:"تم رفض سحب {x} وأُعيد المبلغ إلى رصيدك",
 nApproved:"ملفك كمدرّس منشور الآن",nUpdOk:"تمت الموافقة على تعديلات ملفك",nUpdNo:"لم تتم الموافقة على تعديلات ملفك",nReview:"قيّمك {n} بـ {r}/5",nOther:"تحديث",
-k_package_purchase:"شراء باقة",k_package_use:"درس من باقة",k_package_refund:"استرداد باقة",discL:"خصم",supBtn:"مساعدة",supOpen:"افتح محادثة المساعدة",supTitle:"مساعدة درسك",supBotMode:"المساعد · يرد خلال ثوانٍ",supHumanMode:"فريق درسك · نرد في أقرب وقت",supBotName:"مساعد درسك",supTeam:"فريق درسك",supYou:"أنت (درسك)",supHello:"أهلًا! أنا مساعد درسك. اسألني عن الدروس أو الحجز أو الدفع أو التدريس على درسك — أو اضغط «تحدّث مع شخص».",supTyping:"يكتب",supQ1:"كيف أحجز درسًا؟",supQ2:"كيف أدفع / أشحن رصيدي؟",supQ3:"ما هو الدرس التجريبي؟",supQ4:"كيف يتم الإلغاء والاسترداد؟",supQ5:"كيف أصبح مدرّسًا على درسك؟",supTalkHuman:"تحدّث مع شخص",supWaiting:"فريقنا سيرى هذه المحادثة ويمكنه الرد هنا — والمساعد يكمل مساعدتك في الوقت نفسه.",supAnswered:"رد فريقنا عليك. يمكنك متابعة الكتابة هنا.",supPh:"اكتب سؤالك…",supGuestHint:"اترك اسمك وبريدك لنتمكن من الرد عليك إذا غادرت الصفحة.",supSentTeam:"تم الإرسال إلى فريق درسك",nameL:"الاسم",contactH:"تواصل معنا",contactSub:"أسئلة أو مشاكل أو اقتراحات — يسعدنا مساعدتك. المساعد يرد فورًا، وفريقنا يقرأ كل رسالة.",contactChat:"تحدّث معنا",contactChatSub:"إجابات فورية + فريقنا",contactMail:"راسلنا بالبريد",contactFormH:"أرسل رسالة إلى فريقنا",contactMsg:"رسالتك",contactMsgPh:"اكتب سؤالك أو المشكلة بالتفصيل (إذا كانت عن درس أو دفع أضف التاريخ).",contactReplyHint:"نرد في المحادثة على الموقع (وبإشعار إذا كنت مسجّل الدخول)، عادةً خلال يوم عمل.",contactSent:"تم إرسال رسالتك — سنرد في المحادثة.",supInboxH:"صندوق الدعم",supFOpen:"مفتوحة",supFAll:"الكل",supPick:"اختر محادثة.",supNone:"لا توجد محادثات بعد.",supGuest:"زائر",supSt_bot:"المساعد",supSt_waiting:"تحتاج رد",supSt_answered:"تم الرد",supSt_closed:"مغلقة",supEmailBtn:"بريد",supClose:"إغلاق",supReopen:"إعادة فتح",supBackBot:"أعدها للمساعد",supReplyPh:"اكتب ردك…",supReplyUser:"سيرى ردك في المحادثة ويصله إشعار.",supReplyGuest:"زائر: يرى ردك عندما يفتح المحادثة من نفس الجهاز. للتأكد، رد عليه بالبريد أيضًا.",supReplied:"تم إرسال الرد",supportNav:"الدعم",nSupport:"رسالة دعم جديدة من {n}: {p}",nSupportReply:"رد فريق درسك: {p}",recFailH:"لم يُحفظ التسجيل",recCamStopped:"توقفت الكاميرا أثناء التسجيل (ربما استخدمها تطبيق آخر أو تم فصلها).",recStall:"الكاميرا لا ترسل فيديو. أغلق التطبيقات الأخرى التي تستخدم الكاميرا (Zoom، Teams، واتساب…) ثم أوقف وسجّل من جديد.",recTip1:"أغلق التطبيقات أو التبويبات الأخرى التي تستخدم الكاميرا.",recTip2:"اترك هذه الصفحة مفتوحة وفي المقدمة أثناء التسجيل.",recTip3:"أو صوّر الفيديو بكاميرا هاتفك وارفع الملف — هذه الطريقة تعمل دائمًا.",recUploadInstead:"ارفع ملف فيديو بدلًا من ذلك",recFailed:"لم يُحفظ التسجيل بشكل صحيح (تم التقاط {s} ثانية فقط). سجّل مرة أخرى، أو صوّر الفيديو بكاميرا هاتفك وارفع الملف.",recChecking:"جارٍ التحقق من التسجيل…",instBtn:"حمّل التطبيق",instNow:"ثبّت الآن",instH:"تثبيت تطبيق درسك",instSub:"مجانًا · بدون متجر تطبيقات · يتحدّث تلقائيًا",instIos1:"اضغط زر المشاركة أسفل متصفح Safari.",instIos2:"انزل واضغط «إضافة إلى الشاشة الرئيسية» ثم «إضافة».",instIos3:"افتح درسك من أيقونة د الجديدة على الشاشة الرئيسية، ثم فعّل الإشعارات من «حسابي».",instIosSafari:"افتح هذه الصفحة في Safari (الآيفون يسمح بالتثبيت من Safari فقط).",instAnd1:"اضغط قائمة ⋮ أعلى يمين متصفح Chrome.",instAnd2:"اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» ثم «تثبيت».",instAnd3:"افتح درسك من أيقونة د الجديدة على الشاشة الرئيسية.",instPc1:"اضغط أيقونة التثبيت في نهاية شريط العنوان (شاشة صغيرة عليها سهم)، أو قائمة ⋮ / ⋯ ← «تثبيت درسك».",instPc2:"سيفتح درسك في نافذة خاصة به ويظهر في قائمة ابدأ / Dock.",instAfter:"التطبيق يفتح بملء الشاشة، ويحفظ تسجيل دخولك، ويرسل تذكيرات الدروس كإشعارات على الهاتف.",instShare:"أرسل هذا الرابط للطلاب والمدرّسين:",copyL:"نسخ",copiedT:"تم نسخ الرابط",installedT:"تم تثبيت درسك",pushH:"الإشعارات على هذا الهاتف / الكمبيوتر",pushOnTxt:"مفعّلة — ستصلك تذكيرات الدروس (قبل 24 ساعة وقبل ساعة) والحجوزات والإلغاء والمدفوعات هنا، حتى لو كان درسك مغلقًا.",pushOffTxt:"استقبل تذكيرات الدروس والتحديثات كإشعارات على هذا الجهاز. مجانًا، ويمكنك إيقافها في أي وقت.",pushBlocked:"الإشعارات محظورة لموقع درسك في هذا المتصفح. افتح إعدادات الموقع (علامة القفل بجوار العنوان) واسمح بالإشعارات ثم أعد تحميل الصفحة.",pushIos:"على الآيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتح درسك من الأيقونة الجديدة، ثم فعّل الإشعارات من هنا.",pushUnsupported:"هذا المتصفح لا يدعم الإشعارات. جرّب Chrome أو Edge أو Firefox أو Safari (على الآيفون: أضف درسك إلى الشاشة الرئيسية أولًا).",pushIosFirst:"على الآيفون أضف درسك إلى الشاشة الرئيسية أولًا (مشاركة ← إضافة إلى الشاشة الرئيسية).",pushTest:"إرسال إشعار تجريبي",pushTurnOff:"إيقاف على هذا الجهاز",pushTurnOn:"تفعيل الإشعارات",pushOnToast:"تم تفعيل الإشعارات",pushTestSent:"تم الإرسال — سيظهر الإشعار خلال ثوانٍ",pushDenied:"لم تسمح بالإشعارات. يمكنك السماح بها لاحقًا من إعدادات الموقع في المتصفح.",pushNagTxt:"لا تفوّت أي درس: فعّل التذكير على هذا الجهاز قبل كل درس بساعة.",notNow:"ليس الآن",nTest:"الإشعارات تعمل",verifiedL:"موثّق",verifiedHelp:"تحقّق درسك من هوية المدرّس أو شهاداته",verifiedOnly:"مدرّسون موثّقون",verifyB:"توثيق المدرّس",unverifyB:"إزالة التوثيق",verifiedOn:"تم التوثيق في",nVerified:"تم توثيق ملفك — الشارة تظهر الآن على بطاقتك",hiddenNums:"أرقام الهواتف وروابط واتساب تُخفى تلقائيًا. احجز وادفع داخل درسك — هذا يحميك إذا حدثت أي مشكلة.",mTrial:"دخل الدروس التجريبية (100% لدرسك)",mTrialN:"{n} درسًا تجريبيًا · لا يحصل المدرّس على شيء من الدروس التجريبية",mTrialUp:"دروس تجريبية قادمة (مدفوعة ولم تُدرَّس بعد)",mTotal:"إجمالي دخل درسك (العمولة + الدروس التجريبية)"});
-Object.assign(T.en,{byL:"by",ctryShown:"Students see this flag on your card.",fromL:"Teacher from",anyCtry:"Any country",
+k_package_purchase:"شراء باقة",k_package_use:"درس من باقة",k_package_refund:"استرداد باقة",discL:"خصم",supBtn:"مساعدة",supOpen:"افتح محادثة المساعدة",supTitle:"مساعدة درسك",supBotMode:"المساعد · يرد خلال ثوانٍ",supHumanMode:"فريق درسك · نرد في أقرب وقت",supBotName:"مساعد درسك",supTeam:"فريق درسك",supYou:"أنت (درسك)",supHello:"أهلًا! أنا مساعد درسك. اسألني عن الدروس أو الحجز أو الدفع أو التدريس على درسك — أو اضغط «تحدّث مع شخص».",supTyping:"يكتب",supQ1:"كيف أحجز درسًا؟",supQ2:"كيف أدفع / أشحن رصيدي؟",supQ3:"ما هو الدرس التجريبي؟",supQ4:"كيف يتم الإلغاء والاسترداد؟",supQ5:"كيف أصبح مدرّسًا على درسك؟",supTalkHuman:"تحدّث مع شخص",supWaiting:"فريقنا سيرى هذه المحادثة ويمكنه الرد هنا — والمساعد يكمل مساعدتك في الوقت نفسه.",supAnswered:"رد فريقنا عليك. يمكنك متابعة الكتابة هنا.",supPh:"اكتب سؤالك…",supGuestHint:"اترك اسمك وبريدك لنتمكن من الرد عليك إذا غادرت الصفحة.",supSentTeam:"تم الإرسال إلى فريق درسك",nameL:"الاسم",contactH:"تواصل معنا",contactSub:"أسئلة أو مشاكل أو اقتراحات — يسعدنا مساعدتك. المساعد يرد فورًا، وفريقنا يقرأ كل رسالة.",contactChat:"تحدّث معنا",contactChatSub:"إجابات فورية + فريقنا",contactMail:"راسلنا بالبريد",contactFormH:"أرسل رسالة إلى فريقنا",contactMsg:"رسالتك",contactMsgPh:"اكتب سؤالك أو المشكلة بالتفصيل (إذا كانت عن درس أو دفع أضف التاريخ).",contactReplyHint:"نرد في المحادثة على الموقع (وبإشعار إذا كنت مسجّل الدخول)، عادةً خلال يوم عمل.",contactSent:"تم إرسال رسالتك — سنرد في المحادثة.",supInboxH:"صندوق الدعم",supFOpen:"مفتوحة",supFAll:"الكل",supPick:"اختر محادثة.",supNone:"لا توجد محادثات بعد.",supGuest:"زائر",supSt_bot:"المساعد",supSt_waiting:"تحتاج رد",supSt_answered:"تم الرد",supSt_closed:"مغلقة",supEmailBtn:"بريد",supClose:"إغلاق",supReopen:"إعادة فتح",supBackBot:"أعدها للمساعد",supReplyPh:"اكتب ردك…",supReplyUser:"سيرى ردك في المحادثة ويصله إشعار.",supReplyGuest:"زائر: يرى ردك عندما يفتح المحادثة من نفس الجهاز. للتأكد، رد عليه بالبريد أيضًا.",supReplied:"تم إرسال الرد",supportNav:"الدعم",nSupport:"رسالة دعم جديدة من {n}: {p}",nSupportReply:"رد فريق درسك: {p}",recFailH:"لم يُحفظ التسجيل",recCamStopped:"توقفت الكاميرا أثناء التسجيل (ربما استخدمها تطبيق آخر أو تم فصلها).",recStall:"الكاميرا لا ترسل فيديو. أغلق التطبيقات الأخرى التي تستخدم الكاميرا (Zoom، Teams، واتساب…) ثم أوقف وسجّل من جديد.",recTip1:"أغلق التطبيقات أو التبويبات الأخرى التي تستخدم الكاميرا.",recTip2:"اترك هذه الصفحة مفتوحة وفي المقدمة أثناء التسجيل.",recTip3:"أو صوّر الفيديو بكاميرا هاتفك وارفع الملف — هذه الطريقة تعمل دائمًا.",recUploadInstead:"ارفع ملف فيديو بدلًا من ذلك",recFailed:"لم يُحفظ التسجيل بشكل صحيح (تم التقاط {s} ثانية فقط). سجّل مرة أخرى، أو صوّر الفيديو بكاميرا هاتفك وارفع الملف.",recChecking:"جارٍ التحقق من التسجيل…",instBtn:"حمّل التطبيق",instNow:"ثبّت الآن",instH:"تثبيت تطبيق درسك",instSub:"مجانًا · بدون متجر تطبيقات · يتحدّث تلقائيًا",instIos1:"اضغط زر المشاركة أسفل متصفح Safari.",instIos2:"انزل واضغط «إضافة إلى الشاشة الرئيسية» ثم «إضافة».",instIos3:"افتح درسك من أيقونة د الجديدة على الشاشة الرئيسية، ثم فعّل الإشعارات من «حسابي».",instIosSafari:"افتح هذه الصفحة في Safari (الآيفون يسمح بالتثبيت من Safari فقط).",instAnd1:"اضغط قائمة ⋮ أعلى يمين متصفح Chrome.",instAnd2:"اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» ثم «تثبيت».",instAnd3:"افتح درسك من أيقونة د الجديدة على الشاشة الرئيسية.",instPc1:"اضغط أيقونة التثبيت في نهاية شريط العنوان (شاشة صغيرة عليها سهم)، أو قائمة ⋮ / ⋯ ← «تثبيت درسك».",instPc2:"سيفتح درسك في نافذة خاصة به ويظهر في قائمة ابدأ / Dock.",instAfter:"التطبيق يفتح بملء الشاشة، ويحفظ تسجيل دخولك، ويرسل تذكيرات الدروس كإشعارات على الهاتف.",instShare:"أرسل هذا الرابط للطلاب والمدرّسين:",copyL:"نسخ",copiedT:"تم نسخ الرابط",installedT:"تم تثبيت درسك",pushH:"الإشعارات على هذا الهاتف / الكمبيوتر",pushOnTxt:"مفعّلة — ستصلك تذكيرات الدروس (قبل 24 ساعة وقبل ساعة) والحجوزات والإلغاء والمدفوعات هنا، حتى لو كان درسك مغلقًا.",pushOffTxt:"استقبل تذكيرات الدروس والتحديثات كإشعارات على هذا الجهاز. مجانًا، ويمكنك إيقافها في أي وقت.",pushBlocked:"الإشعارات محظورة لموقع درسك في هذا المتصفح. افتح إعدادات الموقع (علامة القفل بجوار العنوان) واسمح بالإشعارات ثم أعد تحميل الصفحة.",pushIos:"على الآيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتح درسك من الأيقونة الجديدة، ثم فعّل الإشعارات من هنا.",pushUnsupported:"هذا المتصفح لا يدعم الإشعارات. جرّب Chrome أو Edge أو Firefox أو Safari (على الآيفون: أضف درسك إلى الشاشة الرئيسية أولًا).",pushIosFirst:"على الآيفون أضف درسك إلى الشاشة الرئيسية أولًا (مشاركة ← إضافة إلى الشاشة الرئيسية).",pushTest:"إرسال إشعار تجريبي",pushTurnOff:"إيقاف على هذا الجهاز",pushTurnOn:"تفعيل الإشعارات",pushOnToast:"تم تفعيل الإشعارات",pushTestSent:"تم الإرسال — سيظهر الإشعار خلال ثوانٍ",pushDenied:"لم تسمح بالإشعارات. يمكنك السماح بها لاحقًا من إعدادات الموقع في المتصفح.",pushNagTxt:"لا تفوّت أي درس: فعّل التذكير على هذا الجهاز قبل كل درس بساعة.",notNow:"ليس الآن",nTest:"الإشعارات تعمل",verifiedL:"موثّق",verifiedHelp:"تحقّق درسك من هوية المدرّس أو شهاداته",verifiedOnly:"مدرّسون موثّقون",verifyB:"توثيق المدرّس",unverifyB:"إزالة التوثيق",verifiedOn:"تم التوثيق في",nVerified:"تم توثيق ملفك — الشارة تظهر الآن على بطاقتك",hiddenNums:"أرقام الهواتف والإيميلات وحسابات إنستجرام وباقي مواقع التواصل تُخفى تلقائيًا. احجز وادفع داخل درسك — هذا يحميك إذا حدثت أي مشكلة.",mTrial:"دخل الدروس التجريبية (100% لدرسك)",mTrialN:"{n} درسًا تجريبيًا · لا يحصل المدرّس على شيء من الدروس التجريبية",mTrialUp:"دروس تجريبية قادمة (مدفوعة ولم تُدرَّس بعد)",mTotal:"إجمالي دخل درسك (العمولة + الدروس التجريبية)"});
+Object.assign(T.en,{byL:"by",ctryShown:"Students see this flag on your card.",ctryFromL:"Teacher from",anyCtry:"Any country",
 tgTools:"Drawing tools",tgColor:"Colour and size",tgEdit:"Edit",tgPages:"Pages",tSize:"Size",pDel:"Delete this page",pDelAll:"Delete all pages",pDeleted:"Page deleted",pAllDeleted:"All pages deleted",
 heroPill:"{n} teachers ready to teach",h1a:"Learn faster with",h1b:"the right",h1c:"teacher.",whatLearn:"What do you want to learn?",findTutors:"Find teachers",
 trust1:"Trial lesson at half price",trust2:"Book any half hour",trust3:"Arabic and English",heroRating:"average lesson rating from {n} reviews",heroTrial:"off your first lesson with each teacher: a 25-minute trial",
@@ -131,7 +140,7 @@ heroSafeH:"Your money is safe",heroSafe:"Teachers are paid only after the lesson
 how2:"Book a trial",how2D:"Pick a time that suits you, even 4:30. The first lesson is half price.",how3:"Start learning",how3D:"Meet in your private video classroom with a shared whiteboard.",
 topTutors:"Teachers for you",bookTrial:"Book trial lesson",lesson50:"50-min lesson",newBadge:"New",ctaH:"Become a teacher on Darsak",ctaP:"Teach online from home, set your own hours and price, and get paid for every lesson.",ctaB:"Start teaching",
 footLearn:"Learn",footTeach:"Teach",footHelp:"Help",footTag:"One-to-one online lessons with great teachers, in Arabic and English."});
-Object.assign(T.ar,{byL:"من",ctryShown:"يرى الطلاب هذا العلم على بطاقتك.",fromL:"المدرّس من",anyCtry:"أي دولة",
+Object.assign(T.ar,{byL:"من",ctryShown:"يرى الطلاب هذا العلم على بطاقتك.",ctryFromL:"المدرّس من",anyCtry:"أي دولة",
 tgTools:"أدوات الرسم",tgColor:"اللون والحجم",tgEdit:"تعديل",tgPages:"الصفحات",tSize:"الحجم",pDel:"حذف هذه الصفحة",pDelAll:"حذف كل الصفحات",pDeleted:"تم حذف الصفحة",pAllDeleted:"تم حذف كل الصفحات",
 heroPill:"{n} مدرّس جاهز للتدريس",h1a:"تعلّم أسرع مع",h1b:"المدرّس",h1c:"المناسب لك.",whatLearn:"ماذا تريد أن تتعلّم؟",findTutors:"ابحث عن مدرّس",
 trust1:"درس تجريبي بنصف السعر",trust2:"احجز على أي نصف ساعة",trust3:"بالعربية والإنجليزية",heroRating:"متوسط تقييم الدروس من {n} تقييم",heroTrial:"خصم على أول درس مع كل مدرّس: درس تجريبي 25 دقيقة",
@@ -139,10 +148,19 @@ heroSafeH:"أموالك في أمان",heroSafe:"لا يحصل المدرّس ع
 how2:"احجز درسًا تجريبيًا",how2D:"اختر الوقت المناسب لك، حتى 4:30. أول درس بنصف السعر.",how3:"ابدأ التعلّم",how3D:"قابل مدرّسك في فصلك الخاص بالفيديو مع سبورة مشتركة.",
 topTutors:"مدرّسون لك",bookTrial:"احجز درسًا تجريبيًا",lesson50:"درس 50 دقيقة",newBadge:"جديد",ctaH:"انضم كمدرّس في درسك",ctaP:"درّس أونلاين من بيتك، وحدد مواعيدك وسعرك، واحصل على أجرك عن كل درس.",ctaB:"ابدأ التدريس",
 footLearn:"تعلّم",footTeach:"درّس",footHelp:"مساعدة",footTag:"دروس أونلاين فردية مع أفضل المدرّسين، بالعربية والإنجليزية."});
-const t=k=>T[lang][k]||T.en[k]||k;
+Object.assign(T.en,{"openPhoto": "Open photo", "chatsTab": "Chats", "archivedTab": "Archived", "photoMsg": "Photo", "noArchived": "No archived chats. Archive a chat to hide it from your list; it comes back when the other person writes again.", "archiveB": "Archive", "unarchiveB": "Unarchive", "attachPhoto": "Send a photo", "archivedT": "Chat archived", "unarchivedT": "Chat moved back to your chats", "photoReady": "Photo ready to send. Add a message if you like.", "removeL": "Remove", "photoOnly": "Please choose a photo (JPG, PNG or WebP).", "photoBig": "This photo is too large. Please choose a smaller one.", "contactHiddenT": "Contact details (phone, e-mail, Instagram…) were hidden from your message.", "openFull": "Open full size", "languageL": "Language", "langNote": "The whole website changes to this language. Teachers' profiles stay in the language they wrote them in.", "settingsH": "Settings", "themeL": "Appearance", "themeAuto": "Like my device", "themeLight": "Light", "themeDark": "Dark", "helpH": "Help", "guideOpen": "Show me how Darsak works", "guideOpenD": "A short step-by-step tour for students and teachers", "faqH": "FAQ", "faqD": "Answers to the most common questions", "contactD": "Chat with our assistant or write to the team", "installD": "Use Darsak like an app on your phone or computer", "accountD": "Your name, password and e-mail settings", "guideStudent": "Student guide", "guideTeacher": "Teacher guide", "guideGuest": "Welcome to Darsak", "guideSkip": "Skip", "guideGo": "Take me there", "guideDone": "Got it", "nextL": "Next", "guideBye": "You can open this guide again any time from Settings.", "gS1": "Find your teacher", "gS1D": "Use the filters on the home page: subject, price, country, days and time. Open a teacher's profile to watch the intro video, read reviews and see free times.", "gS2": "Top up your wallet", "gS2D": "Go to My wallet and send money by InstaPay, mobile wallet or bank transfer, then upload the receipt. We add the amount to your balance after checking it, usually within a few hours.", "gS3": "Book a trial lesson", "gS3D": "Your first lesson with each teacher is a 25-minute trial at half price. Pick a free time in the calendar (lessons can start every 30 minutes, e.g. 4:30) and confirm. The price is taken from your balance.", "gS4": "Join your lesson", "gS4D": "Open My lessons and tap Join lesson a few minutes before the start. Allow the camera and microphone. You will see your teacher and a shared whiteboard where both of you can write.", "gS5": "Chat and rate", "gS5D": "Use Messages to ask your teacher questions and send photos of your homework. After the lesson, rate it with stars so other students can choose well.", "gS6": "Never miss a lesson", "gS6D": "Install the Darsak app and turn on notifications in Settings. You get a reminder 24 hours and 1 hour before every lesson.", "gT1": "Complete your profile", "gT1D": "Add a clear photo, a 1–2 minute intro video, your subjects, country, price and a bio. Our team checks your profile and makes it live; you get a notification when it is approved.", "gT2": "Set your weekly hours", "gT2D": "Under My profile, add the time ranges you can teach each day (Egypt time). Students can book any free half hour inside those ranges, and we never double-book you.", "gT3": "Teach in the classroom", "gT3D": "From My lessons tap Join lesson. Upload PDFs or photos to the whiteboard, add or delete pages, lock the board, and switch between video, board or both.", "gT4": "Get paid", "gT4D": "After each lesson your earning is held for a short time in case of a problem, then added to My earnings. Ask for a withdrawal by InstaPay, wallet or bank any time.", "gT5": "Grow with Insights", "gT5D": "Insights shows profile views, bookings, earnings, your busiest hours and reviews. Reply to reviews and answer messages quickly to get more students.", "gT6": "Never miss a lesson", "gT6D": "Install the Darsak app and turn on notifications in Settings to hear about new bookings, changes and reminders right away.", "gG4": "Want to teach?", "gG4D": "Create a teacher account, add your profile and intro video, set your hours and start receiving students.", "faqSub": "Quick answers about lessons, payments and your account.", "faqSearch": "Search the questions…", "faqNone": "No question matches. Try other words, or ask us from Contact us.", "faqCatStart": "Getting started", "faqCatStudents": "For students", "faqCatTeachers": "For teachers", "faqCatLessons": "Lessons and classroom", "faqCatSafety": "Safety and privacy", "faq_q1": "What is Darsak?", "faq_q1a": "Darsak is a website for one-to-one online lessons with teachers from the Middle East, in any subject, in Arabic or English. You book a time, pay from your Darsak balance and meet in a private video classroom with a shared whiteboard.", "faq_q2": "How do I create an account?", "faq_q2a": "Tap Log in, then Create account. Choose Student if you want to learn or Teacher if you want to teach, enter your name, e-mail and a password, and confirm your e-mail if asked.", "faq_q3": "Can I use Darsak on my phone?", "faq_q3a": "Yes. Open the website on your phone and install it as an app (see Install the Darsak app). It works on Android, iPhone and computers.", "faq_q4": "How do I add money to my balance?", "faq_q4a": "Go to My wallet, choose InstaPay, mobile wallet or bank transfer, send the amount to the details shown, then upload a photo of the receipt. After we check it, the money appears in your balance.", "faq_q5": "What is a trial lesson?", "faq_q5a": "Your first lesson with each teacher is a 25-minute trial at half price, so you can meet the teacher before booking full 50-minute lessons.", "faq_q6": "Can I book at 4:30 and not only on the hour?", "faq_q6a": "Yes. Lessons can start every 30 minutes inside the teacher's hours, for example 4:00, 4:30 or 5:00.", "faq_q7": "How do I cancel or move a lesson?", "faq_q7a": "Open My lessons. You can move a lesson to another free time up to 24 hours before it starts. If you cancel more than 24 hours before, you get the full amount back; less than 24 hours before, you get 50% back.", "faq_q8": "What are lesson packages?", "faq_q8a": "After your trial you can buy a package of 5 or 10 lessons with the same teacher and save up to 10%. Each booking then uses one lesson from the package.", "faq_q9": "How do I become a teacher?", "faq_q9a": "Create a teacher account, then fill in My profile: photo, intro video, subjects, country, price and bio. Our team reviews it and makes it live, usually within 48 hours.", "faq_q10": "How do I choose when I teach?", "faq_q10a": "In My profile, add time ranges for each day (Egypt time). Students can book any free half hour inside them. Change your hours whenever you like; booked lessons stay as they are.", "faq_q11": "How and when do I get paid?", "faq_q11a": "After a lesson takes place, your earning (price minus Darsak's commission) is held for a short time in case the student reports a problem, then added to My earnings. Request a withdrawal by InstaPay, wallet or bank and we send it to you.", "faq_q12": "Who gets the trial lesson fee?", "faq_q12a": "The half-price trial fee goes to Darsak to cover finding students for you. Every lesson after the trial pays you as usual.", "faq_q13": "What does the Verified badge mean?", "faq_q13a": "Our team checked the teacher's identity and qualifications. Verified teachers get a badge on their card and appear higher in search.", "faq_q14": "What do I need for a lesson?", "faq_q14a": "A phone, tablet or computer with a camera, microphone and a stable internet connection. Chrome, Edge or Safari work best. Allow camera and microphone when asked.", "faq_q15": "How does the whiteboard work?", "faq_q15a": "Both of you can draw, write, highlight and add shapes. Teachers can upload PDFs or photos as pages, add or delete pages and lock the board. You can save any page as a picture.", "faq_q16": "Can I send photos in the chat?", "faq_q16a": "Yes. In Messages tap the photo button to send a picture, for example of your homework. Only you and the other person can see it.", "faq_q17": "Why are phone numbers, e-mails and Instagram accounts hidden?", "faq_q17a": "To keep you safe, contact details written in chats, profiles and reviews are hidden automatically. Booking and paying on Darsak means we can help you and refund you if something goes wrong.", "faq_q18": "What if something goes wrong in a lesson?", "faq_q18a": "Open My lessons and tap Report a problem soon after the lesson. Your payment is held while our team reviews it, and we refund you if the lesson did not happen as it should.", "faq_q19": "How do I archive a chat?", "faq_q19a": "Open the chat and tap Archive. It moves to the Archived tab and comes back to your chats automatically when the other person writes again."});
+Object.assign(T.ar,{"openPhoto": "فتح الصورة", "chatsTab": "المحادثات", "archivedTab": "المؤرشفة", "photoMsg": "صورة", "noArchived": "لا توجد محادثات مؤرشفة. أرشِف أي محادثة لإخفائها من قائمتك، وتعود تلقائيًا عندما يرسل الطرف الآخر رسالة جديدة.", "archiveB": "أرشفة", "unarchiveB": "إلغاء الأرشفة", "attachPhoto": "إرسال صورة", "archivedT": "تمت أرشفة المحادثة", "unarchivedT": "عادت المحادثة إلى محادثاتك", "photoReady": "الصورة جاهزة للإرسال. يمكنك إضافة رسالة معها.", "removeL": "إزالة", "photoOnly": "اختر صورة (JPG أو PNG أو WebP).", "photoBig": "الصورة كبيرة جدًا. اختر صورة أصغر.", "contactHiddenT": "تم إخفاء بيانات التواصل (الهاتف، الإيميل، إنستجرام…) من رسالتك.", "openFull": "فتح بالحجم الكامل", "languageL": "اللغة", "langNote": "يتغير الموقع كله إلى هذه اللغة. تبقى ملفات المدرّسين باللغة التي كتبوها بها.", "settingsH": "الإعدادات", "themeL": "المظهر", "themeAuto": "مثل جهازي", "themeLight": "فاتح", "themeDark": "داكن", "helpH": "المساعدة", "guideOpen": "اشرح لي كيف يعمل درسك", "guideOpenD": "جولة قصيرة خطوة بخطوة للطلاب والمدرّسين", "faqH": "الأسئلة الشائعة", "faqD": "إجابات أكثر الأسئلة تكرارًا", "contactD": "تحدث مع المساعد أو راسل الفريق", "installD": "استخدم درسك كتطبيق على هاتفك أو الكمبيوتر", "accountD": "اسمك وكلمة المرور وإعدادات البريد", "guideStudent": "دليل الطالب", "guideTeacher": "دليل المدرّس", "guideGuest": "أهلًا بك في درسك", "guideSkip": "تخطي", "guideGo": "اذهب إلى هناك", "guideDone": "فهمت", "nextL": "التالي", "guideBye": "يمكنك فتح هذا الدليل مرة أخرى في أي وقت من الإعدادات.", "gS1": "اختر مدرّسك", "gS1D": "استخدم الفلاتر في الصفحة الرئيسية: المادة والسعر والدولة والأيام والوقت. افتح ملف المدرّس لتشاهد الفيديو التعريفي وتقرأ التقييمات وترى المواعيد المتاحة.", "gS2": "اشحن محفظتك", "gS2D": "من «محفظتي» أرسل المبلغ عبر إنستاباي أو المحفظة الإلكترونية أو التحويل البنكي، ثم ارفع صورة الإيصال. نضيف المبلغ إلى رصيدك بعد المراجعة، عادةً خلال ساعات قليلة.", "gS3": "احجز درسًا تجريبيًا", "gS3D": "أول درس مع كل مدرّس هو درس تجريبي مدته 25 دقيقة بنصف السعر. اختر وقتًا متاحًا في التقويم (يمكن بدء الدروس كل 30 دقيقة، مثل 4:30) ثم أكّد. يُخصم السعر من رصيدك.", "gS4": "ادخل درسك", "gS4D": "افتح «دروسي» واضغط «ادخل الدرس» قبل البداية بدقائق. اسمح بالكاميرا والميكروفون. سترى مدرّسك وسبورة مشتركة يمكنكما الكتابة عليها معًا.", "gS5": "راسل وقيّم", "gS5D": "استخدم «الرسائل» لتسأل مدرّسك وترسل صور واجبك. بعد الدرس قيّمه بالنجوم لتساعد باقي الطلاب على الاختيار.", "gS6": "لا تفوّت أي درس", "gS6D": "ثبّت تطبيق درسك وفعّل الإشعارات من الإعدادات. يصلك تذكير قبل كل درس بـ 24 ساعة وبساعة.", "gT1": "أكمل ملفك", "gT1D": "أضف صورة واضحة وفيديو تعريفي من 1 إلى 2 دقيقة والمواد والدولة والسعر ونبذة عنك. يراجع فريقنا ملفك وينشره، ويصلك إشعار عند الموافقة.", "gT2": "حدد مواعيدك الأسبوعية", "gT2D": "من «ملفي» أضف الفترات التي يمكنك التدريس فيها كل يوم (بتوقيت مصر). يمكن للطلاب حجز أي نصف ساعة متاحة داخل هذه الفترات، ولن يتم حجز موعدين في نفس الوقت أبدًا.", "gT3": "درّس في الفصل", "gT3D": "من «دروسي» اضغط «ادخل الدرس». ارفع ملفات PDF أو صورًا على السبورة، أضف الصفحات أو احذفها، اقفل السبورة، وبدّل بين الفيديو أو السبورة أو كلاهما.", "gT4": "احصل على أجرك", "gT4D": "بعد كل درس يُحجز أجرك لفترة قصيرة تحسبًا لأي مشكلة، ثم يُضاف إلى «أرباحي». اطلب السحب عبر إنستاباي أو المحفظة أو البنك في أي وقت.", "gT5": "تطوّر مع الإحصائيات", "gT5D": "تعرض الإحصائيات مشاهدات ملفك والحجوزات والأرباح وأكثر أوقاتك طلبًا والتقييمات. رد على التقييمات وأجب على الرسائل بسرعة لتحصل على طلاب أكثر.", "gT6": "لا تفوّت أي درس", "gT6D": "ثبّت تطبيق درسك وفعّل الإشعارات من الإعدادات لتعرف فورًا بالحجوزات الجديدة والتغييرات والتذكيرات.", "gG4": "تريد أن تدرّس؟", "gG4D": "أنشئ حساب مدرّس، أضف ملفك وفيديو تعريفي، حدد مواعيدك وابدأ في استقبال الطلاب.", "faqSub": "إجابات سريعة عن الدروس والدفع وحسابك.", "faqSearch": "ابحث في الأسئلة…", "faqNone": "لا يوجد سؤال مطابق. جرّب كلمات أخرى أو اسألنا من «تواصل معنا».", "faqCatStart": "البداية", "faqCatStudents": "للطلاب", "faqCatTeachers": "للمدرّسين", "faqCatLessons": "الدروس والفصل", "faqCatSafety": "الأمان والخصوصية", "faq_q1": "ما هو درسك؟", "faq_q1a": "درسك موقع لدروس أونلاين فردية مع مدرّسين من الشرق الأوسط في أي مادة، بالعربية أو الإنجليزية. تحجز موعدًا وتدفع من رصيدك في درسك وتقابل مدرّسك في فصل فيديو خاص مع سبورة مشتركة.", "faq_q2": "كيف أنشئ حسابًا؟", "faq_q2a": "اضغط «تسجيل الدخول» ثم «إنشاء حساب». اختر «طالب» إذا أردت التعلّم أو «مدرّس» إذا أردت التدريس، واكتب اسمك وبريدك وكلمة مرور، وأكّد بريدك إذا طُلب منك.", "faq_q3": "هل يمكنني استخدام درسك على هاتفي؟", "faq_q3a": "نعم. افتح الموقع على هاتفك وثبّته كتطبيق (راجع «تثبيت تطبيق درسك»). يعمل على أندرويد والآيفون والكمبيوتر.", "faq_q4": "كيف أشحن رصيدي؟", "faq_q4a": "من «محفظتي» اختر إنستاباي أو المحفظة الإلكترونية أو التحويل البنكي، وأرسل المبلغ إلى البيانات الظاهرة، ثم ارفع صورة الإيصال. بعد المراجعة يظهر المبلغ في رصيدك.", "faq_q5": "ما هو الدرس التجريبي؟", "faq_q5a": "أول درس مع كل مدرّس هو درس تجريبي مدته 25 دقيقة بنصف السعر، لتتعرف على المدرّس قبل حجز دروس كاملة مدتها 50 دقيقة.", "faq_q6": "هل يمكنني الحجز الساعة 4:30 وليس على رأس الساعة فقط؟", "faq_q6a": "نعم. يمكن بدء الدروس كل 30 دقيقة داخل مواعيد المدرّس، مثلًا 4:00 أو 4:30 أو 5:00.", "faq_q7": "كيف ألغي درسًا أو أغيّر موعده؟", "faq_q7a": "افتح «دروسي». يمكنك نقل الدرس إلى وقت متاح آخر حتى 24 ساعة قبل بدايته. إذا ألغيت قبل أكثر من 24 ساعة تسترد المبلغ كاملًا، وإذا ألغيت قبل أقل من 24 ساعة تسترد 50%.", "faq_q8": "ما هي باقات الدروس؟", "faq_q8a": "بعد الدرس التجريبي يمكنك شراء باقة من 5 أو 10 دروس مع نفس المدرّس وتوفير حتى 10%. كل حجز بعدها يستخدم درسًا من الباقة.", "faq_q9": "كيف أصبح مدرّسًا؟", "faq_q9a": "أنشئ حساب مدرّس ثم املأ «ملفي»: الصورة والفيديو التعريفي والمواد والدولة والسعر والنبذة. يراجع فريقنا الملف وينشره، عادةً خلال 48 ساعة.", "faq_q10": "كيف أحدد أوقات تدريسي؟", "faq_q10a": "من «ملفي» أضف فترات لكل يوم (بتوقيت مصر). يمكن للطلاب حجز أي نصف ساعة متاحة داخلها. غيّر مواعيدك متى شئت، وتبقى الدروس المحجوزة كما هي.", "faq_q11": "كيف ومتى أحصل على أجري؟", "faq_q11a": "بعد انعقاد الدرس يُحجز أجرك (السعر ناقص عمولة درسك) لفترة قصيرة تحسبًا لأي شكوى من الطالب، ثم يُضاف إلى «أرباحي». اطلب السحب عبر إنستاباي أو المحفظة أو البنك ونرسله إليك.", "faq_q12": "لمن يذهب مبلغ الدرس التجريبي؟", "faq_q12a": "يذهب مبلغ الدرس التجريبي (نصف السعر) إلى درسك مقابل جلب الطلاب إليك. كل درس بعد التجريبي تحصل على أجره كالمعتاد.", "faq_q13": "ماذا تعني شارة «موثّق»؟", "faq_q13a": "تعني أن فريقنا راجع هوية المدرّس ومؤهلاته. يحصل المدرّس الموثّق على شارة على بطاقته ويظهر في ترتيب أعلى في البحث.", "faq_q14": "ماذا أحتاج للدرس؟", "faq_q14a": "هاتف أو تابلت أو كمبيوتر به كاميرا وميكروفون واتصال إنترنت مستقر. أفضل المتصفحات: Chrome أو Edge أو Safari. اسمح بالكاميرا والميكروفون عند الطلب.", "faq_q15": "كيف تعمل السبورة؟", "faq_q15a": "يمكنكما معًا الرسم والكتابة والتظليل وإضافة الأشكال. يمكن للمدرّس رفع ملفات PDF أو صور كصفحات وإضافة الصفحات أو حذفها وقفل السبورة. ويمكنك حفظ أي صفحة كصورة.", "faq_q16": "هل يمكنني إرسال صور في المحادثة؟", "faq_q16a": "نعم. في «الرسائل» اضغط زر الصورة لإرسال صورة، مثل صورة واجبك. لا يراها إلا أنت والطرف الآخر.", "faq_q17": "لماذا تُخفى أرقام الهواتف والإيميلات وحسابات إنستجرام؟", "faq_q17a": "لحمايتك، تُخفى بيانات التواصل المكتوبة في المحادثات والملفات والتقييمات تلقائيًا. الحجز والدفع داخل درسك يعني أننا نستطيع مساعدتك واسترداد أموالك إذا حدثت أي مشكلة.", "faq_q18": "ماذا لو حدثت مشكلة في الدرس؟", "faq_q18a": "افتح «دروسي» واضغط «الإبلاغ عن مشكلة» بعد الدرس مباشرة. يبقى المبلغ محجوزًا بينما يراجع فريقنا الأمر، ونرد لك أموالك إذا لم يتم الدرس كما يجب.", "faq_q19": "كيف أؤرشف محادثة؟", "faq_q19a": "افتح المحادثة واضغط «أرشفة». تنتقل إلى تبويب «المؤرشفة» وتعود إلى محادثاتك تلقائيًا عندما يرسل الطرف الآخر رسالة جديدة."});
+Object.assign(T.en,{"freeL": "Free", "freeTrialL": "Free trial", "freeTrialCard": "First trial lesson free · 25 min", "freeTrialSub": "Your first trial on Darsak is free: {m} minutes with this teacher. After it, a trial with any other teacher is half price ({p}).", "freeTrialTutorNote": "Free trial: the student's first lesson on Darsak (no fee).", "heroFree": "your first 25-minute trial lesson on Darsak", "trustFree": "First trial lesson free", "how2F": "Pick a time that suits you, even 4:30. Your very first trial lesson is free.", "freeTrialAdminL": "First trial lesson free for each student", "freeTrialAdminHelp": "each student account gets one free 25-minute trial; later trials (with other teachers) cost half price", "myCountryL": "Your country", "ctryNone": "Prefer not to say", "showCountryL": "Show my country and flag to my teachers", "gS3D": "Your first trial lesson on Darsak is free (25 minutes). After that, the first lesson with each new teacher is a 25-minute trial at half price. Pick a free time in the calendar (lessons can start every 30 minutes, e.g. 4:30) and confirm.", "faq_q5a": "Your first lesson with each teacher is a 25-minute trial, so you can meet the teacher before booking full 50-minute lessons. Your very first trial on Darsak is free; trials with other teachers after that are half price.", "faq_q12a": "Trial fees go to Darsak to cover finding students for you; a student's first trial on Darsak is free, so nobody pays for it. Every lesson after the trial pays you as usual."});
+Object.assign(T.ar,{"freeL": "مجانًا", "freeTrialL": "درس تجريبي مجاني", "freeTrialCard": "أول درس تجريبي مجانًا · 25 دقيقة", "freeTrialSub": "أول درس تجريبي لك على درسك مجاني: {m} دقيقة مع هذا المدرّس. بعده، الدرس التجريبي مع أي مدرّس آخر بنصف السعر ({p}).", "freeTrialTutorNote": "درس تجريبي مجاني: أول درس للطالب على درسك (بدون رسوم).", "heroFree": "أول درس تجريبي لك على درسك مدته 25 دقيقة", "trustFree": "أول درس تجريبي مجانًا", "how2F": "اختر الوقت المناسب لك، حتى 4:30. أول درس تجريبي لك مجاني.", "freeTrialAdminL": "أول درس تجريبي مجاني لكل طالب", "freeTrialAdminHelp": "كل حساب طالب يحصل على درس تجريبي واحد مجاني مدته 25 دقيقة؛ الدروس التجريبية بعده (مع مدرّسين آخرين) بنصف السعر", "myCountryL": "دولتك", "ctryNone": "أفضّل عدم الذكر", "showCountryL": "أظهر دولتي وعلمها لمدرّسيّ", "gS3D": "أول درس تجريبي لك على درسك مجاني (25 دقيقة). بعد ذلك، أول درس مع كل مدرّس جديد هو درس تجريبي مدته 25 دقيقة بنصف السعر. اختر وقتًا متاحًا في التقويم (يمكن بدء الدروس كل 30 دقيقة، مثل 4:30) ثم أكّد.", "faq_q5a": "أول درس مع كل مدرّس هو درس تجريبي مدته 25 دقيقة لتتعرف على المدرّس قبل حجز دروس كاملة مدتها 50 دقيقة. أول درس تجريبي لك على درسك مجاني، والدروس التجريبية بعده مع مدرّسين آخرين بنصف السعر.", "faq_q12a": "رسوم الدروس التجريبية تذهب إلى درسك مقابل جلب الطلاب إليك؛ وأول درس تجريبي للطالب على درسك مجاني فلا يدفع أحد مقابله. كل درس بعد التجريبي تحصل على أجره كالمعتاد."});
+Object.assign(T.en,{"pjReady": "Ready to join?", "pjWith": "Lesson with {n}", "pjHint": "Check your camera and microphone, then join. You can turn them on or off any time during the lesson.", "micOn": "Microphone on", "micOffL": "Microphone off", "camOn": "Camera on", "camOffL": "Camera off", "pjNoCam": "Camera not available", "pjCamOff": "Camera is off", "pjDevErr": "We couldn't open your camera. Allow camera and microphone in your browser, or join without them.", "retryL": "Try again"});
+Object.assign(T.ar,{"pjReady": "جاهز للدخول؟", "pjWith": "درس مع {n}", "pjHint": "تأكد من الكاميرا والميكروفون ثم ادخل. يمكنك تشغيلهما أو إيقافهما في أي وقت أثناء الدرس.", "micOn": "الميكروفون يعمل", "micOffL": "الميكروفون مغلق", "camOn": "الكاميرا تعمل", "camOffL": "الكاميرا مغلقة", "pjNoCam": "الكاميرا غير متاحة", "pjCamOff": "الكاميرا مغلقة", "pjDevErr": "لم نتمكن من فتح الكاميرا. اسمح بالكاميرا والميكروفون في المتصفح، أو ادخل بدونهما.", "retryL": "حاول مرة أخرى"});
+const t=k=>(T[lang]||T.en)[k]||T.en[k]||k;
 const L=()=>lang==="ar"?2:1;
-const subName=id=>{const s=SUBJ.find(x=>x[0]===id);return s?s[L()]:id};
-const lgName=id=>{const s=LANGS.find(x=>x[0]===id);return s?s[L()]:id};
+const DNr=(type)=>{try{return new Intl.DisplayNames([LOC[lang]||"en"],{type})}catch(e){return null}};
+const sxName=s=>lang==="ar"?s[2]:((XL()?.subj||{})[s[0]]||s[1]);
+const lxName=s=>{if(lang==="ar"||lang==="en")return sxName(s);const d=DNr("language");const v=d&&d.of(s[0]);return v?v.charAt(0).toLocaleUpperCase(LOC[lang])+v.slice(1):s[1]};
+const subName=id=>{const s=SUBJ.find(x=>x[0]===id);return s?sxName(s):id};
+const lgName=id=>{const s=LANGS.find(x=>x[0]===id);return s?lxName(s):id};
 const CAIRO="Africa/Cairo";
 const myTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||CAIRO}catch(e){return CAIRO}})();
 const tzOff=(tz,ms)=>{try{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(ms)).map(x=>[x.type,x.value]));
@@ -151,27 +169,31 @@ const sameTZ=()=>{const n=Date.now();return tzOff(myTZ,n)===tzOff(CAIRO,n)&&tzOf
 // instant (ms) of a Cairo wall-clock time on a Cairo date
 const cairoAt=(ymdS,hhmm)=>{const [y,m,d]=ymdS.split("-").map(Number),[h,mi]=String(hhmm).split(":").map(Number);const base=Date.UTC(y,m-1,d,h,mi);let g=base-tzOff(CAIRO,base)*60000;g=base-tzOff(CAIRO,g)*60000;return g};
 const cairoYmd=ms=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:CAIRO,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms))}catch(e){return new Date(ms).toISOString().slice(0,10)}};
-const tzLabel=()=>{try{const n=new Intl.DateTimeFormat(lang==="ar"?"ar-EG":"en-GB",{timeZoneName:"long"}).formatToParts(new Date()).find(x=>x.type==="timeZoneName");return n?n.value:myTZ}catch(e){return myTZ}};
+const tzLabel=()=>{try{const n=new Intl.DateTimeFormat(LOC[lang],{timeZoneName:"long"}).formatToParts(new Date()).find(x=>x.type==="timeZoneName");return n?n.value:myTZ}catch(e){return myTZ}};
 // next Cairo dates for a weekly slot: [{date:"YYYY-MM-DD", at:ms}]
 function slotDates(slot,n=4,minAhead=0){const [dI,hm0]=String(slot).split("-");const out=[];const today=cairoYmd(Date.now());const [y,m,d]=today.split("-").map(Number);
   for(let i=0;i<28&&out.length<n;i++){const dt=new Date(Date.UTC(y,m-1,d+i));if((dt.getUTCDay()+1)%7!==+dI)continue;const ds=dt.toISOString().slice(0,10);const at=cairoAt(ds,hm0);if(at>Date.now()+minAhead)out.push({date:ds,at})}return out}
 const localSlot=s=>{const nx=slotDates(s,1)[0];if(!nx||sameTZ())return slotName(s);const d=new Date(nx.at);
-  return d.toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{weekday:"short"})+" "+d.toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB",{hour:"2-digit",minute:"2-digit"})};
+  return d.toLocaleDateString(LOC[lang],{weekday:"short"})+" "+d.toLocaleTimeString(LOC[lang],{hour:"2-digit",minute:"2-digit"})};
 const TRIAL_MIN=25;
 const trialPrice=p=>Math.round(+p/2*100)/100;
+const freeTrialOn=()=>(S.settings?.free_first_trial??S.pub?.free_first_trial)!==false;
+const freeTrialLeft=()=>freeTrialOn()&&(!uid()||(isStudent()&&!(S.bookings||[]).some(b=>b.student_id===uid()&&b.kind==="trial"&&b.status!=="cancelled")));
+const trialCost=p=>freeTrialLeft()?0:trialPrice(p);
+const trialCardTxt=p=>freeTrialLeft()?t("freeTrialCard"):t("trialCard").replace("{p}",money(trialPrice(p)));
 const isTrialFor=tid=>isStudent()&&!(S.bookings||[]).some(b=>b.tutor_id===tid&&b.student_id===uid()&&b.status!=="cancelled");
 const mm2hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
 // availability {day:[[startMin,endMin],...]} ; fall back to old fixed times
 function availOf(x){const a=x&&x.availability&&typeof x.availability==="object"?x.availability:{};if(Object.keys(a).length)return a;
   const out={};(x?.slots||[]).forEach(s=>{const [d,h]=String(s).split("-");const [H,M]=h.split(":").map(Number);(out[d]=out[d]||[]).push([H*60+M,H*60+M+60])});for(const d in out){out[d].sort((a,b)=>a[0]-b[0]);out[d]=out[d].reduce((r,x)=>{const l=r[r.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else r.push([...x]);return r},[])}return out}
-const slotName=s=>{const p=String(s).split("-");return (DAYS[lang][+p[0]]||"")+" "+(p[1]||"")};
+const slotName=s=>{const p=String(s).split("-");return ((DAYS[lang]||DAYS.en)[+p[0]]||"")+" "+(p[1]||"")};
 const ini=n=>String(n||"?").trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
 const colorOf=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
 const https=u=>/^https:\/\/\S+$/.test(u||"");
-const money=n=>(Math.round(Number(n||0)*100)/100).toLocaleString(lang==="ar"?"ar-EG":"en-US")+" "+t("cur");
-const when=iso=>{try{return new Date(iso).toLocaleString(lang==="ar"?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",...(sameTZ()?{}:{timeZoneName:"short"})})}catch(e){return iso}};
+const money=n=>(Math.round(Number(n||0)*100)/100).toLocaleString(LOC[lang])+" "+t("cur");
+const when=iso=>{try{return new Date(iso).toLocaleString(LOC[lang],{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",...(sameTZ()?{}:{timeZoneName:"short"})})}catch(e){return iso}};
 const tzNote=()=>`<div class="tznote">${ii("globe")}${esc(sameTZ()?t("tzEgypt"):t("tzYours").replace("{z}",tzLabel()))}</div>`;
-const day=iso=>{try{return new Date(iso).toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{day:"numeric",month:"short",year:"numeric"})}catch(e){return iso}};
+const day=iso=>{try{return new Date(iso).toLocaleDateString(LOC[lang],{day:"numeric",month:"short",year:"numeric"})}catch(e){return iso}};
 const LESSON_MIN=50,EARLY_MIN=10,LATE_MIN=10;
 function lessonWin(b){if(!b||!b.lesson_at)return null;const st=Date.parse(b.lesson_at);if(isNaN(st))return null;
   const dur=+b.duration_min||LESSON_MIN;const open=st-EARLY_MIN*60000,end=st+dur*60000,close=end+LATE_MIN*60000,now=Date.now();
@@ -179,7 +201,7 @@ function lessonWin(b){if(!b||!b.lesson_at)return null;const st=Date.parse(b.less
   return {st,open,end,close,now,phase:now<open?"early":now<st?"soon":now<end?"live":now<close?"after":"closed"}}
 const testJoin=()=>!!(S.settings?.test_join_anytime??S.pub?.test_join_anytime);
 const mmss=ms=>{ms=Math.max(0,ms);const tot=Math.floor(ms/1000),h=Math.floor(tot/3600),m=Math.floor(tot%3600/60),x=tot%60;return (h?h+":"+String(m).padStart(2,"0"):String(m).padStart(2,"0"))+":"+String(x).padStart(2,"0")};
-const hm=ms=>{try{return new Date(ms).toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB",{hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+const hm=ms=>{try{return new Date(ms).toLocaleTimeString(LOC[lang],{hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
 function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3600)}
 const errMsg=e=>{const m=e?.message||String(e);return m.replace(/^.*?ERROR:\s*/,"")};
 const fail=(e)=>{console.error(e);toast(t("errGeneric")+": "+errMsg(e))};
@@ -252,6 +274,18 @@ const pkgPct=n=>{const s=(S.settings&&S.settings.pkg5_pct!=null)?S.settings:(S.p
 const pkgOffers=x=>[5,10].map(n=>{const pct=pkgPct(n),unit=Math.round(+x.price*(100-pct))/100,total=Math.round(unit*n*100)/100;return {n,pct,unit,total,save:Math.round((+x.price*n-total)*100)/100}});
 // ---------- One matching icon set (line icons, follow the text colour) ----------
 const ICONS={
+  mic:"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3ZM19 10v2a7 7 0 0 1-14 0v-2M12 19v3",
+  micOff:"M2 2l20 20M18.9 13.4A7 7 0 0 0 19 12v-2M5 10v2a7 7 0 0 0 12 5M15 9.3V5a3 3 0 0 0-5.7-1.3M9 9v3a3 3 0 0 0 5.1 2.1M12 19v3",
+  videoOff:"M2 2l20 20M10.7 6H14a2 2 0 0 1 2 2v3.3l1 1L22 8v8M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2",
+  clip:"m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l8.6-8.6a4 4 0 0 1 5.7 5.7l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.5-8.5",
+  image:"M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21",
+  archive:"M3 3h18v5H3ZM5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4",
+  inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1Z",
+  send:"m22 2-7 20-4-9-9-4ZM22 2 11 13",
+  help:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01",
+  gear:"M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+  palette:"M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 22ZM7.5 11.5h.01M10.5 7.5h.01M15.5 8.5h.01",
+  map:"M14.1 5.1 9.9 3.4a2 2 0 0 0-1.6 0L3.6 5.5A1 1 0 0 0 3 6.4v13.1a1 1 0 0 0 1.4.9l4-1.8a2 2 0 0 1 1.6 0l4.2 1.7a2 2 0 0 0 1.6 0l4.6-2.1a1 1 0 0 0 .6-.9V4.5a1 1 0 0 0-1.4-.9l-4 1.8a2 2 0 0 1-1.6 0ZM9 3.2v15M15 5.8v15",
   shield:"M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z",
   check:"M20 6 9 17l-5-5",
   checks:"M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16",
@@ -360,6 +394,7 @@ async function loadAll(){
     try{const {data}=await sb.rpc("tutor_ratings");S.ratings={};(data||[]).forEach(r=>{S.ratings[r.tutor_id]={avg:+r.avg_rating,n:+r.n}})}catch(e){}
     if(uid()){
       S.profile=await q(sb.from("profiles").select("*").eq("id",uid()).maybeSingle());
+      try{const mc=S.session?.user?.user_metadata?.country;if(S.profile&&S.profile.role==="student"&&mc&&!S.profile.country&&ctryOf(mc)){await q(sb.from("profiles").update({country:mc}).eq("id",uid()));S.profile.country=mc}}catch(_){}
       S.me=await q(sb.from("tutors").select("*").eq("id",uid()).maybeSingle());
       S.bookings=await q(sb.from("bookings").select("*, tutors(name)").order("lesson_at",{ascending:false,nullsFirst:false}));
       S.settings=(await q(sb.from("settings").select("*").eq("id",1).maybeSingle()))||{};
@@ -389,12 +424,13 @@ async function loadAll(){
 }
 
 // ---------- Routing ----------
-const VIEWS=["find","bookings","teach","admin","login","wallet","money","account","messages","students","insights","terms","privacy","refunds","contact","support"];
+const VIEWS=["settings","faq","find","bookings","teach","admin","login","wallet","money","account","messages","students","insights","terms","privacy","refunds","contact","support"];
 function view(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("class/"))return"class";if(h.startsWith("messages/"))return"messages";if(h.startsWith("support/"))return"support";return VIEWS.includes(h)?h:home()}
 const unreadN=()=>(S.threads||[]).reduce((a,x)=>a+(+x.unread||0),0);
 function chrome(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  $("#brand").textContent=t("brand");$("#langBtn").textContent=t("lang");
+  $("#brand").textContent=t("brand");$("#langBtn").innerHTML=ic("globe")+`<span>${esc((LANGLIST.find(x=>x[0]===lang)||[])[1]||"")}</span>`;$("#langBtn").setAttribute("aria-label",t("languageL"));
+  if(!$("#setBtn")){const a=document.createElement("a");a.id="setBtn";a.className="iconbtn hb";a.href="#settings";a.innerHTML=ic("gear");$("#langBtn").before(a)}$("#setBtn").title=t("settingsH");$("#setBtn").setAttribute("aria-label",t("settingsH"));$("#setBtn").classList.toggle("on",view()==="settings");
   const v=view();
   const items=isAdmin()?[["admin","admin"],["support","supportNav"],["students","studentsNav"],["money","moneyNav"],["find","find"],["account","account"]]:isTutor()?[["bookings","tLessons"],["insights","insightsNav"],["messages","messagesNav"],["wallet","earnings"],["teach","profile"]]:isStudent()?[["find","find"],["bookings","bookings"],["messages","messagesNav"],["wallet","wallet"],["account","account"]]:[["find","find"],["teach","teach"]];
   const un=unreadN();
@@ -412,17 +448,83 @@ function chrome(){
   $("#meName").textContent=role()?(t("role_"+role())+" · "+(S.profile?.full_name||"")+((isStudent()||isTutor())?" · "+money(S.balance):"")):"";
 }
 function render(){
+  if(!langReady(lang)){loadLang(lang).then(ok=>{if(!ok){lang="en"}applyLangPack(lang);render()});return}
+  if(!T[lang])applyLangPack(lang);
   chrome();
   if(!sb){$("#app").innerHTML=`<div class="setup"><h2>${esc(t("setupH"))}</h2><p>${esc(t("setupP"))}</p></div>`;return}
   const v=view();
   document.body.classList.toggle("inclass",v==="class");
   {let f=$("#foot");if(!f){f=document.createElement("footer");f.id="foot";f.className="foot";$("#app").after(f)}f.innerHTML=footerHtml()}
+  if(v!=="class")endCall();
   if(v!=="class"&&document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(e){}}
+  if(S.loaded)maybeGuide();
   if(v!=="find")$("#app").innerHTML="";
-  ({terms:()=>renderLegal("terms"),privacy:()=>renderLegal("privacy"),refunds:()=>renderLegal("refunds"),insights:renderInsights,messages:renderMessages,students:renderStudents,find:renderFind,bookings:renderBookings,teach:renderTeach,admin:renderAdmin,login:renderLogin,class:renderClass,wallet:renderWallet,money:renderMoney,account:renderAccount,contact:renderContact,support:renderSupport})[v]();
+  ({terms:()=>renderLegal("terms"),privacy:()=>renderLegal("privacy"),refunds:()=>renderLegal("refunds"),insights:renderInsights,messages:renderMessages,students:renderStudents,find:renderFind,bookings:renderBookings,teach:renderTeach,admin:renderAdmin,login:renderLogin,class:renderClass,wallet:renderWallet,money:renderMoney,account:renderAccount,contact:renderContact,support:renderSupport,settings:renderSettings,faq:renderFaq})[v]();
 }
 async function refresh(){await loadAll();msgSubscribe();render()}
 
+
+// ---------- Language, settings, guide, FAQ ----------
+const langCards=()=>`<div class="langs">${LANGLIST.map(([k,n,en])=>`<button type="button" class="langc${k===lang?" on":""}" data-setlang="${k}" lang="${k}" aria-pressed="${k===lang}"><b>${esc(n)}</b><small>${esc(en)}</small>${k===lang?ic("check"):""}</button>`).join("")}</div>`;
+function wireLangCards(root){root.querySelectorAll("[data-setlang]").forEach(b=>b.onclick=()=>setLang(b.dataset.setlang))}
+function openLangSheet(){sheetOpen(`<h3 style="margin-top:0">${ii("globe")}${esc(t("languageL"))}</h3>${langCards()}<p class="tag" style="margin:12px 0 0">${esc(t("langNote"))}</p>`);wireLangCards($("#sheet"))}
+let theme="auto";try{theme=localStorage.getItem("darsak-theme")||"auto"}catch(e){}
+function applyTheme(){const r=document.documentElement;if(theme==="light"||theme==="dark")r.dataset.theme=theme;else delete r.dataset.theme;
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=(theme==="dark"||(theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))?"#1a1213":"#7a1f2b"}
+applyTheme();
+function renderSettings(){
+  $("#app").innerHTML=`<section class="band"><div class="wrap" style="max-width:860px"><h2>${esc(t("settingsH"))}</h2>
+   <div class="setc"><h3>${ii("globe")}${esc(t("languageL"))}</h3><p class="tag">${esc(t("langNote"))}</p>${langCards()}</div>
+   <div class="setc"><h3>${ii("palette")}${esc(t("themeL"))}</h3><div class="seg2" role="radiogroup" aria-label="${esc(t("themeL"))}">${[["auto","themeAuto"],["light","themeLight"],["dark","themeDark"]].map(([k,l])=>`<button type="button" role="radio" aria-checked="${theme===k}" class="${theme===k?"on":""}" data-theme-set="${k}">${ii(k==="dark"?"moon":k==="light"?"sun":"phone")}${esc(t(l))}</button>`).join("")}</div></div>
+   ${uid()?`<div class="setc"><h3>${ii("bell")}${esc(t("notifsH"))}</h3>${pushBoxHtml()}<p class="tag" style="margin:8px 0 0"><a href="#account">${esc(t("emailNotifyL"))} ›</a></p></div>`:""}
+   <div class="setc"><h3>${ii("help")}${esc(t("helpH"))}</h3><div class="setlinks">
+     <button type="button" class="setl" id="stGuide">${ic("map")}<span><b>${esc(t("guideOpen"))}</b><small>${esc(t("guideOpenD"))}</small></span></button>
+     <a class="setl" href="#faq">${ic("help")}<span><b>${esc(t("faqH"))}</b><small>${esc(t("faqD"))}</small></span></a>
+     <a class="setl" href="#contact">${ic("chat")}<span><b>${esc(t("contactH"))}</b><small>${esc(t("contactD"))}</small></span></a>
+     <a class="setl" href="#install">${ic("download")}<span><b>${esc(t("instH"))}</b><small>${esc(t("installD"))}</small></span></a>
+     ${uid()?`<a class="setl" href="#account">${ic("user")}<span><b>${esc(t("account"))}</b><small>${esc(t("accountD"))}</small></span></a>`:""}</div></div>
+  </div></section>`;
+  wireLangCards($("#app"));
+  $("#app").querySelectorAll("[data-theme-set]").forEach(b=>b.onclick=()=>{theme=b.dataset.themeSet;try{localStorage.setItem("darsak-theme",theme)}catch(e){}applyTheme();renderSettings()});
+  $("#stGuide").onclick=()=>openGuide(true);
+  if(uid())fillPushBox();
+}
+// first-time guide
+const GUIDE={student:[["search","gS1","#find"],["wallet","gS2","#wallet"],["calCheck","gS3","#find"],["video","gS4","#bookings"],["chat","gS5","#messages"],["bell","gS6","#settings"]],
+  tutor:[["user","gT1","#teach"],["calendar","gT2","#teach"],["video","gT3","#bookings"],["wallet","gT4","#wallet"],["chart","gT5","#insights"],["bell","gT6","#settings"]],
+  guest:[["search","gS1","#find"],["calCheck","gS3","#find"],["video","gS4","#login"],["cap","gG4","#teach"]]};
+const guideKey=()=>"darsak-guide-"+(uid()||"guest");
+function guideRole(){return isTutor()?"tutor":isStudent()?"student":"guest"}
+function openGuide(force){const role=guideRole();const steps=GUIDE[role];let i=0;
+  const done=()=>{try{localStorage.setItem(guideKey(),"1")}catch(e){}};
+  const draw=()=>{const [icn,k,go]=steps[i];
+    $("#sheet").innerHTML=`<div class="guide"><div class="g-top"><span class="g-k">${esc(t(role==="tutor"?"guideTeacher":role==="student"?"guideStudent":"guideGuest"))}</span><span class="g-n">${i+1} / ${steps.length}</span></div>
+      <div class="g-ic">${ic(icn)}</div><h3>${esc(t(k))}</h3><p>${esc(t(k+"D"))}</p>
+      <div class="g-dots">${steps.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</div>
+      <div class="g-btns"><button type="button" class="btn ghost sm" id="gSkip">${esc(t(i?"backL":"guideSkip"))}</button><a class="linkbtn" href="${go}" id="gGo">${esc(t("guideGo"))}</a><button type="button" class="btn sm" id="gNext">${esc(t(i===steps.length-1?"guideDone":"nextL"))}${i===steps.length-1?"":ic("arrowR","flip")}</button></div></div>`;
+    $("#gSkip").onclick=()=>{if(i){i--;draw()}else{done();closeM()}};
+    $("#gNext").onclick=()=>{if(i<steps.length-1){i++;draw()}else{done();closeM();toast(t("guideBye"))}};
+    $("#gGo").onclick=()=>{done()}};
+  $("#modal").classList.add("on");draw();}
+let guideAsked=false;
+function maybeGuide(){if(guideAsked||!uid()||!(isStudent()||isTutor()))return;let seen=false;try{seen=!!localStorage.getItem(guideKey())}catch(e){}if(seen)return;guideAsked=true;
+  setTimeout(()=>{if(!$("#modal").classList.contains("on")&&view()!=="class")openGuide()},1200)}
+// FAQ
+const FAQ=[["faqCatStart",["q1","q2","q3"]],["faqCatStudents",["q4","q5","q6","q7","q8"]],["faqCatTeachers",["q9","q10","q11","q12","q13"]],["faqCatLessons",["q14","q15","q16"]],["faqCatSafety",["q17","q18","q19"]]];
+function renderFaq(){const qq=(location.hash.split("?")[1]||"");
+  $("#app").innerHTML=`<section class="band"><div class="wrap" style="max-width:900px"><div class="faqhead"><h2>${esc(t("faqH"))}</h2><p class="lead" style="margin:0">${esc(t("faqSub"))}</p>
+    <div class="faqsearch">${ic("search")}<input id="faqQ" type="search" placeholder="${esc(t("faqSearch"))}" aria-label="${esc(t("faqSearch"))}"></div>
+    <div class="g-btns" style="justify-content:flex-start;margin-top:12px"><button type="button" class="btn sm" id="faqGuide">${ii("map")}${esc(t("guideOpen"))}</button><a class="btn ghost sm" href="#contact">${ii("chat")}${esc(t("contactH"))}</a></div></div>
+    <div id="faqList">${FAQ.map(([c,qs])=>`<div class="faqcat"><h3>${esc(t(c))}</h3>${qs.map(q=>`<details class="faq" data-fq="${esc((t("faq_"+q)+" "+t("faq_"+q+"a")).toLowerCase())}"><summary>${esc(t("faq_"+q))}${ic("down")}</summary><div class="faqa">${esc(t("faq_"+q+"a")).replace(/\n/g,"<br>")}</div></details>`).join("")}</div>`).join("")}
+    <p class="empty" id="faqNone" hidden>${esc(t("faqNone"))}</p></div></div></section>`;
+  $("#faqGuide").onclick=()=>openGuide(true);
+  $("#faqQ").oninput=e=>{const v=e.target.value.trim().toLowerCase();let n=0;$("#faqList").querySelectorAll(".faq").forEach(d=>{const ok=!v||d.dataset.fq.includes(v);d.hidden=!ok;if(ok)n++;if(v&&ok)d.open=true});
+    $("#faqList").querySelectorAll(".faqcat").forEach(c=>c.hidden=![...c.querySelectorAll(".faq")].some(d=>!d.hidden));$("#faqNone").hidden=n>0}}
+// student countries (teachers see them only if the student allows it)
+S.sc=S.sc||{};
+async function loadStuCountries(ids){ids=[...new Set(ids.filter(x=>x&&!(x in S.sc)))];if(!ids.length||!uid()||isStudent())return false;
+  ids.forEach(i=>S.sc[i]=null);try{(await q(sb.rpc("student_countries",{p_ids:ids}))||[]).forEach(r=>S.sc[r.id]=r.country)}catch(_){}return true}
+const stuFlag=id=>{const c=S.sc&&S.sc[id];return c?` <span class="ctry stuctry">${flagImg(c)}${esc(ctryName(c))}</span>`:""};
 // ---------- Find ----------
 let F={q:"",sub:"",max:5000,lg:"",ct:"",days:[],tod:"",sort:"rec",r4:false,vid:false,ver:false};
 function card(x){const r=ratingOf(x.id),n=doneN(x.id),tri=!uid()||isTrialFor(x.id);
@@ -434,7 +536,7 @@ function card(x){const r=ratingOf(x.id),n=doneN(x.id),tri=!uid()||isTrialFor(x.i
     <div class="tc-meta">${n?`<span>${ii("book")}${esc(nf(n))} ${esc(t(n===1?"lessonDone1":"lessonsDone"))}</span>`:""}<span>${ii("globe")}${(x.languages||[]).map(lgName).map(esc).join(" · ")}</span>${okPub(x.video_url)?`<span>${ii("play")}${esc(t("hasVideo"))}</span>`:""}</div></div>
   <div class="tc-side"><div class="tc-nums"><div>${r&&r.n?`<b>${ic("star","fill rs")}${esc(nf(r.avg,{maximumFractionDigits:1,minimumFractionDigits:1}))}</b><small>${esc(nf(r.n))} ${esc(t(r.n===1?"review1":"reviewsW"))}</small>`:`<b class="new">${ic("spark")}${esc(t("newBadge"))}</b><small>${esc(t("newTeacher"))}</small>`}</div>
     <div><b>${esc(money(x.price))}</b><small>${esc(t("lesson50"))}</small></div></div>
-    ${tri?`<div class="tc-trial">${ii("gift")}${esc(t("trialCard").replace("{p}",money(trialPrice(x.price))))}</div>`:""}
+    ${tri?`<div class="tc-trial${freeTrialLeft()?" free":""}">${ii("gift")}${esc(trialCardTxt(x.price))}</div>`:""}
     <div class="tc-btns"><button class="btn" data-prof="${esc(x.id)}">${esc(t(tri?"bookTrial":"book"))}</button><button class="btn ghost" data-prof="${esc(x.id)}">${esc(t("view"))}</button></div></div></article>`;
 }
 const TODS=[["morning",ii("sunrise"),6,12],["afternoon",ii("sun"),12,17],["evening",ii("sunset"),17,21],["night",ii("moon"),21,30]];
@@ -455,20 +557,20 @@ function renderFind(){
       <span class="pill"><i class="live" aria-hidden="true"></i>${esc(t("heroPill").replace("{n}",nf(tu.length)))}</span>
       <h1>${esc(t("h1a"))} <em>${esc(t("h1b"))}</em> ${esc(t("h1c"))}</h1>
       <p class="lead">${esc(t("sub"))}</p>
-      <form class="hsearch" id="hs"><label for="hsSub" class="vh">${esc(t("whatLearn"))}</label><select id="hsSub"><option value="">${esc(t("whatLearn"))}</option>${SUBJ.map(z=>`<option value="${z[0]}">${esc(z[L()])}</option>`).join("")}</select><button class="btn" type="submit">${ic("search")}<span>${esc(t("findTutors"))}</span></button></form>
-      <ul class="htrust"><li>${ic("check")}${esc(t("trust1"))}</li><li>${ic("check")}${esc(t("trust2"))}</li><li>${ic("check")}${esc(t("trust3"))}</li></ul></div>
-      <div class="h2r"><div class="hcard c1">${rn>=3?`<div class="hc-big">${ic("star","fill")}${esc(nf(rs/rn,{maximumFractionDigits:1,minimumFractionDigits:1}))}</div><p>${esc(t("heroRating").replace("{n}",nf(rn)))}</p>`:`<div class="hc-big">${ic("gift")}50%</div><p>${esc(t("heroTrial"))}</p>`}</div>
+      <form class="hsearch" id="hs"><label for="hsSub" class="vh">${esc(t("whatLearn"))}</label><select id="hsSub"><option value="">${esc(t("whatLearn"))}</option>${SUBJ.map(z=>`<option value="${z[0]}">${esc(sxName(z))}</option>`).join("")}</select><button class="btn" type="submit">${ic("search")}<span>${esc(t("findTutors"))}</span></button></form>
+      <ul class="htrust"><li>${ic("check")}${esc(t(freeTrialOn()?"trustFree":"trust1"))}</li><li>${ic("check")}${esc(t("trust2"))}</li><li>${ic("check")}${esc(t("trust3"))}</li></ul></div>
+      <div class="h2r"><div class="hcard c1">${rn>=3?`<div class="hc-big">${ic("star","fill")}${esc(nf(rs/rn,{maximumFractionDigits:1,minimumFractionDigits:1}))}</div><p>${esc(t("heroRating").replace("{n}",nf(rn)))}</p>`:(freeTrialOn()?`<div class="hc-big">${ic("gift")}${esc(t("freeL"))}</div><p>${esc(t("heroFree"))}</p>`:`<div class="hc-big">${ic("gift")}50%</div><p>${esc(t("heroTrial"))}</p>`)}</div>
         <div class="hcard c2"><div class="hc-t">${ic("shield")}<b>${esc(t("heroSafeH"))}</b></div><p>${esc(t("heroSafe"))}</p></div></div></div></section>
-    <nav class="substrip" aria-label="${esc(t("subject"))}"><div class="wrap">${strip.map(z=>`<button type="button" data-hsub="${z[0]}">${esc(z[L()])}</button>`).join("")}</div></nav>
-    ${guest||stu?`<section class="band how"><div class="wrap"><h2>${esc(t("howH"))}</h2><div class="howg">${[["search","how1"],["calCheck","how2"],["video","how3"]].map(([i,k],j)=>`<div class="howc"><div class="hw-t">${ic(i)}<span>0${j+1}</span></div><h3>${esc(t(k))}</h3><p>${esc(t(k+"D"))}</p></div>`).join("")}</div></div></section>`:""}
+    <nav class="substrip" aria-label="${esc(t("subject"))}"><div class="wrap">${strip.map(z=>`<button type="button" data-hsub="${z[0]}">${esc(sxName(z))}</button>`).join("")}</div></nav>
+    ${guest||stu?`<section class="band how"><div class="wrap"><h2>${esc(t("howH"))}</h2><div class="howg">${[["search","how1"],["calCheck","how2"],["video","how3"]].map(([i,k],j)=>`<div class="howc"><div class="hw-t">${ic(i)}<span>0${j+1}</span></div><h3>${esc(t(k))}</h3><p>${esc(t(k==="how2"&&freeTrialOn()?"how2F":k+"D"))}</p></div>`).join("")}</div></div></section>`:""}
     <section class="band" id="results"><div class="wrap"><div class="sechead"><h2>${esc(t("topTutors"))}</h2></div>
     <div class="fpanel"><div class="filters"><div><label for="fq">${esc(t("search"))}</label><input id="fq" type="search" placeholder="${esc(t("searchPh"))}"></div>
-    <div><label for="fs">${esc(t("subject"))}</label><select id="fs"><option value="">${esc(t("any"))}</option>${SUBJ.map(s=>`<option value="${s[0]}">${esc(s[L()])}</option>`).join("")}</select></div>
-    <div><label for="fc">${esc(t("fromL"))}</label><select id="fc"><option value="">${esc(t("anyCtry"))}</option>${CTRY.filter(c=>c[1]&&tu.some(x=>x.country===c[0])).map(c=>`<option value="${c[0]}">${esc(lang==="ar"?c[2]:c[0])}</option>`).join("")}</select></div>
-    <div><label for="fl">${esc(t("speaks"))}</label><select id="fl"><option value="">${esc(t("anyl"))}</option>${LANGS.map(s=>`<option value="${s[0]}">${esc(s[L()])}</option>`).join("")}</select></div>
+    <div><label for="fs">${esc(t("subject"))}</label><select id="fs"><option value="">${esc(t("any"))}</option>${SUBJ.map(s=>`<option value="${s[0]}">${esc(sxName(s))}</option>`).join("")}</select></div>
+    <div><label for="fc">${esc(t("ctryFromL"))}</label><select id="fc"><option value="">${esc(t("anyCtry"))}</option>${CTRY.filter(c=>c[1]&&tu.some(x=>x.country===c[0])).map(c=>`<option value="${c[0]}">${esc(ctryName(c[0]))}</option>`).join("")}</select></div>
+    <div><label for="fl">${esc(t("speaks"))}</label><select id="fl"><option value="">${esc(t("anyl"))}</option>${LANGS.map(s=>`<option value="${s[0]}">${esc(lxName(s))}</option>`).join("")}</select></div>
     <div><label for="fm">${esc(t("maxp"))}: <span id="fmv"></span></label><input id="fm" type="range" min="50" max="5000" step="50"></div></div>
     <div class="filters2">
-      <div class="fgrp"><span class="flabel">${ii("calendar")}${esc(t("fDays"))}</span><div class="chips" id="fDays">${DAYS[lang].map((d,i)=>`<button type="button" class="chip" data-fd="${i}" aria-pressed="false">${esc(d)}</button>`).join("")}</div></div>
+      <div class="fgrp"><span class="flabel">${ii("calendar")}${esc(t("fDays"))}</span><div class="chips" id="fDays">${(DAYS[lang]||DAYS.en).map((d,i)=>`<button type="button" class="chip" data-fd="${i}" aria-pressed="false">${esc(d)}</button>`).join("")}</div></div>
       <div class="fgrp"><span class="flabel">${ii("clock")}${esc(t("fTime"))}</span><div class="chips" id="fTod">${TODS.map(([k,ic,a,b])=>`<button type="button" class="chip" data-ft="${k}" aria-pressed="false">${ic} ${esc(t("tod_"+k))} <small dir="ltr">${a}–${b%24}</small></button>`).join("")}</div></div>
       <div class="fgrp"><span class="flabel">${ii("sliders")}${esc(t("fMore"))}</span><div class="chips"><button type="button" class="chip" id="fR4" aria-pressed="false">${ii("star","fill")}${esc(t("r4plus"))}</button><button type="button" class="chip" id="fVid" aria-pressed="false">${ii("play")}${esc(t("hasVideo"))}</button><button type="button" class="chip" id="fVer" aria-pressed="false">${ii("badge")}${esc(t("verifiedOnly"))}</button></div></div>
     </div></div>
@@ -515,26 +617,26 @@ let pick=null,pickDate=null;
 function openTutor(id){
   const x=S.tutors.find(z=>z.id===id);if(!x)return;pick=null;pickDate=null;if(x.id!==uid())logEvents("view",[x.id]);
   const trial=isTrialFor(x.id)||!uid();const myPkg=isStudent()&&!trial?activePkg(x.id):null;
-  const cost=trial?trialPrice(x.price):myPkg?+myPkg.unit_price:+x.price;const enough=!!myPkg||S.balance>=cost;
+  const cost=trial?trialCost(x.price):myPkg?+myPkg.unit_price:+x.price;const enough=!!myPkg||S.balance>=cost;
   $("#sheet").innerHTML=`<div class="who">${avatarHtml(x.photo_url,x.name,x.id,"av lg")}<div><b>${esc(x.name)}</b>${vTag(x)}<span class="ctry">${flagImg(x.country)}${esc(ctryName(x.country))} · ${esc(money(x.price))} ${esc(t("hr"))}</span>${rateTag(x.id)}${doneTag(x.id)}</div></div>
   ${okPub(x.video_url)?`<video class="intro" controls preload="metadata" playsinline src="${esc(x.video_url)}"></video>`:""}
   <h3 style="margin:14px 0 6px">${esc(x.headline)}</h3><p style="margin:0 0 10px;white-space:pre-line">${esc(x.bio)}</p>
   <div class="chips" style="margin-bottom:8px">${x.subjects.map(s=>`<span class="chip">${esc(subName(s))}</span>`).join("")}</div>
   <div class="tag" style="margin-bottom:16px">${esc(t("langs"))}: ${x.languages.map(lgName).map(esc).join(" · ")}</div>
   ${pkgBoxHtml(x,trial,myPkg)}
-  ${trial?`<div class="trialbox">${ic("gift")}<div><b>${esc(t(uid()?"trialYours":"trialH"))}</b><span>${esc(t("trialSub").replace("{p}",money(trialPrice(x.price))).replace("{m}",TRIAL_MIN))}</span></div></div>`:""}
+  ${trial?`<div class="trialbox">${ic("gift")}<div><b>${esc(t(uid()?"trialYours":"trialH"))}</b><span>${esc((freeTrialLeft()?t("freeTrialSub"):t("trialSub")).replace("{p}",money(trialPrice(x.price))).replace("{m}",TRIAL_MIN))}</span></div></div>`:""}
   <form class="f" id="bf"><div><label>${esc(t("pickTime"))}</label>${tzNote()}<div id="wkCal" class="wkcal"><div class="spin">${esc(t("loading"))}</div></div></div>
   <div id="pickSum"></div>
   <div><label for="bm">${esc(t("msg"))}</label><textarea id="bm" maxlength="600"></textarea></div>
   ${!uid()?`<p class="err">${esc(t("needLogin"))}</p>`:!isStudent()?`<p class="err">${esc(t("studentsOnly"))}</p>`:
    myPkg?`<div class="item">${ii("pkg")}<b>${esc(t("fromPkg"))}</b> · ${esc(t("pkgLeftN").replace("{l}",nf(myPkg.lessons_left)).replace("{n}",nf(myPkg.lessons_total)))}</div>`:
-   `<div class="item"><div>${esc(t(trial?"trialPriceL":"price"))}: <b>${esc(money(cost))}</b>${trial?` <s class="tag">${esc(money(x.price))}</s>`:""} · ${esc(t("yourBal"))}: <b>${esc(money(S.balance))}</b></div>${enough?"":`<div class="err">${esc(t("notEnough"))} <a href="#wallet" id="gotop">${esc(t("topUpNow"))}</a></div>`}</div>`}
+   `<div class="item"><div>${esc(t(trial?"trialPriceL":"price"))}: <b>${esc(cost===0?t("freeL"):money(cost))}</b>${trial?` <s class="tag">${esc(money(x.price))}</s>`:""} · ${esc(t("yourBal"))}: <b>${esc(money(S.balance))}</b></div>${enough?"":`<div class="err">${esc(t("notEnough"))} <a href="#wallet" id="gotop">${esc(t("topUpNow"))}</a></div>`}</div>`}
   <div class="row"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn alt" id="mclose">${esc(t("close"))}</button>${isStudent()?`<a class="btn alt" id="msgT" href="#messages/${esc(x.id)}" style="text-decoration:none;display:inline-flex;align-items:center">${ii("chat")}${esc(t("msgTeacher"))}</a>`:""}</div>${isStudent()?`<button class="btn acc" id="bsend" ${enough?"":"disabled"}>${esc(t("bookPay"))}</button>`:uid()?"":`<a class="btn acc" href="#login" id="golog" style="text-decoration:none;display:inline-flex;align-items:center">${esc(t("login"))}</a>`}</div></form>
   <h3 style="margin:22px 0 8px">${ii("star")}${esc(t("reviewsH"))}</h3><div id="revList"><div class="spin">${esc(t("loading"))}</div></div>`;
   $("#modal").classList.add("on");
   const sheet=$("#sheet");
   weekCal($("#wkCal"),x,trial?TRIAL_MIN:LESSON_MIN,(sl,dt,at)=>{pick=sl;pickDate=dt;
-    $("#pickSum").innerHTML=sl?`<div class="picksum">${ii("calCheck")}<b>${esc(new Date(at).toLocaleString(lang==="ar"?"ar-EG":"en-GB",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))}</b> · ${esc(nf(trial?TRIAL_MIN:LESSON_MIN))} ${esc(t("minShort"))}${trial?" · "+esc(t("trialL")):""}</div>`:""});
+    $("#pickSum").innerHTML=sl?`<div class="picksum">${ii("calCheck")}<b>${esc(new Date(at).toLocaleString(LOC[lang],{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))}</b> · ${esc(nf(trial?TRIAL_MIN:LESSON_MIN))} ${esc(t("minShort"))}${trial?" · "+esc(t("trialL")):""}</div>`:""});
   $("#mclose").onclick=closeM;["#golog","#gotop","#msgT"].forEach(s=>{if($(s))$(s).onclick=closeM});
   wirePkgBox(x);
   (async()=>{const box=$("#revList");try{const l=(await q(sb.from("reviews").select("*").eq("tutor_id",x.id).order("created_at",{ascending:false}).limit(100))).filter(r=>!r.hidden);
@@ -793,7 +895,7 @@ async function pollNotifs(){if(!uid()||document.hidden)return;
 // week-by-week calendar of a teacher's free start times, in the viewer's time zone
 async function weekCal(box,x,dur,onPick){let busy=[];
   try{const {data}=await sb.rpc("tutor_busy",{p_tutor:x.id});busy=(data||[]).map(r=>[Date.parse(r.starts),Date.parse(r.starts)+((+r.mins||50)+10)*60000])}catch(e){}
-  const loc=lang==="ar"?"ar-EG":"en-GB";const now=Date.now();
+  const loc=LOC[lang];const now=Date.now();
   const all=[];(x.slots||[]).forEach(sl=>slotDates(sl,5,3600e3).forEach(o=>{const a=o.at,b=a+(dur+10)*60000;if(!busy.some(([s2,e])=>a<e&&b>s2))all.push({sl,date:o.date,at:a})}));
   all.sort((a,b)=>a.at-b.at);
   const dayKey=ms=>ymdL(new Date(ms));let wk=0,sel=null;
@@ -829,7 +931,7 @@ function lessonActions(b,asTutor){const now=Date.now(),at=Date.parse(b.lesson_at
     if(asTutor&&!b.resched_at)acts.push(`<button class="btn alt sm" data-rsp="${esc(b.id)}">${ii("calendar")}${esc(t("rsPropose"))}</button>`);
     acts.push(`<button class="btn alt sm" data-cx="${esc(b.id)}">${ii("x")}${esc(t("cxBtn"))}</button>`)}
   return {acts,notes}}
-const trialTag=b=>b.kind==="trial"?`<span class="trialtag">${ii("gift")}${esc(t("trialL"))} · ${esc(nf(b.duration_min||25))} ${esc(t("minShort"))}</span>`:"";
+const trialTag=b=>b.kind==="trial"?`<span class="trialtag${b.free_trial?" free":""}">${ii("gift")}${esc(t(b.free_trial?"freeTrialL":"trialL"))} · ${esc(nf(b.duration_min||25))} ${esc(t("minShort"))}</span>`:"";
 const lessonEnded=b=>(b.status==="paid"||b.status==="completed")&&b.lesson_at&&Date.parse(b.lesson_at)+(+b.duration_min||50)*60000<=Date.now();
 const latestEnded=b=>!(S.bookings||[]).some(o=>o!==b&&o.student_id===b.student_id&&o.tutor_id===b.tutor_id&&lessonEnded(o)&&Date.parse(o.lesson_at)>Date.parse(b.lesson_at));
 function bookingItem(b,asTutor){
@@ -837,7 +939,7 @@ function bookingItem(b,asTutor){
   const acts=[];
   const w=lessonWin(b);let winNote="";
   if(b.status==="paid"||b.status==="completed"){
-    if(w&&(w.phase==="soon"||w.phase==="live"||w.phase==="after"))acts.push(`<a class="btn sm" style="text-decoration:none;display:inline-flex;align-items:center" href="#class/${esc(b.id)}">${esc(t("join"))}</a>`);
+    if(w&&(w.phase==="soon"||w.phase==="live"||w.phase==="after"))acts.push(`<a class="btn sm joinb" style="text-decoration:none" href="#class/${esc(b.id)}">${ii("video")}${esc(t("join"))}</a>`);
     else if(w&&w.phase==="early"&&b.status==="paid")winNote=t("opensAt")+" "+hm(w.open);
     if(w&&w.test)winNote=t("testBanner");
     else if(w&&w.phase==="closed"&&b.status==="paid")winNote=t("winClosed")}
@@ -845,12 +947,12 @@ function bookingItem(b,asTutor){
   const la=lessonActions(b,asTutor);acts.push(...la.acts);
   if(!asTutor&&isStudent()&&lessonEnded(b)&&latestEnded(b))acts.push(`<button class="btn alt sm" data-rev="${esc(b.tutor_id)}">${S.myRevs[b.tutor_id]?ii("pen")+esc(t("editReviewB")):ii("star")+esc(t("rateB"))}</button>`);
   if(b.status==="paid"&&https(b.meet_link))acts.push(`<a class="btn alt sm" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(b.meet_link)}" target="_blank" rel="noopener">${esc(t("meetL"))}</a>`);
-  return `<div class="item"><div class="row" style="margin:0"><b>${b.lesson_at?esc(when(b.lesson_at)):esc(slotName(b.slot))} · ${esc(other)}</b>${pill(b.status)}</div>
+  return `<div class="item"><div class="row" style="margin:0"><b>${b.lesson_at?esc(when(b.lesson_at)):esc(slotName(b.slot))} · ${esc(other)}${asTutor?stuFlag(b.student_id):""}</b>${pill(b.status)}</div>
   ${b.note?`<div class="tag">${esc(b.note)}</div>`:""}${b.amount_egp?`<div class="tag">${esc(money(b.amount_egp))}</div>`:""}${winNote?`<div class="tag">${ii("clock")}${esc(winNote)}</div>`:""}
   ${b.status==="cancelled"&&b.cancelled_by?`<div class="tag">${esc(t("cxBy_"+b.cancelled_by))}${b.refund_pct!=null?" · "+esc(t("refunded"))+" "+esc(nf(b.refund_pct))+"%":""}${b.cancel_reason?" — "+esc(b.cancel_reason):""}</div>`:""}
   ${b.problem_status&&b.problem_status!=="open"?`<div class="tag">${ii("scale")}${esc(t("pbDone_"+b.problem_status))}${b.problem_note?" — "+esc(b.problem_note):""}</div>`:""}
   ${b.package_id?`<div><span class="trialtag pkgtag">${ii("pkg")}${esc(t("pkgLesson"))}</span></div>`:""}
-  ${b.kind==="trial"?`<div>${trialTag(b)}${asTutor?` <span class="tag">${esc(t("trialTutorNote"))}</span>`:""}</div>`:""}
+  ${b.kind==="trial"?`<div>${trialTag(b)}${asTutor?` <span class="tag">${esc(t(b.free_trial?"freeTrialTutorNote":"trialTutorNote"))}</span>`:""}</div>`:""}
   ${la.notes.join("")}
   ${acts.length?`<div class="row" style="justify-content:flex-start">${acts.join("")}</div>`:""}</div>`;
 }
@@ -901,6 +1003,7 @@ function renderBookings(){
   if(!uid()){location.hash="login";return}
   if(isAdmin()){location.hash="admin";return}
   const list=isTutor()?S.bookings.filter(b=>b.tutor_id===uid()):S.bookings.filter(b=>b.student_id===uid());
+  if(isTutor())loadStuCountries(list.map(b=>b.student_id)).then(ch=>{if(ch&&view()==="bookings"&&Object.values(S.sc).some(Boolean))renderBookings()});
   const order=b=>({paid:0,waiting:1,confirmed:1,completed:2,cancelled:3}[b.status]??4);
   list.sort((a,b)=>order(a)-order(b)||(order(a)===0?String(a.lesson_at).localeCompare(String(b.lesson_at)):String(b.lesson_at).localeCompare(String(a.lesson_at))));
   const nDone=list.filter(b=>b.status==="completed").length,nUp=list.filter(b=>b.status==="paid").length;
@@ -923,7 +1026,7 @@ let calM=null,calSel=null;
 const ymdL=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function renderCal(box,list){
   const now=new Date();if(!calM)calM=new Date(now.getFullYear(),now.getMonth(),1);
-  const loc=lang==="ar"?"ar-EG":"en-GB";
+  const loc=LOC[lang];
   const byDay={};list.filter(b=>b.lesson_at&&b.status!=="cancelled").forEach(b=>{const k=ymdL(new Date(b.lesson_at));(byDay[k]=byDay[k]||[]).push(b)});
   Object.values(byDay).forEach(a=>a.sort((x,y)=>String(x.lesson_at).localeCompare(String(y.lesson_at))));
   const first=new Date(calM),startOff=(first.getDay()+1)%7; // weeks start on Saturday
@@ -1092,14 +1195,51 @@ async function renderClass(){
   $("#lay").querySelectorAll("[data-lay]").forEach(b=>b.onclick=()=>setLay(b.dataset.lay));setLay(lay);
   startBoard(id,teacher);
   startTimer(bk);
-  // video
+  // video: our own "ready to join" screen, then the Daily call inside our page (Daily's own join screen is skipped)
+  startVideo(id,otherName);
+}
+let CALL=null,PJ=null;
+function endCall(){try{PJ&&PJ.getTracks().forEach(x=>x.stop())}catch(e){}PJ=null;try{CALL&&CALL.destroy()}catch(e){}CALL=null}
+let dailyP=null;
+function loadDaily(){const G=()=>window.Daily||window.DailyIframe;if(G())return Promise.resolve(G());if(dailyP)return dailyP;
+  dailyP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://unpkg.com/@daily-co/daily-js@0.89.1/dist/daily.js";sc.crossOrigin="anonymous";
+    sc.onload=()=>G()?res(G()):rej(new Error("Daily"));sc.onerror=()=>{dailyP=null;rej(new Error("Daily"))};document.head.appendChild(sc)});return dailyP}
+async function startVideo(id,otherName){
+  const room=$("#room");if(!room)return;endCall();
+  const err=m=>{const r=$("#room");if(r){r.innerHTML=`<div class="pj-err"><p class="err"></p><button type="button" class="btn sm" id="pjRetry">${ii("refresh")}${esc(t("retryL"))}</button></div>`;r.querySelector("p").textContent=t("errGeneric")+": "+m;$("#pjRetry").onclick=()=>startVideo(id,otherName)}};
+  let tok;
   try{const {data,error}=await sb.functions.invoke("video-token",{body:{booking_id:id}});
     if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(_){}throw new Error(m)}
-    if(!https(data?.url)||!data.token)throw new Error("No room");
-    const f=document.createElement("iframe");f.allow="camera; microphone; fullscreen; display-capture; autoplay";
-    f.src=data.url+"?t="+encodeURIComponent(data.token);f.title=t("classH");
-    const room=$("#room");if(room){room.innerHTML="";room.appendChild(f)}}
-  catch(e){const room=$("#room");if(room){room.innerHTML=`<p class="err"></p>`;room.firstChild.textContent=t("errGeneric")+": "+(e?.message||e)}}
+    if(!https(data?.url)||!data.token)throw new Error("No room");tok=data}
+  catch(e){return err(e?.message||e)}
+  let mic=true,cam=true;try{mic=localStorage.getItem("darsak-mic")!=="0";cam=localStorage.getItem("darsak-cam")!=="0"}catch(e){}
+  room.innerHTML=`<div class="prej"><div class="pj-card">
+    <div class="pj-cam"><video id="pjV" autoplay muted playsinline></video><div class="pj-off" id="pjOff">${ic("videoOff")}<span id="pjOffT"></span></div>
+      <div class="pj-tg"><button type="button" class="pjt" id="pjMic"></button><button type="button" class="pjt" id="pjCam"></button></div></div>
+    <div class="pj-side"><span class="g-k">${esc(t("pjReady"))}</span><h3>${esc(otherName?t("pjWith").replace("{n}",otherName):t("classH"))}</h3><p class="tag">${esc(t("pjHint"))}</p>
+      <button type="button" class="btn pj-go" id="pjGo">${ic("video")}<span>${esc(t("join"))}</span></button><p class="tag" id="pjMsg" role="status"></p></div></div></div>`;
+  const v=$("#pjV");
+  const paint=()=>{$("#pjMic").innerHTML=ic(mic?"mic":"micOff");$("#pjMic").classList.toggle("off",!mic);$("#pjMic").setAttribute("aria-label",t(mic?"micOn":"micOffL"));$("#pjMic").title=t(mic?"micOn":"micOffL");
+    $("#pjCam").innerHTML=ic(cam?"video":"videoOff");$("#pjCam").classList.toggle("off",!cam);$("#pjCam").setAttribute("aria-label",t(cam?"camOn":"camOffL"));$("#pjCam").title=t(cam?"camOn":"camOffL");
+    const live=cam&&PJ&&PJ.getVideoTracks().some(x=>x.readyState==="live");$("#pjOff").hidden=!!live;$("#pjOffT").textContent=t(cam?"pjNoCam":"pjCamOff");
+    if(PJ){PJ.getAudioTracks().forEach(x=>x.enabled=mic);PJ.getVideoTracks().forEach(x=>x.enabled=cam)}
+    try{localStorage.setItem("darsak-mic",mic?"1":"0");localStorage.setItem("darsak-cam",cam?"1":"0")}catch(e){}};
+  paint();
+  try{PJ=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:true});v.srcObject=PJ}
+  catch(e){try{PJ=await navigator.mediaDevices.getUserMedia({audio:true})}catch(_){}$("#pjMsg").textContent=t("pjDevErr")}
+  paint();
+  $("#pjMic").onclick=()=>{mic=!mic;paint()};$("#pjCam").onclick=()=>{cam=!cam;paint()};
+  $("#pjGo").onclick=async()=>{const b=$("#pjGo");b.disabled=true;$("#pjMsg").textContent=t("loadingClass");
+    try{PJ&&PJ.getTracks().forEach(x=>x.stop())}catch(e){}PJ=null;
+    const box=$("#room");
+    try{const D=await loadDaily();box.innerHTML="";
+      CALL=D.createFrame(box,{iframeStyle:{width:"100%",height:"100%",border:"0",borderRadius:"12px"},showLeaveButton:false,showFullscreenButton:true,lang:["ar","en","fr","de","tr"].includes(lang)?lang:"en",
+        theme:{colors:{accent:"#7a1f2b",accentText:"#ffffff",background:"#1a1213",backgroundAccent:"#2a1b1d",baseText:"#f4ebe4",border:"#3d2a2d",mainAreaBg:"#120c0d",mainAreaBgAccent:"#2a1b1d",mainAreaText:"#ffffff",supportiveText:"#c9b8b0"}}});
+      CALL.on("left-meeting",()=>{if(view()==="class")startVideo(id,otherName)});
+      await CALL.join({url:tok.url,token:tok.token,startVideoOff:!cam,startAudioOff:!mic})}
+    catch(e){ // fallback: plain Daily page in a frame
+      box.innerHTML="";const f=document.createElement("iframe");f.allow="camera; microphone; fullscreen; display-capture; autoplay";
+      f.src=tok.url+"?t="+encodeURIComponent(tok.token);f.title=t("classH");box.appendChild(f)}};
 }
 let pdfjsP=null;
 function loadPdfJs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(pdfjsP)return pdfjsP;
@@ -1282,10 +1422,10 @@ function renderTeach(){
   <div><label>${esc(t("videoReq"))}</label><p class="tag" style="margin:0 0 6px">${esc(t("videoTip"))}</p><div id="tVideoBox"></div>
     <div class="row" style="justify-content:flex-start;margin-top:6px"><label class="btn alt sm" style="cursor:pointer">${esc(t("uploadVideo"))}<input type="file" id="tVideo" accept="video/mp4,video/webm,video/quicktime,.mov,.mp4,.webm" hidden></label><button type="button" class="btn alt sm" id="tRec">${ii("rec","fill rec")}${esc(t("recordVideo"))}</button></div>
     <div id="recBox" hidden><video id="recPrev" muted playsinline class="intro"></video><div class="row" style="margin:0"><b id="recTime" dir="ltr">0:00 / 2:00</b><button type="button" class="btn acc sm" id="recStop">${ii("stop","fill")}${esc(t("stopRec"))}</button></div><p class="err" id="recWarn" hidden>${esc(t("recStall"))}</p><p class="tag">${esc(t("recHint"))}</p></div></div></div>
-  <div class="two"><div><label for="tn">${esc(t("fullName"))}</label><input id="tn" required maxlength="80"></div><div><label for="tc">${esc(t("country"))}</label><select id="tc">${CTRY.map(c=>`<option value="${c[0]}">${esc(lang==="ar"?c[2]:c[0])}</option>`).join("")}</select><div class="tag" id="tcFlag" style="margin-top:4px"></div></div></div>
+  <div class="two"><div><label for="tn">${esc(t("fullName"))}</label><input id="tn" required maxlength="80"></div><div><label for="tc">${esc(t("country"))}</label><select id="tc">${CTRY.map(c=>`<option value="${c[0]}">${esc(ctryName(c[0]))}</option>`).join("")}</select><div class="tag" id="tcFlag" style="margin-top:4px"></div></div></div>
   <div><label for="th">${esc(t("headline"))}</label><input id="th" required maxlength="120" placeholder="${esc(t("headPh"))}"></div>
-  <div><label>${esc(t("subs"))}</label><div class="chips">${SUBJ.map(s=>`<button type="button" class="chip${tf.subs.includes(s[0])?" on":""}" data-k="subs" data-v="${s[0]}">${esc(s[L()])}</button>`).join("")}</div></div>
-  <div><label>${esc(t("lg"))}</label><div class="chips">${LANGS.map(s=>`<button type="button" class="chip${tf.langs.includes(s[0])?" on":""}" data-k="langs" data-v="${s[0]}">${esc(s[L()])}</button>`).join("")}</div></div>
+  <div><label>${esc(t("subs"))}</label><div class="chips">${SUBJ.map(s=>`<button type="button" class="chip${tf.subs.includes(s[0])?" on":""}" data-k="subs" data-v="${s[0]}">${esc(sxName(s))}</button>`).join("")}</div></div>
+  <div><label>${esc(t("lg"))}</label><div class="chips">${LANGS.map(s=>`<button type="button" class="chip${tf.langs.includes(s[0])?" on":""}" data-k="langs" data-v="${s[0]}">${esc(sxName(s))}</button>`).join("")}</div></div>
   <div class="two"><div><label for="tp">${esc(t("priceL"))} <small>(${esc(t("priceMax"))})</small></label><input id="tp" type="number" min="1" max="5000" step="1" required dir="ltr"></div><div><label for="tw">${esc(t("wa"))}</label><input id="tw" type="tel" dir="ltr" required></div></div>
   <div><label for="tb">${esc(t("bio"))}</label><textarea id="tb" required maxlength="1500"></textarea><div class="tag">${esc(t("hiddenNums"))}</div></div>
   <div><button class="btn acc" id="tsave">${esc(t(live?(pend?"updResend":"updSend"):"submit"))}</button></div></form></div></section>`;
@@ -1372,7 +1512,7 @@ function drawAvail(box){if(!box)return;
   const count=Object.values(avEdit).reduce((n,rs)=>n+rs.reduce((k,[s2,e])=>k+Math.max(0,Math.floor((e-s2-50)/60)+1),0),0);
   box.innerHTML=`<div class="ic-h" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div class="pc-h" style="margin:0">${ic("calendar")}<b>${esc(t("hoursH"))}</b></div><p class="tag" style="margin:4px 0 0">${esc(t("hoursSub"))}</p></div>
     <div class="tag"><b>${esc(nf(count))}</b> ${esc(t("lessonsPerWeek"))}</div></div>
-    <div class="avdays">${DAYS[lang].map((dn,d)=>`<div class="avday"><div class="avd"><label class="sw"><input type="checkbox" data-on="${d}" ${avEdit[d].length?"checked":""}><span></span></label><b>${esc(dn)}</b></div>
+    <div class="avdays">${(DAYS[lang]||DAYS.en).map((dn,d)=>`<div class="avday"><div class="avd"><label class="sw"><input type="checkbox" data-on="${d}" ${avEdit[d].length?"checked":""}><span></span></label><b>${esc(dn)}</b></div>
       <div class="avr">${avEdit[d].length?avEdit[d].map(([s2,e],i)=>`<div class="rng"><select data-d="${d}" data-i="${i}" data-w="0" aria-label="${esc(t("fromL"))}">${opts(s2,0,1380)}</select><span>–</span><select data-d="${d}" data-i="${i}" data-w="1" aria-label="${esc(t("toL"))}">${opts(e,60,1440)}</select><button type="button" class="iconb" data-del="${d}:${i}" aria-label="${esc(t("removeRange"))}">${ic("x")}</button></div>`).join("")+`<button type="button" class="linkb" data-add="${d}">＋ ${esc(t("addRange"))}</button>`:`<span class="tag">${esc(t("unavailable"))}</span>`}</div>
       <div class="avc">${avEdit[d].length?`<button type="button" class="linkb" data-copy="${d}">⧉ ${esc(t("copyAll"))}</button>`:""}</div></div>`).join("")}</div>
     <div class="row" style="justify-content:flex-start;margin-top:10px"><button type="button" class="btn acc" id="avSave">${esc(t("saveHours"))}</button><span class="tag">${esc(t("hoursNoApproval"))}</span></div>`;
@@ -1384,7 +1524,7 @@ function drawAvail(box){if(!box)return;
   box.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const d=+b.dataset.add;const last=avEdit[d][avEdit[d].length-1];const st=last?Math.min(1380,last[1]+60):960;avEdit[d].push([st,Math.min(1440,st+120)]);re()});
   box.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const d=+b.dataset.copy;for(let k=0;k<7;k++)if(k!==d)avEdit[k]=avEdit[d].map(r=>[...r]);toast(t("copied"));re()});
   $("#avSave").onclick=async e=>{const p={};for(let d=0;d<7;d++){const rs=[...avEdit[d]].sort((a,b)=>a[0]-b[0]);
-      for(let i=1;i<rs.length;i++)if(rs[i][0]<rs[i-1][1])return toast(t("rangesOverlap")+" — "+DAYS[lang][d]);if(rs.length)p[d]=rs}
+      for(let i=1;i<rs.length;i++)if(rs[i][0]<rs[i-1][1])return toast(t("rangesOverlap")+" — "+(DAYS[lang]||DAYS.en)[d]);if(rs.length)p[d]=rs}
     e.target.disabled=true;try{await q(sb.rpc("set_availability",{p}));avEdit=null;toast(t("hoursSaved"));await refresh()}catch(err){fail(err);e.target.disabled=false}};
 }
 
@@ -1464,17 +1604,18 @@ function renderMoney(){
   <div><label for="s_pay_note">${esc(t("payNote"))}</label><textarea id="s_pay_note" maxlength="300" placeholder="${esc(t("payNotePh"))}"></textarea></div>
   <div class="two"><div><label for="s_email">${esc(t("contactEmail"))}</label><input id="s_email" type="email" maxlength="120" dir="ltr"></div><div><label for="s_cwa">${esc(t("contactWa"))}</label><input id="s_cwa" type="tel" maxlength="30" dir="ltr"></div></div>
   <label class="agree notice wait" style="margin:0"><input type="checkbox" id="s_test"> <span><b>${esc(t("testJoinL"))}</b>${esc(t("testJoinHelp"))}</span></label>
+  <label class="agree notice" style="margin:8px 0 0"><input type="checkbox" id="s_free"> <span><b>${esc(t("freeTrialAdminL"))}</b> — ${esc(t("freeTrialAdminHelp"))}</span></label>
   <div><label for="s_hold">${esc(t("holdL"))}</label><input id="s_hold" type="number" min="1" max="168" step="1" dir="ltr" style="max-width:140px"><div class="tag">${esc(t("holdHelp"))}</div></div>
   <div><label for="scomm">${esc(t("comm"))}</label><input id="scomm" type="number" min="0" max="99" step="1" dir="ltr" style="max-width:140px"></div>
   <div class="two"><div><label for="s_p5">${esc(t("pkg5L"))}</label><input id="s_p5" type="number" min="0" max="50" step="1" dir="ltr" style="max-width:140px"></div><div><label for="s_p10">${esc(t("pkg10L"))}</label><input id="s_p10" type="number" min="0" max="50" step="1" dir="ltr" style="max-width:140px"></div></div>
   <div class="tag" style="margin-top:-6px">${esc(t("pkgSetHelp"))}</div>
   <div><button class="btn sm" id="ssave">${esc(t("saveSet"))}</button></div></form></div></section>`;
   const pi0=payInfo();const KEYS=[...PAYF.instapay,...PAYF.wallet,...PAYF.bank].map(x=>x[0]).concat(["pay_note"]);
-  KEYS.forEach(k=>{const el=$("#s_"+k);if(el)el.value=pi0[k]||""});$("#scomm").value=st.commission_pct??0;$("#s_email").value=st.contact_email||"";$("#s_cwa").value=st.contact_whatsapp||"";$("#s_hold").value=st.payout_hold_hours??24;$("#s_test").checked=!!st.test_join_anytime;$("#s_p5").value=st.pkg5_pct??5;$("#s_p10").value=st.pkg10_pct??10;
+  KEYS.forEach(k=>{const el=$("#s_"+k);if(el)el.value=pi0[k]||""});$("#scomm").value=st.commission_pct??0;$("#s_email").value=st.contact_email||"";$("#s_cwa").value=st.contact_whatsapp||"";$("#s_hold").value=st.payout_hold_hours??24;$("#s_test").checked=!!st.test_join_anytime;if($("#s_free"))$("#s_free").checked=st.free_first_trial!==false;$("#s_p5").value=st.pkg5_pct??5;$("#s_p10").value=st.pkg10_pct??10;
   $("#sf").onsubmit=e=>{e.preventDefault();const c=Math.min(99,Math.max(0,+$("#scomm").value||0));
     const pi={};KEYS.forEach(k=>{const v=($("#s_"+k)?.value||"").trim();if(v)pi[k]=v});
     const legacyBank=PAYF.bank.filter(([k])=>pi[k]).map(([k,l])=>t(l)+": "+pi[k]).join("\n");
-    adminRun($("#ssave"),()=>q(sb.from("settings").update({pay_info:pi,contact_email:$("#s_email").value.trim(),contact_whatsapp:$("#s_cwa").value.trim(),test_join_anytime:$("#s_test").checked,pkg5_pct:Math.min(50,Math.max(0,Math.round(+$("#s_p5").value||0))),pkg10_pct:Math.min(50,Math.max(0,Math.round(+$("#s_p10").value||0))),payout_hold_hours:Math.min(168,Math.max(1,Math.round(+$("#s_hold").value||24))),instapay_address:pi.instapay_handle||pi.instapay_phone||"",bank_details:legacyBank,commission_pct:c}).eq("id",1)))};
+    adminRun($("#ssave"),()=>q(sb.from("settings").update({pay_info:pi,contact_email:$("#s_email").value.trim(),contact_whatsapp:$("#s_cwa").value.trim(),test_join_anytime:$("#s_test").checked,...($("#s_free")?{free_first_trial:$("#s_free").checked}:{}),pkg5_pct:Math.min(50,Math.max(0,Math.round(+$("#s_p5").value||0))),pkg10_pct:Math.min(50,Math.max(0,Math.round(+$("#s_p10").value||0))),payout_hold_hours:Math.min(168,Math.max(1,Math.round(+$("#s_hold").value||24))),instapay_address:pi.instapay_handle||pi.instapay_phone||"",bank_details:legacyBank,commission_pct:c}).eq("id",1)))};
   $("#app").querySelectorAll("[data-top]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_review_topup",{p_id:btn.dataset.top,p_approve:btn.dataset.ok==="1"})))});
   $("#app").querySelectorAll("[data-wd]").forEach(btn=>btn.onclick=()=>{if(!confirmTap(btn))return;adminRun(btn,()=>q(sb.rpc("admin_review_withdrawal",{p_id:btn.dataset.wd,p_paid:btn.dataset.ok==="1"})))});
 }
@@ -1552,8 +1693,8 @@ function renderLegal(kind){
 function footerHtml(){const st={...(S.pub||{}),...(S.settings||{})};const lg=k=>esc((LEGAL[k][lang]||LEGAL[k].en).t);
   return `<div class="wrap fgrid"><div class="fbrand"><span class="logo"><i>د</i>${esc(t("brand"))}</span><p>${esc(t("footTag"))}</p>${st.contact_email?`<a href="mailto:${esc(st.contact_email)}" dir="ltr">${ii("mail")}${esc(st.contact_email)}</a>`:""}</div>
   <nav><b>${esc(t("footLearn"))}</b><a href="#find">${esc(t("findTutors"))}</a>${isStudent()?`<a href="#bookings">${esc(t("bookings"))}</a>`:""}<a href="#install">${esc(t("instH"))}</a></nav>
-  <nav><b>${esc(t("footTeach"))}</b><a href="#teach">${esc(t(isTutor()?"profile":"ctaB"))}</a>${isTutor()?`<a href="#insights">${esc(t("insightsNav"))}</a>`:""}</nav>
-  <nav><b>${esc(t("footHelp"))}</b><a href="#contact">${esc(t("contactH"))}</a>${["terms","privacy","refunds"].map(k=>`<a href="#${k}">${lg(k)}</a>`).join("")}</nav></div>
+  ${isStudent()?"":`<nav><b>${esc(t("footTeach"))}</b><a href="#teach">${esc(t(isTutor()?"profile":"ctaB"))}</a>${isTutor()?`<a href="#insights">${esc(t("insightsNav"))}</a>`:""}</nav>`}
+  <nav><b>${esc(t("footHelp"))}</b><a href="#faq">${esc(t("faqH"))}</a><a href="#settings">${esc(t("settingsH"))}</a><a href="#contact">${esc(t("contactH"))}</a>${["terms","privacy","refunds"].map(k=>`<a href="#${k}">${lg(k)}</a>`).join("")}</nav></div>
   <div class="wrap fcopy">© ${new Date().getFullYear()} ${esc(t("brand"))}</div>`}
 
 
@@ -1562,8 +1703,8 @@ const VID=(()=>{try{let v=localStorage.getItem("darsak-vid");if(!v){v=Math.rando
 const seenImp=new Set();let impT=null,impQ=[];
 function logEvents(kind,ids){if(!sb||!ids||!ids.length)return;try{sb.rpc("log_tutor_events",{p_kind:kind,p_ids:ids,p_visitor:VID}).then(()=>{},()=>{})}catch(e){}}
 function logImpressions(ids){ids.forEach(id=>{if(!seenImp.has(id)&&id!==uid()){seenImp.add(id);impQ.push(id)}});clearTimeout(impT);impT=setTimeout(()=>{const q2=impQ.splice(0,60);if(q2.length)logEvents("impression",q2)},1500)}
-const nf=(n,o)=>Number(n||0).toLocaleString(lang==="ar"?"ar-EG":"en-US",o||{maximumFractionDigits:1});
-const compact=n=>Number(n||0).toLocaleString(lang==="ar"?"ar-EG":"en-US",{notation:"compact",maximumFractionDigits:1});
+const nf=(n,o)=>Number(n||0).toLocaleString(LOC[lang],o||{maximumFractionDigits:1});
+const compact=n=>Number(n||0).toLocaleString(LOC[lang],{notation:"compact",maximumFractionDigits:1});
 const pct=(a,b)=>b>0?a/b*100:null;
 const DAYMS=864e5;
 function vizTip(html,x,y){let el=$("#vizTip");if(!el){el=document.createElement("div");el.id="vizTip";el.className="viztip";el.setAttribute("role","tooltip");document.body.appendChild(el)}
@@ -1644,10 +1785,10 @@ function drawInsights(){
   const trialConv=pct(convStu,trialStu.size);
   // buckets
   const mode=days<=31?"d":days<=120?"w":"m";const buckets=[];
-  if(mode==="d"){for(let i=days-1;i>=0;i--){const d0=new Date(now-i*DAYMS);d0.setHours(0,0,0,0);buckets.push({a:+d0,b:+d0+DAYMS,label:d0.toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{day:"numeric"}),full:d0.toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"short"})})}}
-  else if(mode==="w"){const wks=Math.ceil(days/7);for(let i=wks-1;i>=0;i--){const b0=now+DAYMS-i*7*DAYMS,a0=b0-7*DAYMS;const da=new Date(a0);buckets.push({a:a0,b:b0,label:da.toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{day:"numeric",month:"short"}),full:t("weekOf")+" "+da.toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{day:"numeric",month:"long"})})}}
+  if(mode==="d"){for(let i=days-1;i>=0;i--){const d0=new Date(now-i*DAYMS);d0.setHours(0,0,0,0);buckets.push({a:+d0,b:+d0+DAYMS,label:d0.toLocaleDateString(LOC[lang],{day:"numeric"}),full:d0.toLocaleDateString(LOC[lang],{weekday:"short",day:"numeric",month:"short"})})}}
+  else if(mode==="w"){const wks=Math.ceil(days/7);for(let i=wks-1;i>=0;i--){const b0=now+DAYMS-i*7*DAYMS,a0=b0-7*DAYMS;const da=new Date(a0);buckets.push({a:a0,b:b0,label:da.toLocaleDateString(LOC[lang],{day:"numeric",month:"short"}),full:t("weekOf")+" "+da.toLocaleDateString(LOC[lang],{day:"numeric",month:"long"})})}}
   else{const n0=new Date(now);const months=Math.min(36,Math.max(12,Math.ceil(days/30.4)));for(let i=months-1;i>=0;i--){const a0=new Date(n0.getFullYear(),n0.getMonth()-i,1),b0=new Date(n0.getFullYear(),n0.getMonth()-i+1,1);
-    buckets.push({a:+a0,b:+b0,label:a0.toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{month:"short"}),full:a0.toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{month:"long",year:"numeric"})})}}
+    buckets.push({a:+a0,b:+b0,label:a0.toLocaleDateString(LOC[lang],{month:"short"}),full:a0.toLocaleDateString(LOC[lang],{month:"long",year:"numeric"})})}}
   const earnRows=buckets.map(k=>{const v=(insTx||[]).filter(x=>inR(Date.parse(x.created_at),k.a,k.b)).reduce((s,x)=>s+Number(x.amount),0);const n=done.filter(x=>inR(atOf(x),k.a,k.b)).length;return{...k,v,extra:n?nf(n)+" "+t(n===1?"lessonOne":"lessonsWord"):""}});
   const lesRows=buckets.map(k=>({...k,v:done.filter(x=>inR(atOf(x),k.a,k.b)).length}));
   const viewRows=buckets.map(k=>({...k,v:(insStats||[]).filter(r=>inR(Date.parse(r.day+"T12:00:00"),k.a,k.b)).reduce((s,r)=>s+(+r.views||0),0)}));
@@ -1664,7 +1805,7 @@ function drawInsights(){
   const offered=new Set(S.me.slots||[]);const hmax=Math.max(1,...Object.values(heat));
   const topSlot=Object.entries(heat).sort((a,b)=>b[1]-a[1])[0];
   const HRS=[...new Set([...[...offered].filter(k=>/:00$/.test(k)),...Object.keys(heat)].map(k=>String(k).split("-")[1]).filter(Boolean))].sort().slice(0,20);if(!HRS.length)HRS.push(...HOURS);
-  const dayTot=DAYS[lang].map((_,i)=>HRS.reduce((s,h)=>s+(heat[i+"-"+h]||0),0));const topDay=dayTot.indexOf(Math.max(...dayTot));
+  const dayTot=(DAYS[lang]||DAYS.en).map((_,i)=>HRS.reduce((s,h)=>s+(heat[i+"-"+h]||0),0));const topDay=dayTot.indexOf(Math.max(...dayTot));
   // weekly occupancy: booked upcoming in next 7 days vs offered slots
   const next7=bk.filter(b=>b.status==="paid"&&atOf(b)>now&&atOf(b)<now+7*DAYMS).length;const occ=pct(next7,[...offered].filter(k=>/:00$/.test(k)).length||offered.size);
   // market
@@ -1717,7 +1858,7 @@ function drawInsights(){
       <div class="chart" id="chEarn" dir="ltr"></div>
       <details class="tbl"><summary>${esc(t("asTable"))}</summary><table><thead><tr><th>${esc(t("periodCol"))}</th><th>${esc(t("kEarn"))}</th><th>${esc(t("kLessons"))}</th></tr></thead><tbody>${earnRows.filter(r=>r.v||lesRows.find(x=>x.a===r.a).v).map(r=>`<tr><td>${esc(r.full)}</td><td>${esc(money(r.v))}</td><td>${esc(nf(lesRows.find(x=>x.a===r.a).v))}</td></tr>`).join("")||`<tr><td colspan="3">${esc(t("noHist"))}</td></tr>`}</tbody></table></details></div>
 
-    <div class="icard span4 goal"><div class="ic-h"><div><h3>${esc(t("goalH"))}</h3><p>${esc(mStart.toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{month:"long",year:"numeric"}))}</p></div></div>
+    <div class="icard span4 goal"><div class="ic-h"><div><h3>${esc(t("goalH"))}</h3><p>${esc(mStart.toLocaleDateString(LOC[lang],{month:"long",year:"numeric"}))}</p></div></div>
       ${goal>0?ring(monthEarn/goal,nf(Math.min(999,monthEarn/goal*100),{maximumFractionDigits:0})+"%",money(monthEarn)+" / "+money(goal)):ring(0,"0%",t("goalSet"))}
       <div class="goal-l"><div><i class="dot1"></i>${esc(t("earnedWord"))}<b>${esc(money(monthEarn))}</b></div><div><i class="dot2"></i>${esc(t("bookedWord"))}<b>${esc(money(monthBooked))}</b></div>
       ${goal>0?`<div class="tag">${monthEarn+monthBooked>=goal?ii("checkCircle")+esc(t("goalOnTrack")):esc(t("goalLeft").replace("{x}",money(Math.max(0,goal-monthEarn-monthBooked))).replace("{n}",nf(Math.ceil(Math.max(0,goal-monthEarn-monthBooked)/Math.max(1,(+S.me.price)*(100-comm)/100)))))}</div>`:""}</div>
@@ -1739,9 +1880,9 @@ function drawInsights(){
 
     <div class="icard span8"><div class="ic-h"><div><h3>${esc(t("heatH"))}</h3><p>${esc(t("heatSub"))}</p></div>${topSlot?`<div class="ic-n"><b>${esc(slotName(topSlot[0]))}</b><small>${esc(t("topTime"))}</small></div>`:""}</div>
       <div class="heat" role="table" aria-label="${esc(t("heatH"))}"><div class="hrow hhead" role="row" style="--hc:${HRS.length}"><span></span>${HRS.map(h=>`<span role="columnheader">${esc(h)}</span>`).join("")}</div>
-      ${DAYS[lang].map((d,i)=>`<div class="hrow" role="row" style="--hc:${HRS.length}"><span class="hd" role="rowheader">${esc(d)}</span>${HRS.map(h=>{const k=i+"-"+h,n=heat[k]||0,lv=n?Math.ceil(n/hmax*4):0;
+      ${(DAYS[lang]||DAYS.en).map((d,i)=>`<div class="hrow" role="row" style="--hc:${HRS.length}"><span class="hd" role="rowheader">${esc(d)}</span>${HRS.map(h=>{const k=i+"-"+h,n=heat[k]||0,lv=n?Math.ceil(n/hmax*4):0;
         return `<span role="cell" class="hc l${lv}${offered.has(k)?" off":""}" data-tip="${esc(d+" "+h)}|${n}|${offered.has(k)?1:0}">${n?esc(nf(n)):""}</span>`}).join("")}</div>`).join("")}</div>
-      <div class="hleg"><span><i class="hc l0 off"></i>${esc(t("hOffered"))}</span><span><i class="hc l1"></i><i class="hc l2"></i><i class="hc l3"></i><i class="hc l4"></i>${esc(t("hBooked"))}</span>${dayTot.some(Boolean)?`<span>${ii("star")}${esc(t("busiestDay"))}: <b>${esc(DAYS[lang][topDay])}</b></span>`:""}<span>${ii("calendar")}${esc(t("occ7"))}: <b>${occ==null?"—":esc(nf(occ,{maximumFractionDigits:0}))+"%"}</b></span></div></div>
+      <div class="hleg"><span><i class="hc l0 off"></i>${esc(t("hOffered"))}</span><span><i class="hc l1"></i><i class="hc l2"></i><i class="hc l3"></i><i class="hc l4"></i>${esc(t("hBooked"))}</span>${dayTot.some(Boolean)?`<span>${ii("star")}${esc(t("busiestDay"))}: <b>${esc((DAYS[lang]||DAYS.en)[topDay])}</b></span>`:""}<span>${ii("calendar")}${esc(t("occ7"))}: <b>${occ==null?"—":esc(nf(occ,{maximumFractionDigits:0}))+"%"}</b></span></div></div>
 
     <div class="icard span4"><div class="ic-h"><div><h3>${esc(t("marketH"))}</h3><p>${esc(t("marketSub"))}</p></div></div>
       ${peers.length>=2?(()=>{const lo=Math.min(peers[0],+S.me.price),hi=Math.max(peers[peers.length-1],+S.me.price),X=v=>hi===lo?50:(v-lo)/(hi-lo)*100;const md=qtl(.5);
@@ -1787,16 +1928,31 @@ const bubbleTime=d=>hm(d);
 function msgHtml(list){let out="",lastDay="";
   list.forEach(m=>{const dd=new Date(m.created_at).toDateString();if(dd!==lastDay){lastDay=dd;out+=`<div class="dsep"><span>${esc(day(new Date(m.created_at)))}</span></div>`}
     const mine=m.sender_id===uid();
-    out+=`<div class="bub ${mine?"me":"them"}"><div class="bt">${esc(m.body)}</div><div class="bm">${esc(bubbleTime(m.created_at))}${mine?`<span class="tick${m.read_at?" read":""}" title="${esc(t(m.read_at?"seen":"sent"))}">${m.read_at?ic("checks"):ic("check")}</span>`:""}</div></div>`});
+    out+=`<div class="bub ${mine?"me":"them"}${m.image_path?" hasimg":""}">${m.image_path?`<button type="button" class="bimg" data-img="${esc(m.image_path)}" aria-label="${esc(t("openPhoto"))}"><img alt="" data-chatimg="${esc(m.image_path)}"></button>`:""}${m.body?`<div class="bt">${esc(m.body)}</div>`:""}<div class="bm">${esc(bubbleTime(m.created_at))}${mine?`<span class="tick${m.read_at?" read":""}" title="${esc(t(m.read_at?"seen":"sent"))}">${m.read_at?ic("checks"):ic("check")}</span>`:""}</div></div>`});
   return out||`<div class="empty" style="padding:24px">${esc(t("noMsgsYet"))}</div>`}
 async function loadThreads(){try{const {data}=await sb.rpc("my_threads");S.threads=data||[]}catch(e){}}
 async function loadConv(other){const me=uid();
   const rows=await q(sb.from("messages").select("*").in("sender_id",[me,other]).in("recipient_id",[me,other]).order("created_at",{ascending:false}).limit(300));
   return (rows||[]).filter(r=>(r.sender_id===me&&r.recipient_id===other)||(r.sender_id===other&&r.recipient_id===me)).sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at))||(a.id-b.id))}
-function threadsHtml(curId){const th=S.threads||[];
-  return th.length?th.map(x=>`<a class="thr${x.other_id===curId?" on":""}" href="#messages/${esc(x.other_id)}">${avatarHtml(x.other_photo,x.other_name,x.other_id)}<div class="th-b"><div class="th-r"><b>${esc(x.other_name||"")}</b><small>${esc(hm(x.last_at))}</small></div>
-    <div class="th-r"><span class="th-l">${x.last_mine?esc(t("you"))+": ":""}${esc(String(x.last_body||"").slice(0,80))}</span>${+x.unread?`<span class="badge">${+x.unread}</span>`:""}</div></div></a>`).join("")
-   :`<div class="empty" style="padding:22px">${esc(t(isStudent()?"noThreadsS":"noThreadsT"))}${isStudent()?`<div style="margin-top:10px"><a class="btn sm" href="#find" style="text-decoration:none">${esc(t("find"))}</a></div>`:""}</div>`}
+let msgTab="inbox";
+function threadsHtml(curId){const all=S.threads||[];const arch=all.filter(x=>x.archived),th=msgTab==="archived"?arch:all.filter(x=>!x.archived);
+  const tabs=`<div class="thtabs" role="tablist"><button type="button" role="tab" data-mt="inbox" aria-selected="${msgTab!=="archived"}" class="${msgTab!=="archived"?"on":""}">${ii("inbox")}${esc(t("chatsTab"))}</button><button type="button" role="tab" data-mt="archived" aria-selected="${msgTab==="archived"}" class="${msgTab==="archived"?"on":""}">${ii("archive")}${esc(t("archivedTab"))}${arch.length?` <small>${arch.length}</small>`:""}</button></div>`;
+  return tabs+(th.length?th.map(x=>`<a class="thr${x.other_id===curId?" on":""}" href="#messages/${esc(x.other_id)}">${avatarHtml(x.other_photo,x.other_name,x.other_id)}<div class="th-b"><div class="th-r"><b>${esc(x.other_name||"")}${x.other_role==="student"?stuFlag(x.other_id):""}</b><small>${esc(hm(x.last_at))}</small></div>
+    <div class="th-r"><span class="th-l">${x.last_mine?esc(t("you"))+": ":""}${x.last_image&&!x.last_body?ii("image")+esc(t("photoMsg")):esc(String(x.last_body||"").slice(0,80))}</span>${+x.unread?`<span class="badge">${+x.unread}</span>`:""}</div></div></a>`).join("")
+   :msgTab==="archived"?`<div class="empty" style="padding:22px">${esc(t("noArchived"))}</div>`:`<div class="empty" style="padding:22px">${esc(t(isStudent()?"noThreadsS":"noThreadsT"))}${isStudent()?`<div style="margin-top:10px"><a class="btn sm" href="#find" style="text-decoration:none">${esc(t("find"))}</a></div>`:""}</div>`)}
+function wireThreads(curId){const box=$("#thList");if(!box)return;box.innerHTML=threadsHtml(curId);
+  if(isTutor()||isAdmin())loadStuCountries((S.threads||[]).filter(x=>x.other_role==="student").map(x=>x.other_id)).then(ch=>{if(ch&&$("#thList")&&Object.values(S.sc).some(Boolean)){$("#thList").innerHTML=threadsHtml(curId);$("#thList").querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{msgTab=b.dataset.mt;wireThreads(curId)})}});box.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{msgTab=b.dataset.mt;wireThreads(curId)})}
+// chat photos: private files, shown through short-lived links
+const IMGURL=new Map();
+async function fillChatImgs(root){const els=[...(root||document).querySelectorAll("img[data-chatimg]")];if(!els.length)return;
+  const need=[...new Set(els.map(e=>e.dataset.chatimg).filter(p=>!IMGURL.has(p)))];
+  if(need.length){try{const {data}=await sb.storage.from("chat").createSignedUrls(need,3600);(data||[]).forEach(r=>{if(r.signedUrl)IMGURL.set(r.path,r.signedUrl)})}catch(e){}}
+  els.forEach(e=>{const u=IMGURL.get(e.dataset.chatimg);if(u&&e.src!==u){e.src=u;e.onload=()=>{const l=$("#msgList");if(l&&l.dataset.stick==="1")l.scrollTop=l.scrollHeight}}else if(!u)e.closest(".bimg")?.classList.add("broken")})}
+async function shrinkImage(file){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,"image/jpeg",0.85))}finally{URL.revokeObjectURL(url)}}
+const CONTACT_RX=/(@[A-Za-z0-9_.]{2,})|([A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,})|(instagram|insta|snapchat|tiktok|telegram|facebook|wa\.me|t\.me|انستا|انستجرام|سناب|تيك ?توك|فيس|واتس)|([0-9٠-٩][0-9٠-٩ \-]{8,})/i;
 async function renderMessages(){
   if(!uid()){location.hash="login";return}
   if(!(isStudent()||isTutor())){location.hash=home();return}
@@ -1808,24 +1964,35 @@ async function renderMessages(){
     else{try{const {data}=await sb.rpc("contact_card",{p_id:other});const c=(data||[])[0];if(c)cur={other_id:c.id,other_name:c.name,other_photo:c.photo,other_role:c.role}}catch(e){}}
     if(view()!=="messages")return}
   $("#app").innerHTML=`<section class="band msgband"><div class="wrap"><h2 style="margin-top:0">${esc(t("messagesNav"))}</h2>
-   <div class="msgs${other?" open":""}"><aside class="threads" id="thList">${threadsHtml(other)}</aside>
+   <div class="msgs${other?" open":""}"><aside class="threads" id="thList"></aside>
    <div class="chat" id="chat">${!other?`<div class="empty chat-empty">${ic("chat","big")}${esc(t("pickThread"))}</div>`:!cur?`<div class="empty chat-empty">${esc(t("cantMsg"))}<div><a class="btn alt sm" href="#messages" style="text-decoration:none;margin-top:10px">${esc(t("backL"))}</a></div></div>`:
-   `<div class="chat-h"><a class="btn alt sm back" href="#messages" aria-label="${esc(t("backL"))}">‹</a>${avatarHtml(cur.other_photo,cur.other_name,cur.other_id)}<div><b>${esc(cur.other_name||"")}</b><span class="tag">${esc(t("role_"+(cur.other_role||"student")))}</span></div></div>
+   `<div class="chat-h"><a class="btn alt sm back" href="#messages" aria-label="${esc(t("backL"))}">${ic("prev","flip")}</a>${avatarHtml(cur.other_photo,cur.other_name,cur.other_id)}<div style="flex:1"><b>${esc(cur.other_name||"")}</b>${cur.other_role==="student"?stuFlag(cur.other_id):""}<span class="tag">${esc(t("role_"+(cur.other_role||"student")))}</span></div>${(S.threads||[]).some(x=>x.other_id===other)?`<button type="button" class="btn ghost sm" id="archBtn">${ii(cur.archived?"inbox":"archive")}<span>${esc(t(cur.archived?"unarchiveB":"archiveB"))}</span></button>`:""}</div>
     <div class="chat-l" id="msgList" aria-live="polite"><div class="spin">…</div></div>
     ${cur.other_role!=="admin"&&!isAdmin()?`<div class="tag chat-note">${esc(t("hiddenNums"))}</div>`:""}
-    <form class="chat-f" id="msgF"><textarea id="msgT" rows="1" maxlength="2000" placeholder="${esc(t("typeMsg"))}" aria-label="${esc(t("typeMsg"))}"></textarea><button class="btn acc" id="msgS" aria-label="${esc(t("send"))}">${esc(t("send"))}</button></form>`}
+    <div class="attprev" id="attPrev" hidden></div><form class="chat-f" id="msgF"><label class="iconbtn" id="attB" title="${esc(t("attachPhoto"))}" aria-label="${esc(t("attachPhoto"))}">${ic("image")}<input type="file" id="attF" accept="image/*" hidden></label><textarea id="msgT" rows="1" maxlength="2000" placeholder="${esc(t("typeMsg"))}" aria-label="${esc(t("typeMsg"))}"></textarea><button class="btn acc" id="msgS" aria-label="${esc(t("send"))}">${ic("send","flip")}<span>${esc(t("send"))}</span></button></form>`}
    </div></div></div></section>`;
+  if(cur&&cur.archived)msgTab="archived";wireThreads(other);
   if(!other||!cur){conv=null;return}
   const list=$("#msgList");
-  const draw=(stick=true)=>{const atBottom=list.scrollHeight-list.scrollTop-list.clientHeight<80;list.innerHTML=msgHtml(conv.list);if(stick||atBottom)list.scrollTop=list.scrollHeight};
+  $("#app").onclick=e=>{const b=e.target.closest(".bimg");if(!b)return;const u=IMGURL.get(b.dataset.img);if(u)sheetOpen(`<img class="photoview" src="${esc(u)}" alt=""><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${ii("download")}${esc(t("openFull"))}</a><button type="button" class="btn sm" id="pvX">${esc(t("close"))}</button></div>`);$("#pvX").onclick=closeM};
+  if($("#archBtn"))$("#archBtn").onclick=async()=>{const on=!cur.archived;try{await q(sb.rpc("set_chat_archived",{p_other:other,p_on:on}));toast(t(on?"archivedT":"unarchivedT"));msgTab="inbox";
+    if(on){await loadThreads();location.hash="messages";}else{await loadThreads();renderMessages()}}catch(e){fail(e)}};
+  const draw=(stick=true)=>{const atBottom=list.scrollHeight-list.scrollTop-list.clientHeight<80;list.innerHTML=msgHtml(conv.list);list.dataset.stick=(stick||atBottom)?"1":"0";if(stick||atBottom)list.scrollTop=list.scrollHeight;fillChatImgs(list)};
   try{conv={other,list:await loadConv(other)};if(view()!=="messages"||!$("#msgList"))return;draw(true)}catch(e){list.innerHTML="";fail(e);return}
-  if(+cur.unread){try{await sb.rpc("mark_read",{p_from:other})}catch(e){}cur.unread=0;const tt=S.threads.find(x=>x.other_id===other);if(tt)tt.unread=0;chrome();$("#thList").innerHTML=threadsHtml(other)}
+  if(+cur.unread){try{await sb.rpc("mark_read",{p_from:other})}catch(e){}cur.unread=0;const tt=S.threads.find(x=>x.other_id===other);if(tt)tt.unread=0;chrome();wireThreads(other)}
   const ta=$("#msgT");const grow=()=>{ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight)+"px"};ta.oninput=grow;
   ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("#msgF").requestSubmit()}};
   if(matchMedia("(min-width:800px)").matches)ta.focus();
-  $("#msgF").onsubmit=async e=>{e.preventDefault();const body=ta.value.trim();if(!body)return;const btn=$("#msgS");btn.disabled=true;
-    try{await q(sb.rpc("send_message",{p_to:other,p_body:body}));ta.value="";grow();
-      conv.list=await loadConv(other);draw(true);await loadThreads();$("#thList").innerHTML=threadsHtml(other)}
+  let att=null;const prev=$("#attPrev");
+  const showAtt=()=>{if(!att){prev.hidden=true;prev.innerHTML="";return}prev.hidden=false;prev.innerHTML=`<img src="${att.url}" alt=""><span>${esc(t("photoReady"))}</span><button type="button" class="iconbtn" id="attX" aria-label="${esc(t("removeL"))}">${ic("x")}</button>`;$("#attX").onclick=()=>{URL.revokeObjectURL(att.url);att=null;showAtt()}};
+  $("#attF").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!/^image\//.test(f.type))return toast(t("photoOnly"));
+    try{const blob=await shrinkImage(f);if(!blob||blob.size>5*1048576)return toast(t("photoBig"));if(att)URL.revokeObjectURL(att.url);att={blob,url:URL.createObjectURL(blob)};showAtt();ta.focus()}catch(err){toast(t("photoOnly"))}};
+  $("#msgF").onsubmit=async e=>{e.preventDefault();const body=ta.value.trim();if(!body&&!att)return;const btn=$("#msgS");btn.disabled=true;
+    try{let path=null;if(att){path=uid()+"/"+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10))+".jpg";
+        const up=await sb.storage.from("chat").upload(path,att.blob,{contentType:"image/jpeg",upsert:false});if(up.error)throw up.error}
+      await q(sb.rpc("send_message",{p_to:other,p_body:body,p_image:path}));ta.value="";grow();if(att){URL.revokeObjectURL(att.url);att=null;showAtt()}
+      if(body&&CONTACT_RX.test(body)&&cur.other_role!=="admin")toast(t("contactHiddenT"));
+      conv.list=await loadConv(other);draw(true);await loadThreads();wireThreads(other)}
     catch(err){fail(err)}btn.disabled=false;ta.focus()};
 }
 // new messages: realtime push + a light check every 20s as a backup
@@ -1836,15 +2003,15 @@ function msgSubscribe(){notifSubscribe();const me=uid();if(msgChFor===me)return;
   try{msgCh=sb.channel("inbox-"+me).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"recipient_id=eq."+me},p=>onIncoming(p.new)).subscribe()}catch(e){msgCh=null}}
 async function onIncoming(row){if(!row||row.recipient_id!==uid())return;
   const open=view()==="messages"&&conv&&conv.other===row.sender_id&&$("#msgList");
-  if(open){if(!conv.list.some(m=>m.id===row.id)){conv.list.push(row);const l=$("#msgList");l.innerHTML=msgHtml(conv.list);l.scrollTop=l.scrollHeight}
+  if(open){if(!conv.list.some(m=>m.id===row.id)){conv.list.push(row);const l=$("#msgList");l.innerHTML=msgHtml(conv.list);l.dataset.stick="1";l.scrollTop=l.scrollHeight;fillChatImgs(l)}
     if(!document.hidden){try{await sb.rpc("mark_read",{p_from:row.sender_id})}catch(e){}}}
-  await loadThreads();chrome();if(view()==="messages"&&$("#thList"))$("#thList").innerHTML=threadsHtml(conv?.other);
+  await loadThreads();chrome();if(view()==="messages"&&$("#thList"))wireThreads(conv?.other);
   if(!open){const th=S.threads.find(x=>x.other_id===row.sender_id);toast(t("newMsg")+(th?.other_name?" — "+th.other_name:""))}}
 async function pollMsgs(){if(!uid()||!(isStudent()||isTutor())||document.hidden)return;
   const before=unreadN();await loadThreads();if(unreadN()!==before)chrome();
-  if(view()==="messages"&&$("#thList"))$("#thList").innerHTML=threadsHtml(conv?.other);
+  if(view()==="messages"&&$("#thList"))wireThreads(conv?.other);
   if(view()==="messages"&&conv&&$("#msgList")){try{const l=await loadConv(conv.other);const last=a=>a.length?a[a.length-1].id+":"+(a[a.length-1].read_at||""):"";
-    if(last(l)!==last(conv.list)||l.length!==conv.list.length){const fresh=l.filter(m=>m.sender_id===conv.other&&!m.read_at).length;conv.list=l;const el=$("#msgList");el.innerHTML=msgHtml(l);el.scrollTop=el.scrollHeight;
+    if(last(l)!==last(conv.list)||l.length!==conv.list.length){const fresh=l.filter(m=>m.sender_id===conv.other&&!m.read_at).length;conv.list=l;const el=$("#msgList");el.innerHTML=msgHtml(l);el.dataset.stick="1";el.scrollTop=el.scrollHeight;fillChatImgs(el);
       if(fresh){try{await sb.rpc("mark_read",{p_from:conv.other})}catch(e){}await loadThreads();chrome()}}}catch(e){}}}
 
 // ---------- Admin: students ----------
@@ -1901,13 +2068,14 @@ function renderAccount(){
   <form class="f" id="acf"><div><label>${esc(t("photo"))}</label><div class="who"><span id="aPhotoBox"></span><label class="btn alt sm" style="cursor:pointer">${esc(t("changePhoto"))}<input type="file" id="aPhoto" accept="image/*" hidden></label></div></div>
   <div><label for="acn">${esc(t("fullName"))}</label><input id="acn" required maxlength="80"></div>
   <div><label for="acw">${esc(t("wa"))}</label><input id="acw" type="tel" dir="ltr" maxlength="30"></div>
+  ${isStudent()?`<div><label for="acc">${esc(t("myCountryL"))} <small class="tag">(${esc(t("optional"))})</small></label><select id="acc"><option value="">${esc(t("ctryNone"))}</option>${CTRY.filter(c=>c[1]).map(c=>`<option value="${c[0]}">${esc(ctryName(c[0]))}</option>`).join("")}</select><label class="agree" style="margin-top:8px"><input type="checkbox" id="acShowC"> <span>${esc(t("showCountryL"))}</span></label></div>`:""}
   <div><button class="btn acc" id="acs">${esc(t("save"))}</button></div></form>${notifForm}${passForm}</div></section>`;wirePass();wireNotif();
-  $("#acn").value=p.full_name||"";$("#acw").value=p.whatsapp||"";
+  $("#acn").value=p.full_name||"";$("#acw").value=p.whatsapp||"";if($("#acc")){$("#acc").value=ctryOf(p.country)?p.country:"";$("#acShowC").checked=p.show_country!==false}
   const show=()=>{$("#aPhotoBox").innerHTML=avatarHtml(S.profile?.avatar_url,S.profile?.full_name,uid(),"av lg")};show();
   $("#aPhoto").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;toast(t("uploading"));
     try{await setMyPhoto(f);show();chrome();toast(t("photoOk"))}catch(err){fail(err)}};
   $("#acf").onsubmit=async e=>{e.preventDefault();const b=$("#acs");b.disabled=true;
-    try{await q(sb.from("profiles").update({full_name:$("#acn").value.trim(),whatsapp:$("#acw").value.trim()}).eq("id",uid()));toast(t("saved"));await refresh()}catch(err){fail(err);b.disabled=false}};
+    try{await q(sb.from("profiles").update({full_name:$("#acn").value.trim(),whatsapp:$("#acw").value.trim(),...($("#acc")?{country:$("#acc").value||null,show_country:$("#acShowC").checked}:{})}).eq("id",uid()));toast(t("saved"));await refresh()}catch(err){fail(err);b.disabled=false}};
 }
 
 function showNewPassword(){
@@ -1926,6 +2094,7 @@ function renderLogin(){
   <div><label for="ae">${esc(t("email"))}</label><input id="ae" type="email" required dir="ltr" autocomplete="email"></div>
   <div><label for="ap">${esc(t("password"))}</label><input id="ap" type="password" required minlength="6" dir="ltr" autocomplete="${su?"new-password":"current-password"}"></div>
   ${su?`<label class="agree"><input type="checkbox" id="agr" required> <span>${t("agreeHtml").replace("{terms}",`<a href="#terms">${esc(t("termsT"))}</a>`).replace("{privacy}",`<a href="#privacy">${esc(t("privacyT"))}</a>`)}</span></label>`:`<div><a href="#" id="forgot">${esc(t("forgotQ"))}</a></div>`}
+  ${su?`<div id="suCtryBox"${signRole==="student"?"":" hidden"}><label for="suCtry">${esc(t("myCountryL"))} <small class="tag">(${esc(t("optional"))})</small></label><select id="suCtry"><option value="">${esc(t("ctryNone"))}</option>${CTRY.filter(c=>c[1]).map(c=>`<option value="${c[0]}">${esc(ctryName(c[0]))}</option>`).join("")}</select></div>`:""}
   <div class="row" style="justify-content:flex-start"><button class="btn acc" id="ago">${esc(su?t("doSignup"):t("doLogin"))}</button><button type="button" class="btn alt" id="aswap">${esc(su?t("haveAcc"):t("newAcc"))}</button></div></form></div></section>`;
   $("#aswap").onclick=()=>{mode=su?"login":"signup";renderLogin()};
   if($("#forgot"))$("#forgot").onclick=e=>{e.preventDefault();const em=$("#ae").value.trim();
@@ -1936,11 +2105,11 @@ function renderLogin(){
       try{const {error}=await sb.auth.resetPasswordForEmail($("#rse").value.trim(),{redirectTo:location.origin+location.pathname});if(error)throw error;
         $("#sheet").innerHTML=`<h3 style="margin-top:0">${esc(t("resetSentH"))}</h3><p>${esc(t("resetSent"))}</p><div class="row"><button type="button" class="btn" id="rsOk">${esc(t("close"))}</button></div>`;$("#rsOk").onclick=closeM}
       catch(err){fail(err);b.disabled=false}}};
-  $("#af").querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{signRole=b.dataset.role;$("#af").querySelectorAll("[data-role]").forEach(o=>o.classList.toggle("on",o===b))});
+  $("#af").querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{signRole=b.dataset.role;$("#af").querySelectorAll("[data-role]").forEach(o=>o.classList.toggle("on",o===b));const cb=$("#suCtryBox");if(cb)cb.hidden=signRole!=="student"});
   $("#af").onsubmit=async e=>{e.preventDefault();const btn=$("#ago");btn.disabled=true;
     const email=$("#ae").value.trim(),password=$("#ap").value;
     try{
-      if(su){const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$("#an").value.trim(),whatsapp:$("#aw").value.trim(),role:signRole},emailRedirectTo:location.origin+location.pathname}});
+      if(su){const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$("#an").value.trim(),whatsapp:$("#aw").value.trim(),role:signRole,...(signRole==="student"&&$("#suCtry")?.value?{country:$("#suCtry").value}:{})},emailRedirectTo:location.origin+location.pathname}});
         if(error)throw error;mode="login";signRole="student";if(!data.session){toast(t("checkEmail"));renderLogin();return}}
       else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error}
       toast(t("welcome"));
@@ -1951,7 +2120,7 @@ function renderLogin(){
 document.addEventListener("click",e=>{const p=e.target.closest("[data-prof]");if(p)openTutor(p.dataset.prof)});
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
-$("#langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";try{localStorage.setItem("darsak-lang",lang)}catch(e){}$("#app").innerHTML="";render()};
+$("#langBtn").onclick=()=>openLangSheet();
 $("#authBtn").onclick=async()=>{if(uid()){try{const r=await swReady();const s=r&&await r.pushManager.getSubscription();if(s)await sb.rpc("delete_push_sub",{p_endpoint:s.endpoint})}catch(e){}lastPushSync="";await sb.auth.signOut()}else{location.hash="login"}};
 setInterval(()=>{if((view()==="bookings"||view()==="admin")&&uid()&&!$("#modal").classList.contains("on")&&!document.hidden)refresh().catch(()=>{})},60000);
 setInterval(()=>{if(view()==="bookings"&&uid()&&!$("#modal").classList.contains("on"))renderBookings()},30000);
