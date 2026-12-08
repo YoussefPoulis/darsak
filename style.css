@@ -1,8 +1,8 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fbf7f0,#262022);--ink:light-dark(#2b1d1a,#f4ebe4);--mut:light-dark(#6f5e57,#bfa9a0);
---teal:light-dark(#b5475b,#f7cdd4);--teal2:light-dark(#f8ede6,#5e3d45);--acc:#d9a54a;--line:light-dark(#e8dccd,#54444a);
+--teal:light-dark(#7a1f2b,#f7cdd4);--teal2:light-dark(#f3e6dc,#5e3d45);--acc:#d9a54a;--line:light-dark(#e8dccd,#54444a);
 --card:light-dark(#ffffff,#302728);--ok:light-dark(#1d7a46,#4fc282);--warn:light-dark(#9a5b00,#f4b740);--bad:light-dark(#b3261e,#f28b82);
---on-teal:light-dark(#ffffff,#2a0d13);--hero:light-dark(#b5475b,#b4596a);--beige:light-dark(#f3e6d4,#3d3133)}
+--on-teal:light-dark(#ffffff,#2a0d13);--hero:light-dark(#7a1f2b,#b4596a);--beige:light-dark(#f3e6d4,#3d3133)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
@@ -128,10 +128,10 @@ video.intro.sm{max-height:220px}
 .cgridm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cwd{text-align:center;font-size:12.5px;color:var(--mut,#6f5e57);padding:4px 0;font-weight:600}
 .cday{position:relative;min-height:88px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:4px 5px;text-align:start;display:flex;flex-direction:column;gap:2px;cursor:pointer;font:inherit;color:inherit;overflow:hidden}
-.cday:hover{border-color:var(--teal,#b5475b)}
+.cday:hover{border-color:var(--teal,#7a1f2b)}
 .cday.out{opacity:.45}
 .cday.free{background:#f7efe6}
-.cday.today .dn{background:var(--teal,#b5475b);color:var(--on-teal);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
+.cday.today .dn{background:var(--teal,#7a1f2b);color:var(--on-teal);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
 .cday.sel{outline:2px solid var(--acc,#e2a33c);outline-offset:-1px}
 .dn{font-weight:700;font-size:13px}
 .ev{display:block;font-size:11.5px;line-height:1.35;border-radius:6px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--teal2);color:var(--teal)}
@@ -143,7 +143,7 @@ video.intro.sm{max-height:220px}
 .clegend span{display:inline-flex;align-items:center;gap:6px}
 .clegend .ev{width:14px;height:10px;padding:0}
 .lg-free{display:inline-block;width:14px;height:10px;border-radius:3px;background:#f7efe6;border:1px solid var(--line)}
-@media(max-width:640px){.cday{min-height:52px;padding:3px}.cday .ev,.cday .more{display:none}.cday .dot{display:block;position:absolute;bottom:6px;inset-inline-start:50%;width:7px;height:7px;border-radius:50%;background:var(--teal,#b5475b)}}
+@media(max-width:640px){.cday{min-height:52px;padding:3px}.cday .ev,.cday .more{display:none}.cday .dot{display:block;position:absolute;bottom:6px;inset-inline-start:50%;width:7px;height:7px;border-radius:50%;background:var(--teal,#7a1f2b)}}
 
 /* ---------- v11: badges, notices ---------- */
 .badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-inline-start:6px;border-radius:999px;background:#dc2626;color:#fff;font-size:12px;font-weight:700;line-height:1;vertical-align:middle}
@@ -212,7 +212,7 @@ body.inclass header.top,body.inclass footer{display:none}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card,#fff)}
 .seg button{border:0;background:transparent;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:inherit}
 .seg button+button{border-inline-start:1px solid var(--line)}
-.seg button.on{background:var(--teal,#b5475b);color:var(--on-teal)}
+.seg button.on{background:var(--teal,#7a1f2b);color:var(--on-teal)}
 .classfs .cgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;padding:10px;align-items:stretch}
 .classfs .cgrid[data-lay=video],.classfs .cgrid[data-lay=board]{grid-template-columns:1fr}
 .classfs #room{min-height:0;height:100%;border-radius:14px;overflow:hidden;background:#000;display:flex}
@@ -233,14 +233,14 @@ body.inclass header.top,body.inclass footer{display:none}
 .ins{--s1:light-dark(#9b2c3e,#d9667a);--s2:light-dark(#0b7fa3,#2a9fd0);--s3:light-dark(#b07410,#c98f22);--grid:light-dark(#efe5da,#3a2a2b);--axis:light-dark(#cdb9a8,#5a4442);--soft:light-dark(#f8f1e8,#2a1a1c)}
 .ins .wrap{max-width:1240px}
 .ins-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:26px 26px 22px;border-radius:22px;margin-bottom:18px;color:#fff;
-  background:radial-gradient(120% 140% at 100% 0%,#1fb59f 0%,transparent 55%),radial-gradient(90% 120% at 0% 100%,#d9a54a -30%,transparent 50%),linear-gradient(135deg,#b5475b,#0a3f3b);box-shadow:0 10px 30px -12px rgba(13,92,85,.55)}
+  background:radial-gradient(120% 140% at 100% 0%,#1fb59f 0%,transparent 55%),radial-gradient(90% 120% at 0% 100%,#d9a54a -30%,transparent 50%),linear-gradient(135deg,var(--hero),#0a3f3b);box-shadow:0 10px 30px -12px rgba(13,92,85,.55)}
 .ins-hero h2{margin:4px 0 6px;font-size:clamp(22px,3vw,30px);color:#fff}
 .ins-hero p{margin:0;opacity:.95;font-size:15.5px;max-width:640px}
 .ih-k{font-size:13px;letter-spacing:.4px;opacity:.85;font-weight:600}
 .tup{color:#b8f5d6}.tdown{color:#ffd1c2}
 .ins-range{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
 .ins-range button{color:#fff}.ins-range button+button{border-inline-start-color:rgba(255,255,255,.25)}
-.ins-range button.on{background:#fff;color:#b5475b;font-weight:700}
+.ins-range button.on{background:#fff;color:var(--hero);font-weight:700}
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .kpi{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;min-height:118px;display:flex;flex-direction:column;gap:4px;transition:transform .15s,box-shadow .15s}
 .kpi:hover{transform:translateY(-2px);box-shadow:0 8px 22px -14px rgba(0,0,0,.35)}
@@ -390,7 +390,7 @@ details.tbl th,details.tbl td{padding:6px 8px;border-bottom:1px solid var(--line
 .fgrp{display:flex;flex-direction:column;gap:6px}
 .flabel{font-size:13px;font-weight:600;opacity:.9}
 .hero .chip{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35);min-height:36px}
-.hero .chip.on{background:#fff;color:#b5475b;border-color:#fff;font-weight:600}
+.hero .chip.on{background:#fff;color:var(--hero);border-color:#fff;font-weight:600}
 .hero .chip small{opacity:.75;font-size:11px}
 .hero .chip:focus-visible{outline:3px solid var(--acc)}
 .fres{margin:0 0 14px}
@@ -551,7 +551,7 @@ h1,h2,h3,.logo{font-family:var(--display);letter-spacing:-.01em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn .ic.i{margin:0}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.btn.light{background:#fff;color:#b5475b}
+.btn.light{background:#fff;color:var(--hero)}
 .vbadge .ic.i{margin-inline-end:.25em}
 .done .ic.i{margin-inline-end:.25em}
 .flag{width:20px;height:15px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.12);vertical-align:-2px;flex:none}
@@ -587,7 +587,7 @@ header.top{border-bottom:1.5px solid var(--ink)}
 .substrip .wrap{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .substrip button{background:transparent;border:1.5px solid transparent;color:#fff;font:700 16px/1 var(--display);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:42px}
 .substrip button:hover{border-color:rgba(255,255,255,.5)}
-.substrip button.on{background:#fff;color:#b5475b}
+.substrip button.on{background:#fff;color:var(--hero)}
 /* how it works */
 .how h2,.sechead h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;margin:0 0 20px}
 .howg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -991,3 +991,6 @@ details.acc .acc-b>.list:first-child,details.acc .acc-b>p:first-child{margin-top
 .phonef .cc{flex:0 0 auto;width:132px;min-width:0;padding-inline:8px;text-overflow:ellipsis}
 .phonef input{flex:1;min-width:0}
 .reason{color:var(--bad);font-weight:600}
+/* v36: the join screen and the call take the full width of the video area (they collapsed in full-screen) */
+#room .prej,#room .vcall{width:100%;flex:1 1 auto;min-width:0;box-sizing:border-box}
+.pj-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
